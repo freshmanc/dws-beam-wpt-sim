@@ -1,0 +1,62 @@
+{
+ "episode": [
+  562,
+  737
+ ],
+ "window": [
+  502,
+  977
+ ],
+ "snaps": [
+  552,
+  649,
+  747
+ ],
+ "low": 0.2,
+ "dws": {
+  "n_low_snaps": [
+   0,
+   2,
+   20
+  ],
+  "soc_start_range": [
+   0.4607633161264429,
+   0.7218418752354243
+  ],
+  "soc_mean_start": 0.5737504038468091,
+  "soc_mean_end": 0.026692429826718822,
+  "soc_mean_w1": 0.09832536913982061,
+  "short_during": 217.6521558794576,
+  "short_after": 452.67529646371094,
+  "short_window": 670.3274523431685,
+  "n_dead_during": 10,
+  "first_dead": 700,
+  "first_dead_any": 700,
+  "J": 0.021613576686832864
+ },
+ "greedy": {
+  "n_low_snaps": [
+   0,
+   6,
+   18
+  ],
+  "soc_start_range": [
+   0.3948928755167545,
+   0.9529535591897602
+  ],
+  "soc_mean_start": 0.5795911067268236,
+  "soc_mean_end": 0.05710745412107336,
+  "soc_mean_w1": 0.0033831616985382064,
+  "short_during": 365.09808436549537,
+  "short_after": 498.2764909715179,
+  "short_window": 863.3745753370133,
+  "n_dead_during": 12,
+  "first_dead": 680,
+  "first_dead_any": 680,
+  "J": 0.1535073774066829
+ },
+ "gap_this": 0.13189380071985005,
+ "gap_cell_median": 0.07502123899567274,
+ "gap_cell_n_smaller": 35,
+ "gap_cell_n": 40
+}
