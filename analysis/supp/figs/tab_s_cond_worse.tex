@@ -1,0 +1,25 @@
+\begin{table}[!htbp]
+\centering
+\caption{The 12 of 56 Settings of the Ten Conditions in Which the Mean $J$ of P-DWS Is Above That of the Strongest of the Four Tuned Methods in That Setting (Seeds 85000--85039; Descriptive, Not Tested)}
+\label{tab:s-cond-worse}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lclccc@{}}
+\toprule
+Condition & $N/K/\rhonet$ & Strongest & its mean $J$ & P-DWS & P-DWS higher by (\%)\\
+\midrule
+Position error, 0.2~m & 9/20/0.9 & Greedy-P & 0.0337 & 0.0347 & 3.0 \\
+Phase error, $20^\circ$ & 9/20/0.9 & Greedy & 0.0351 & 0.0386 & 9.7 \\
+Gain mismatch, 3~dB & 16/40/1.0 & Greedy & 0.4817 & 0.4825 & 0.2 \\
+ & 16/40/1.1 & SoC-0.2 & 0.5157 & 0.5207 & 1.0 \\
+ & 16/40/1.2 & SoC-0.2 & 0.5435 & 0.5538 & 1.9 \\
+Rician fading, $-4.3$~dB & 9/20/0.9 & Greedy & 0.0300 & 0.0363 & 20.8 \\
+ & 9/20/1.0 & Greedy & 0.0671 & 0.0676 & 0.8 \\
+ & 16/40/0.9 & Greedy & 0.0561 & 0.0574 & 2.4 \\
+Restart, reporting errors & 9/20/0.9 & Greedy & 0.0196 & 0.0217 & 11.0 \\
+ & 9/20/1.0 & Greedy & 0.0339 & 0.0377 & 11.3 \\
+$N=4$, $K=9$ & 4/9/1.0 & Greedy & 0.0372 & 0.0408 & 9.5 \\
+$N=16$, $K=64$ & 16/64/1.0 & Greedy & 0.0630 & 0.0656 & 4.1 \\
+\bottomrule
+\end{tabular}
+\end{table}

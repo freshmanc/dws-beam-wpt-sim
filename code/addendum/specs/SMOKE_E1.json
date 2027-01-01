@@ -1,0 +1,76 @@
+{
+ "stage": "E1",
+ "cfgs": {
+  "A": {
+   "rect": "xiaoA"
+  }
+ },
+ "record_first": true,
+ "arms": [
+  [
+   "pdws_e|0",
+   "pdws_e",
+   {
+    "gamma": 0,
+    "c": 1
+   }
+  ],
+  [
+   "pdws_e|30",
+   "pdws_e",
+   {
+    "gamma": 30,
+    "c": 1
+   }
+  ],
+  [
+   "dws0_e|0",
+   "dws0_e",
+   {
+    "gamma": 0,
+    "c": 1
+   }
+  ],
+  [
+   "dws0_e|30",
+   "dws0_e",
+   {
+    "gamma": 30,
+    "c": 1
+   }
+  ],
+  [
+   "greedy_e|0",
+   "greedy_e",
+   {
+    "gamma": 0,
+    "c": 1
+   }
+  ],
+  [
+   "greedy_e|30",
+   "greedy_e",
+   {
+    "gamma": 30,
+    "c": 1
+   }
+  ]
+ ],
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ]
+ ],
+ "seeds": [
+  91000,
+  91001
+ ],
+ "rhos": [
+  1.0
+ ],
+ "purpose": "dev",
+ "exp": "SMOKE",
+ "timeout_s": 7200
+}

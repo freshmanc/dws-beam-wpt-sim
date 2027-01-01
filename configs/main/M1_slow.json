@@ -1,0 +1,43 @@
+{
+ "exp": "S6_M1",
+ "purpose": "formal",
+ "_note": "主表慢基线,每方法单独进程",
+ "timeout": {
+  "fast_s": 7200,
+  "slow_s": 21600
+ },
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "seeds": [
+  81000,
+  81040
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ],
+ "cfgs": {
+  "A": {
+   "rect": "xiaoA",
+   "agg_lb": true
+  }
+ },
+ "methods": [
+  "greedy_pred",
+  "haste_fn1"
+ ],
+ "split_methods": true,
+ "code_sha": "a2a4f352f7ba"
+}

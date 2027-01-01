@@ -1,0 +1,241 @@
+{
+ "exp": "S6_M2s",
+ "purpose": "formal",
+ "_note": "门槛+观测单因素扫描 13 档",
+ "timeout": {
+  "fast_s": 7200,
+  "slow_s": 21600
+ },
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "seeds": [
+  81000,
+  81020
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ],
+ "cfgs": {
+  "thr5": {
+   "rect": "xiaoA",
+   "node": {
+    "h_on": 0.05,
+    "e_rst_s": 2.0
+   },
+   "obs": {
+    "period": 5,
+    "delay": 1,
+    "loss": 0.05,
+    "noise": 0.01,
+    "mode": "dr",
+    "e_rep": 0.0001,
+    "dr_node": true
+   }
+  },
+  "thr15": {
+   "rect": "xiaoA",
+   "node": {
+    "h_on": 0.15,
+    "e_rst_s": 2.0
+   },
+   "obs": {
+    "period": 5,
+    "delay": 1,
+    "loss": 0.05,
+    "noise": 0.01,
+    "mode": "dr",
+    "e_rep": 0.0001,
+    "dr_node": true
+   }
+  },
+  "thr33": {
+   "rect": "xiaoA",
+   "node": {
+    "h_on": 0.33,
+    "e_rst_s": 2.0
+   },
+   "obs": {
+    "period": 5,
+    "delay": 1,
+    "loss": 0.05,
+    "noise": 0.01,
+    "mode": "dr",
+    "e_rep": 0.0001,
+    "dr_node": true
+   }
+  },
+  "rst0": {
+   "rect": "xiaoA",
+   "node": {
+    "h_on": 0.08,
+    "e_rst_s": 0.0
+   },
+   "obs": {
+    "period": 5,
+    "delay": 1,
+    "loss": 0.05,
+    "noise": 0.01,
+    "mode": "dr",
+    "e_rep": 0.0001,
+    "dr_node": true
+   }
+  },
+  "rst10": {
+   "rect": "xiaoA",
+   "node": {
+    "h_on": 0.08,
+    "e_rst_s": 10.0
+   },
+   "obs": {
+    "period": 5,
+    "delay": 1,
+    "loss": 0.05,
+    "noise": 0.01,
+    "mode": "dr",
+    "e_rep": 0.0001,
+    "dr_node": true
+   }
+  },
+  "rejoin300": {
+   "rect": "xiaoA",
+   "node": {
+    "h_on": 0.08,
+    "e_rst_s": 300.0
+   },
+   "obs": {
+    "period": 5,
+    "delay": 1,
+    "loss": 0.05,
+    "noise": 0.01,
+    "mode": "dr",
+    "e_rep": 0.0001,
+    "dr_node": true
+   }
+  },
+  "per1": {
+   "rect": "xiaoA",
+   "node": {
+    "h_on": 0.08,
+    "e_rst_s": 2.0
+   },
+   "obs": {
+    "period": 1,
+    "delay": 1,
+    "loss": 0.05,
+    "noise": 0.01,
+    "mode": "dr",
+    "e_rep": 0.0001,
+    "dr_node": true
+   }
+  },
+  "per10": {
+   "rect": "xiaoA",
+   "node": {
+    "h_on": 0.08,
+    "e_rst_s": 2.0
+   },
+   "obs": {
+    "period": 10,
+    "delay": 1,
+    "loss": 0.05,
+    "noise": 0.01,
+    "mode": "dr",
+    "e_rep": 0.0001,
+    "dr_node": true
+   }
+  },
+  "loss20": {
+   "rect": "xiaoA",
+   "node": {
+    "h_on": 0.08,
+    "e_rst_s": 2.0
+   },
+   "obs": {
+    "period": 5,
+    "delay": 1,
+    "loss": 0.2,
+    "noise": 0.01,
+    "mode": "dr",
+    "e_rep": 0.0001,
+    "dr_node": true
+   }
+  },
+  "erep05": {
+   "rect": "xiaoA",
+   "node": {
+    "h_on": 0.08,
+    "e_rst_s": 2.0
+   },
+   "obs": {
+    "period": 5,
+    "delay": 1,
+    "loss": 0.05,
+    "noise": 0.01,
+    "mode": "dr",
+    "e_rep": 0.0005,
+    "dr_node": true
+   }
+  },
+  "delay5": {
+   "rect": "xiaoA",
+   "node": {
+    "h_on": 0.08,
+    "e_rst_s": 2.0
+   },
+   "obs": {
+    "period": 5,
+    "delay": 5,
+    "loss": 0.05,
+    "noise": 0.01,
+    "mode": "dr",
+    "e_rep": 0.0001,
+    "dr_node": true
+   }
+  },
+  "trueobs": {
+   "rect": "xiaoA",
+   "node": {
+    "h_on": 0.08,
+    "e_rst_s": 2.0
+   },
+   "obs": null
+  },
+  "hold": {
+   "rect": "xiaoA",
+   "node": {
+    "h_on": 0.08,
+    "e_rst_s": 2.0
+   },
+   "obs": {
+    "period": 5,
+    "delay": 1,
+    "loss": 0.05,
+    "noise": 0.01,
+    "mode": "hold",
+    "e_rep": 0.0001,
+    "dr_node": true
+   }
+  }
+ },
+ "methods": [
+  "pdws",
+  "dws0",
+  "greedy",
+  "soc02",
+  "fluid_rs"
+ ],
+ "code_sha": "a2a4f352f7ba"
+}

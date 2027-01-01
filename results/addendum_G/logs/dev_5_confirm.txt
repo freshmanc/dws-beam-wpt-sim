@@ -1,0 +1,4 @@
+G_confirm 对 REF_frozen_confirm:实例 160/160,应有 160,键和版本相符 True
+  fluid_def   对 fluid_rs    排程 160  J 160  U 160  全同 160/160  过
+  fluid_defS  对 fluid_rs_s  排程 160  J 160  U 160  全同 160/160  过
+第 5 项: 全部一致

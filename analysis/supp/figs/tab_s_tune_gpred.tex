@@ -1,0 +1,25 @@
+\begin{table}[!htbp]
+\centering
+\caption{Tuning Grid of Greedy-P: $R$ in \% as in Table~\ref{tab:s-tune-soc} (Columns: Prediction Window; $a$: Exponent of the Ratio of Current to Predicted Power). Bold: Selected, at the End of the Grid in $a$; $^\ast$: Default}
+\label{tab:s-tune-gpred}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llccccc}
+\toprule
+$a$ & Urgency & 10~s & 30~s & 60~s & 120~s & 300~s\\
+\midrule
+0.5 & $(1+h)^{-1}$ & +3.6 & +3.1 & +3.0 & +2.9 & +3.0 \\
+ & $(1+h/30)^{-1}$ & $-$20.3 & $-$20.2 & $-$20.3 & $-$20.2 & $-$20.1 \\
+ & $(1+h/100)^{-2}$ & $-$20.4 & $-$20.5 & \textbf{$-$20.5} & $-$20.5 & $-$20.6 \\
+ & $1-\mathrm{SoC}$ & $-$13.7 & $-$13.2 & $-$13.5 & $-$13.7 & $-$13.7 \\
+1 & $(1+h)^{-1}$ & +1.3 & +0.2 & 0.0$^\ast$ & $-$0.1 & $-$0.1 \\
+ & $(1+h/30)^{-1}$ & $-$18.6 & $-$18.4 & $-$18.8 & $-$18.8 & $-$18.4 \\
+ & $(1+h/100)^{-2}$ & $-$18.7 & $-$18.7 & $-$19.1 & $-$19.3 & $-$19.0 \\
+ & $1-\mathrm{SoC}$ & $-$10.2 & $-$10.2 & $-$10.9 & $-$11.5 & $-$11.4 \\
+2 & $(1+h)^{-1}$ & $-$2.8 & $-$5.0 & $-$5.5 & $-$5.4 & $-$5.3 \\
+ & $(1+h/30)^{-1}$ & $-$14.2 & $-$14.0 & $-$15.0 & $-$15.1 & $-$14.8 \\
+ & $(1+h/100)^{-2}$ & $-$14.0 & $-$14.2 & $-$15.5 & $-$15.5 & $-$15.4 \\
+ & $1-\mathrm{SoC}$ & $-$3.8 & $-$5.0 & $-$6.3 & $-$7.5 & $-$7.8 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,73 @@
+{
+ "exp": "S6_M1B",
+ "purpose": "formal",
+ "_note": "整流敏感性",
+ "timeout": {
+  "fast_s": 7200,
+  "slow_s": 21600
+ },
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "seeds": [
+  81000,
+  81020
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ],
+ "cfgs": {
+  "yuB": {
+   "rect": "yuB"
+  },
+  "stress": {
+   "rect": {
+    "eta_max": 0.7,
+    "p_half_dbm": 5.0,
+    "s": 0.187,
+    "m_w": 0.025
+   }
+  }
+ },
+ "methods": [
+  "pdws",
+  "dws0",
+  "dws0_nospill",
+  "greedy",
+  "soc0",
+  "soc02",
+  "xu_all",
+  "sawada_rr",
+  "sawada_mm",
+  "sawada_mmw",
+  [
+   "fluid",
+   "fluid",
+   {
+    "cell": 0.125,
+    "n_occ": 8
+   }
+  ],
+  "fluid_rs",
+  [
+   "haste_h1",
+   "haste_fn1",
+   {
+    "H": 1
+   }
+  ]
+ ],
+ "code_sha": "a2a4f352f7ba"
+}

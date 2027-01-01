@@ -1,0 +1,10 @@
+2026-12-30 15:43:44 开发段启动
+2026-12-30 18:21:37 F_tune_soc 完成:{"rows": 60, "entries": 3480, "err": 0, "timeout": 0, "inst_err": 0, "consist_bad": 0, "econsist_bad": 0, "ebal_bad": 0, "planned_rows": 60, "planned_entries": 3480, "uniq": 60, "stop": false, "done": true}
+2026-12-30 21:45:22 F_tune_greedy 完成:{"rows": 60, "entries": 4200, "err": 0, "timeout": 0, "inst_err": 0, "consist_bad": 0, "econsist_bad": 0, "ebal_bad": 0, "planned_rows": 60, "planned_entries": 4200, "uniq": 60, "stop": false, "done": true}
+2026-12-30 21:45:22 F_tune_gpred 的预测量缓存完成
+2026-12-31 00:57:51 F_tune_gpred 完成:{"rows": 60, "entries": 3960, "err": 0, "timeout": 0, "inst_err": 0, "consist_bad": 0, "econsist_bad": 0, "ebal_bad": 0, "planned_rows": 60, "planned_entries": 3960, "uniq": 60, "stop": false, "done": true}
+2026-12-31 00:57:51 选参完成
+2026-12-31 00:59:30 F_confirm 的预测量缓存完成
+2026-12-31 02:13:52 F_confirm 完成:{"rows": 160, "entries": 1600, "err": 0, "timeout": 0, "inst_err": 0, "consist_bad": 0, "econsist_bad": 0, "ebal_bad": 0, "planned_rows": 160, "planned_entries": 1600, "uniq": 160, "stop": false, "done": true}
+2026-12-31 02:13:53 丙版对补充 E 逐位相同
+2026-12-31 02:13:53 开发段全部完成;下一步:填附录、第二次冻结(python3 F_run.py manifest 给出机器可读行)

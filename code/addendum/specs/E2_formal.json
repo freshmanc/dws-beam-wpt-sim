@@ -1,0 +1,94 @@
+{
+ "exp": "E2",
+ "stage": "formal",
+ "purpose": "formal",
+ "seeds": [
+  82040,
+  82080
+ ],
+ "cfgs": {
+  "A": {
+   "rect": "xiaoA"
+  }
+ },
+ "cache_hmax": 60,
+ "arms": [
+  [
+   "pdws",
+   "pdws",
+   {}
+  ],
+  [
+   "dws0",
+   "dws0",
+   {}
+  ],
+  [
+   "soc02",
+   "soc02",
+   {}
+  ],
+  [
+   "greedy",
+   "greedy",
+   {}
+  ],
+  [
+   "gpred",
+   "gpred_x",
+   {
+    "H": 60,
+    "a": 1,
+    "u": "U1"
+   }
+  ],
+  [
+   "soc02_adopt",
+   "soc_x",
+   {
+    "band": 0.3,
+    "q": 2,
+    "norm": "abs"
+   }
+  ],
+  [
+   "greedy_adopt",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 300.0,
+    "p": 4,
+    "norm": "abs"
+   }
+  ],
+  [
+   "gpred_adopt",
+   "gpred_x",
+   {
+    "H": 60,
+    "a": 0.5,
+    "u": "U3"
+   }
+  ]
+ ],
+ "timeout_s": 7200,
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ],
+ "adopt_same": {}
+}

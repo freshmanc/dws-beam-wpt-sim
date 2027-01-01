@@ -1,0 +1,73 @@
+{
+ "exp": "S6_R22",
+ "purpose": "formal",
+ "_note": "溢出阈值",
+ "timeout": {
+  "fast_s": 7200,
+  "slow_s": 21600
+ },
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "seeds": [
+  81000,
+  81020
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ],
+ "cfgs": {
+  "es0.001_st0": {
+   "rect": "xiaoA",
+   "eps_sched": 0.001,
+   "eps_settle": 0.0
+  },
+  "es0.01_st0": {
+   "rect": "xiaoA",
+   "eps_sched": 0.01,
+   "eps_settle": 0.0
+  },
+  "es0.03_st0": {
+   "rect": "xiaoA",
+   "eps_sched": 0.03,
+   "eps_settle": 0.0
+  },
+  "es0.1_st0": {
+   "rect": "xiaoA",
+   "eps_sched": 0.1,
+   "eps_settle": 0.0
+  },
+  "es0.001_same": {
+   "rect": "xiaoA",
+   "eps_sched": 0.001
+  },
+  "es0.03_same": {
+   "rect": "xiaoA",
+   "eps_sched": 0.03
+  },
+  "es0.1_same": {
+   "rect": "xiaoA",
+   "eps_sched": 0.1
+  }
+ },
+ "methods": [
+  "pdws",
+  "dws0",
+  "greedy",
+  "soc02",
+  "fluid_rs"
+ ],
+ "code_sha": "a2a4f352f7ba"
+}

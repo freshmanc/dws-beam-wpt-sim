@@ -1,0 +1,25 @@
+\begin{table}[!htbp]
+\centering
+\caption{Confirmation (Seeds 91010--91019, Both Rectifiers): Sum of the Mean $J$ of the Six Settings With $\rhonet\ge1.0$ for Each Version. The Version With the Lowest Total Is Adopted (Bold)}
+\label{tab:s-tuneF-confirm}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Method & Version & linear & measured & total\\
+\midrule
+SoC-0.2 & Default, with spillover & 0.9324 & 0.8906 & 1.8230 \\
+ & Tuned earlier, without spillover & 0.8584 & 0.8162 & 1.6746 \\
+ & Selected here, with spillover (adopted) & \textbf{0.7730} & \textbf{0.7390} & \textbf{1.5120} \\
+\midrule
+Greedy & Default, with spillover & 1.0461 & 1.0214 & 2.0675 \\
+ & Tuned earlier, without spillover & 0.8274 & 0.7854 & 1.6128 \\
+ & Selected here, with spillover (adopted) & \textbf{0.7275} & \textbf{0.6990} & \textbf{1.4265} \\
+\midrule
+Greedy-P & Default, form D & 0.9976 & 0.9628 & 1.9604 \\
+ & Default, form B & 1.0379 & 1.0002 & 2.0380 \\
+ & Tuned earlier, without spillover & 0.8255 & 0.7832 & 1.6087 \\
+ & Selected here, with spillover (adopted) & \textbf{0.7582} & \textbf{0.7253} & \textbf{1.4834} \\
+\bottomrule
+\end{tabular}
+\end{table}

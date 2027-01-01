@@ -1,0 +1,84 @@
+{
+ "exp": "E2",
+ "stage": "confirm",
+ "purpose": "dev",
+ "seeds": [
+  91010,
+  91020
+ ],
+ "cfgs": {
+  "lin": {},
+  "A": {
+   "rect": "xiaoA"
+  }
+ },
+ "cache_hmax": 60,
+ "arms": [
+  [
+   "soc02",
+   "soc02",
+   {}
+  ],
+  [
+   "greedy",
+   "greedy",
+   {}
+  ],
+  [
+   "gpred",
+   "gpred_x",
+   {
+    "H": 60,
+    "a": 1,
+    "u": "U1"
+   }
+  ],
+  [
+   "soc02_sel",
+   "soc_x",
+   {
+    "band": 0.3,
+    "q": 2,
+    "norm": "abs"
+   }
+  ],
+  [
+   "greedy_sel",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 300.0,
+    "p": 4,
+    "norm": "abs"
+   }
+  ],
+  [
+   "gpred_sel",
+   "gpred_x",
+   {
+    "H": 60,
+    "a": 0.5,
+    "u": "U3"
+   }
+  ]
+ ],
+ "timeout_s": 7200,
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ]
+}

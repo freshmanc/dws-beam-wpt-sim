@@ -1,0 +1,53 @@
+{
+ "exp": "S6_L1",
+ "purpose": "formal",
+ "_note": "lambda 扫描",
+ "timeout": {
+  "fast_s": 7200,
+  "slow_s": 21600
+ },
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "seeds": [
+  81000,
+  81040
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ],
+ "cfgs": {
+  "lam0": {
+   "rect": "xiaoA",
+   "lam": 0.0
+  },
+  "lam0.25": {
+   "rect": "xiaoA",
+   "lam": 0.25
+  },
+  "lam0.75": {
+   "rect": "xiaoA",
+   "lam": 0.75
+  },
+  "lam1": {
+   "rect": "xiaoA",
+   "lam": 1.0
+  }
+ },
+ "methods": [
+  "pdws"
+ ],
+ "code_sha": "a2a4f352f7ba"
+}

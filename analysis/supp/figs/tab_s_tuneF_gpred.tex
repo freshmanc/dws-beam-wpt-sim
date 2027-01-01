@@ -1,0 +1,27 @@
+\begin{table}[!htbp]
+\centering
+\caption{Greedy-P With Spillover, Tuning Grid: $R$ in \% as in Table~\ref{tab:s-tuneF-soc}, Against the Default of Form D ($H$: Prediction Window; $a$: Exponent of the Ratio of Current to Predicted Power; $u_1$--$u_5$: $(1+h)^{-1}$, $(1+h/30)^{-1}$, $(1+h/100)^{-2}$, $1-\mathrm{SoC}$, $(1+h/300)^{-4}$; Energy in J or in Seconds of Own Load; Blank: Not in the Grid). Bold: Selected, at the Grid Ends $H=30$~s and $a=0.25$; $^\ast$: Defaults of the Two Forms}
+\label{tab:s-tuneF-gpred}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llrcccccccccc@{}}
+\toprule
+ & & & \multicolumn{5}{c}{form D (direct power)} & \multicolumn{5}{c}{form B (power of the beam)}\\
+Energy & $H$ & $a$ & $u_1$ & $u_2$ & $u_3$ & $u_4$ & $u_5$ & $u_1$ & $u_2$ & $u_3$ & $u_4$ & $u_5$\\
+\midrule
+J & 30~s & 0.25 &  &  & $-$24.8 &  & \textbf{$-$25.1} &  &  & $-$24.5 &  & $-$24.6 \\
+ &  & 0.5 &  &  & $-$23.6 &  & $-$23.2 &  &  & $-$21.0 &  & $-$20.5 \\
+ &  & 1 &  &  & $-$20.3 &  & $-$19.3 &  &  & $-$16.2 &  & $-$15.2 \\
+ & 60~s & 0.25 &  & $-$24.3 & $-$24.7 & $-$20.3 & $-$24.7 &  & $-$24.2 & $-$24.2 & $-$19.3 & $-$24.7 \\
+ &  & 0.5 &  & $-$23.3 & $-$23.8 & $-$17.4 & $-$23.4 &  & $-$21.2 & $-$21.3 & $-$13.8 & $-$20.7 \\
+ &  & 1 & 0.0$^\ast$ & $-$20.9 & $-$21.1 & $-$12.3 & $-$20.2 & +3.9$^\ast$ & $-$16.6 & $-$16.8 & $-$8.1 & $-$15.9 \\
+ &  & 2 &  &  & $-$15.4 &  & $-$14.2 &  &  & $-$11.2 &  & $-$10.0 \\
+ & 300~s & 0.25 &  &  & $-$24.8 &  & $-$25.0 &  &  & $-$24.7 &  & $-$25.0 \\
+ &  & 0.5 &  &  & $-$23.9 &  & $-$23.8 &  &  & $-$22.1 &  & $-$21.7 \\
+ &  & 1 &  &  & $-$20.8 &  & $-$19.9 &  &  & $-$18.0 &  & $-$16.9 \\
+s & 60~s & 0.25 &  &  & $-$0.4 &  & +1.9 &  &  & $-$0.8 &  & +1.0 \\
+ &  & 0.5 &  &  & $-$1.9 &  & +0.3 &  &  & $-$0.1 &  & +1.9 \\
+ &  & 1 &  &  & $-$2.4 &  & 0.0 &  &  & +1.8 &  & +4.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

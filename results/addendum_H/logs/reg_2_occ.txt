@@ -1,0 +1,13 @@
+N4 K9 s91000 逐位相同 True
+N4 K9 s91001 逐位相同 True
+N9 K20 s91000 逐位相同 True
+N9 K20 s91001 逐位相同 True
+N16 K24 s91000 逐位相同 True
+N16 K24 s91001 逐位相同 True
+N16 K40 s91000 逐位相同 True
+N16 K40 s91001 逐位相同 True
+N16 K64 s91000 逐位相同 True
+N16 K64 s91001 逐位相同 True
+N25 K55 s91000 逐位相同 True
+N25 K55 s91001 逐位相同 True
+占用样本:12/12 全部一致

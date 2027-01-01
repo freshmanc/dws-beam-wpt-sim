@@ -1,0 +1,4 @@
+2026-12-31 02:16:48 正式段启动
+2026-12-31 02:27:28 正式段的预测量缓存完成
+2026-12-31 07:00:02 F_formal 完成:{"rows": 640, "entries": 5760, "err": 0, "timeout": 0, "inst_err": 0, "consist_bad": 0, "econsist_bad": 0, "ebal_bad": 0, "planned_rows": 640, "planned_entries": 5760, "uniq": 640, "stop": false, "done": true}
+2026-12-31 07:00:02 正式段全部完成;揭盲用 F_summ.py formal,另行处理

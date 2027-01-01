@@ -1,0 +1,68 @@
+{
+ "exp": "REG",
+ "stage": "ref_for_G",
+ "purpose": "regress",
+ "cache_hmax": 300,
+ "arms": [
+  [
+   "soc02_F",
+   "soc_s",
+   {
+    "band": 0.5,
+    "q": 1,
+    "norm": "abs"
+   }
+  ],
+  [
+   "greedy_F",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 100.0,
+    "p": 1,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "gpred_F",
+   "gpred_s",
+   {
+    "H": 30,
+    "a": 0.25,
+    "u": "U5",
+    "R": "D",
+    "norm": "abs"
+   }
+  ]
+ ],
+ "seeds": [
+  91000,
+  91002
+ ],
+ "cfgs": {
+  "lin": {},
+  "A": {
+   "rect": "xiaoA"
+  }
+ },
+ "timeout_s": 7200,
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ]
+}

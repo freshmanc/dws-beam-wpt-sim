@@ -1,0 +1,133 @@
+{
+ "exp": "REG",
+ "stage": "main",
+ "purpose": "regress",
+ "seeds": [
+  91000,
+  91002
+ ],
+ "cfgs": {
+  "lin": {},
+  "A": {
+   "rect": "xiaoA"
+  }
+ },
+ "arms": [
+  [
+   "pdws",
+   "pdws",
+   {}
+  ],
+  [
+   "dws0",
+   "dws0",
+   {}
+  ],
+  [
+   "greedy",
+   "greedy",
+   {}
+  ],
+  [
+   "soc02",
+   "soc02",
+   {}
+  ],
+  [
+   "pdws_e0",
+   "pdws_e",
+   {
+    "gamma": 0,
+    "c": 1
+   }
+  ],
+  [
+   "dws0_e0",
+   "dws0_e",
+   {
+    "gamma": 0,
+    "c": 1
+   }
+  ],
+  [
+   "greedy_e0",
+   "greedy_e",
+   {
+    "gamma": 0,
+    "c": 1
+   }
+  ],
+  [
+   "G02",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 1.0,
+    "p": 1,
+    "norm": "abs"
+   }
+  ],
+  [
+   "S19",
+   "soc_x",
+   {
+    "band": 0.2,
+    "q": 0,
+    "norm": "abs"
+   }
+  ],
+  [
+   "pdws_r0",
+   "pdws_r",
+   {
+    "reset_on_restart": false,
+    "no_drain_off": false
+   }
+  ]
+ ],
+ "pairs": [
+  [
+   "pdws_e0",
+   "pdws"
+  ],
+  [
+   "dws0_e0",
+   "dws0"
+  ],
+  [
+   "greedy_e0",
+   "greedy"
+  ],
+  [
+   "G02",
+   "greedy"
+  ],
+  [
+   "S19",
+   "soc02"
+  ],
+  [
+   "pdws_r0",
+   "pdws"
+  ]
+ ],
+ "timeout_s": 7200,
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ]
+}

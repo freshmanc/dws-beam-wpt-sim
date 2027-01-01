@@ -1,0 +1,54 @@
+\begin{table}[!htbp]
+\centering
+\caption{Rectifier, Sensing, and Hardware Conditions: Mean $J$ of the Five Core Methods (160 Runs per Level: 20 Test Seeds $\times$ Eight Cells) and, in Parentheses, the Change From the Nominal Main Model of the Same Seeds. Marker: Tier of P-DWS Versus That Method (Seed-Level Units)}
+\label{tab:s-conditions}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.9in}ccccc@{}}
+\toprule
+Level & P-DWS & Backlog variant & Greedy & SoC-0.2 & Fluid-RS \\
+\midrule
+Nominal & 0.0828 & 0.0835 & 0.1450 & 0.1294 & 0.1298 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Rectifier sensitivity}}\\
+Second measured curve & \makecell{0.0825\\($-$0.0002)} & \makecell{0.0835\,--\\(+0.0001)} & \makecell{0.1456\,$\bullet$\\(+0.0006)} & \makecell{0.1290\,$\bullet$\\($-$0.0004)} & \makecell{0.1299\,$\bullet$\\(+0.0001)} \\
+Stress curve & \makecell{0.0832\\(+0.0005)} & \makecell{0.0833\,--\\($-$0.0001)} & \makecell{0.1453\,$\bullet$\\(+0.0003)} & \makecell{0.1272\,$\bullet$\\($-$0.0022)} & \makecell{0.1319\,$\bullet$\\(+0.0021)} \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Position error}}\\
+Position error $\sigma_{\mathrm{pos}}{=}0.02$\,m & \makecell{0.0834\\(+0.0007)} & \makecell{0.0841\,--\\(+0.0006)} & \makecell{0.1456\,$\bullet$\\(+0.0006)} & \makecell{0.1297\,$\bullet$\\(+0.0002)} & \makecell{0.1305\,$\bullet$\\(+0.0007)} \\
+Position error $\sigma_{\mathrm{pos}}{=}0.05$\,m & \makecell{0.0874\\(+0.0046)} & \makecell{0.0879\,--\\(+0.0044)} & \makecell{0.1499\,$\bullet$\\(+0.0049)} & \makecell{0.1342\,$\bullet$\\(+0.0048)} & \makecell{0.1337\,$\bullet$\\(+0.0039)} \\
+Position error $\sigma_{\mathrm{pos}}{=}0.2$\,m & \makecell{0.1469\\(+0.0642)} & \makecell{0.1501\,$\circ$\\(+0.0666)} & \makecell{0.2206\,$\bullet$\\(+0.0756)} & \makecell{0.2094\,$\bullet$\\(+0.0800)} & \makecell{0.1994\,$\bullet$\\(+0.0696)} \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Spillover threshold}}\\
+Sched.\ $\epsilon{=}0.001$, scored w/o threshold & \makecell{0.0814\\($-$0.0013)} & \makecell{0.0823\,--\\($-$0.0012)} & \makecell{0.1429\,$\bullet$\\($-$0.0021)} & \makecell{0.1277\,$\bullet$\\($-$0.0018)} & \makecell{0.1283\,$\bullet$\\($-$0.0015)} \\
+Sched.\ $\epsilon{=}0.01$, scored w/o threshold & \makecell{0.0815\\($-$0.0013)} & \makecell{0.0822\,--\\($-$0.0013)} & \makecell{0.1429\,$\bullet$\\($-$0.0021)} & \makecell{0.1277\,$\bullet$\\($-$0.0018)} & \makecell{0.1283\,$\bullet$\\($-$0.0015)} \\
+Sched.\ $\epsilon{=}0.03$, scored w/o threshold & \makecell{0.0817\\($-$0.0011)} & \makecell{0.0823\,--\\($-$0.0011)} & \makecell{0.1429\,$\bullet$\\($-$0.0021)} & \makecell{0.1277\,$\bullet$\\($-$0.0018)} & \makecell{0.1283\,$\bullet$\\($-$0.0015)} \\
+Sched.\ $\epsilon{=}0.1$, scored w/o threshold & \makecell{0.0824\\($-$0.0004)} & \makecell{0.0823\,--\\($-$0.0011)} & \makecell{0.1429\,$\bullet$\\($-$0.0021)} & \makecell{0.1277\,$\bullet$\\($-$0.0018)} & \makecell{0.1283\,$\bullet$\\($-$0.0015)} \\
+Sched.\ $\epsilon{=}0.001$, scored with same $\epsilon$ & \makecell{0.0815\\($-$0.0013)} & \makecell{0.0823\,--\\($-$0.0012)} & \makecell{0.1431\,$\bullet$\\($-$0.0018)} & \makecell{0.1278\,$\bullet$\\($-$0.0016)} & \makecell{0.1284\,$\bullet$\\($-$0.0014)} \\
+Sched.\ $\epsilon{=}0.03$, scored with same $\epsilon$ & \makecell{0.0842\\(+0.0014)} & \makecell{0.0849\,--\\(+0.0014)} & \makecell{0.1474\,$\bullet$\\(+0.0024)} & \makecell{0.1315\,$\bullet$\\(+0.0020)} & \makecell{0.1315\,$\bullet$\\(+0.0017)} \\
+Sched.\ $\epsilon{=}0.1$, scored with same $\epsilon$ & \makecell{0.0958\\(+0.0130)} & \makecell{0.0960\,--\\(+0.0125)} & \makecell{0.1656\,$\bullet$\\(+0.0206)} & \makecell{0.1483\,$\bullet$\\(+0.0189)} & \makecell{0.1477\,$\bullet$\\(+0.0179)} \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Array hardware errors}}\\
+Phase error $5^\circ$ & \makecell{0.0866\\(+0.0039)} & \makecell{0.0876\,--\\(+0.0041)} & \makecell{0.1509\,$\bullet$\\(+0.0059)} & \makecell{0.1351\,$\bullet$\\(+0.0056)} & \makecell{0.1339\,$\bullet$\\(+0.0041)} \\
+Phase error $10^\circ$ & \makecell{0.0989\\(+0.0161)} & \makecell{0.1002\,$\circ$\\(+0.0167)} & \makecell{0.1690\,$\bullet$\\(+0.0240)} & \makecell{0.1514\,$\bullet$\\(+0.0219)} & \makecell{0.1467\,$\bullet$\\(+0.0169)} \\
+Phase error $20^\circ$ & \makecell{0.1562\\(+0.0734)} & \makecell{0.1594\,$\circ$\\(+0.0760)} & \makecell{0.2458\,$\bullet$\\(+0.1008)} & \makecell{0.2237\,$\bullet$\\(+0.0943)} & \makecell{0.2045\,$\bullet$\\(+0.0747)} \\
+Element failure 5\% & \makecell{0.1418\\(+0.0590)} & \makecell{0.1444\,$\circ$\\(+0.0609)} & \makecell{0.2275\,$\bullet$\\(+0.0826)} & \makecell{0.2061\,$\bullet$\\(+0.0767)} & \makecell{0.1900\,$\bullet$\\(+0.0602)} \\
+Element failure 10\% & \makecell{0.2181\\(+0.1353)} & \makecell{0.2231\,$\circ$\\(+0.1396)} & \makecell{0.3135\,$\bullet$\\(+0.1685)} & \makecell{0.2932\,$\bullet$\\(+0.1637)} & \makecell{0.2633\,$\bullet$\\(+0.1335)} \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Slot length}}\\
+Slot 0.5\,s & \makecell{0.0867\\(+0.0039)} & \makecell{0.0911\,$\circ$\\(+0.0077)} & \makecell{0.1634\,$\bullet$\\(+0.0185)} & \makecell{0.1348\,$\bullet$\\(+0.0054)} & \makecell{0.1339\,$\bullet$\\(+0.0041)} \\
+Slot 2\,s & \makecell{0.0837\\(+0.0009)} & \makecell{0.0855\,$\circ$\\(+0.0020)} & \makecell{0.1363\,$\bullet$\\($-$0.0087)} & \makecell{0.1297\,$\bullet$\\(+0.0003)} & \makecell{0.1307\,$\bullet$\\(+0.0010)} \\
+Slot 5\,s & \makecell{0.0913\\(+0.0085)} & \makecell{0.0950\,$\circ$\\(+0.0115)} & \makecell{0.1381\,$\bullet$\\($-$0.0069)} & \makecell{0.1380\,$\bullet$\\(+0.0086)} & \makecell{0.1391\,$\bullet$\\(+0.0093)} \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Receiver gain mismatch}}\\
+Gain mismatch 1\,dB & \makecell{0.1290\\(+0.0462)} & \makecell{0.1304\,$\circ$\\(+0.0469)} & \makecell{0.2058\,$\bullet$\\(+0.0608)} & \makecell{0.2010\,$\bullet$\\(+0.0716)} & \makecell{0.2773\,$\bullet$\\(+0.1475)} \\
+Gain mismatch 3\,dB & \makecell{0.4645\\(+0.3817)} & \makecell{0.4555\,$\triangle$\\(+0.3721)} & \makecell{0.5048\,$\bullet$\\(+0.3598)} & \makecell{0.4942\,$\bullet$\\(+0.3648)} & \makecell{0.5398\,$\bullet$\\(+0.4100)} \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Time-varying Rician fading}}\\
+Rician $K{=}5.5$\,dB & \makecell{0.1027\\(+0.0200)} & \makecell{0.0982\,$\triangle$\\(+0.0147)} & \makecell{0.1896\,$\bullet$\\(+0.0446)} & \makecell{0.1480\,$\bullet$\\(+0.0185)} & \makecell{0.1437\,$\bullet$\\(+0.0140)} \\
+Rician $K{=}3.2$\,dB & \makecell{0.1087\\(+0.0259)} & \makecell{0.1026\,$\triangle$\\(+0.0191)} & \makecell{0.2025\,$\bullet$\\(+0.0575)} & \makecell{0.1541\,$\bullet$\\(+0.0247)} & \makecell{0.1484\,$\bullet$\\(+0.0186)} \\
+Rician $K{=}{-}4.3$\,dB & \makecell{0.1206\\(+0.0378)} & \makecell{0.1125\,$\triangle$\\(+0.0290)} & \makecell{0.2251\,$\bullet$\\(+0.0801)} & \makecell{0.1662\,$\bullet$\\(+0.0368)} & \makecell{0.1579\,$\bullet$\\(+0.0281)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+

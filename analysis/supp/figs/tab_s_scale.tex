@@ -1,0 +1,33 @@
+\begin{table}[!htbp]
+\centering
+\caption{Scale: Mean $J$ of the Five Core Methods for 16 $(N,K)$ Combinations (Pooled Over $\rho_{\mathrm{net}}\in\{1.0,1.2\}$, 20 Test Seeds Each), Best External Core Comparison Method, and Relative Reduction $r$ of P-DWS Against It. Marker: Tier of P-DWS Versus That Method ($^{*}$Different Transmitter Spacing; $(9,20)$ Uses the Instances of the Main Comparison)}
+\label{tab:s-scale}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$(N,K)$ & P-DWS & Backlog variant & Greedy & SoC-0.2 & Fluid-RS & Best external & $r$ vs best \\
+\midrule
+(4, 6) & 0.1020 & 0.1005\,-- & 0.1365\,$\bullet$ & 0.1331\,$\bullet$ & 0.1580\,$\bullet$ & SoC-0.2 & 23.4\% \\
+(4, 9) & 0.0988 & 0.0983\,-- & 0.1604\,$\bullet$ & 0.1322\,$\bullet$ & 0.1417\,$\bullet$ & SoC-0.2 & 25.2\% \\
+(4, 12) & 0.1007 & 0.1007\,-- & 0.1805\,$\bullet$ & 0.1394\,$\bullet$ & 0.1354\,$\bullet$ & Fluid-RS & 25.6\% \\
+(4, 16) & 0.1033 & 0.1031\,-- & 0.1965\,$\bullet$ & 0.1414\,$\bullet$ & 0.1446\,$\bullet$ & SoC-0.2 & 26.9\% \\
+\midrule
+(9, 14)$^{*}$ & 0.0856 & 0.0864\,-- & 0.1374\,$\bullet$ & 0.1329\,$\bullet$ & 0.1237\,$\bullet$ & Fluid-RS & 30.8\% \\
+(9, 20)$^{*}$ & 0.0884 & 0.0888\,-- & 0.1603\,$\bullet$ & 0.1400\,$\bullet$ & 0.1315\,$\bullet$ & Fluid-RS & 32.8\% \\
+(9, 27)$^{*}$ & 0.0945 & 0.0946\,-- & 0.1738\,$\bullet$ & 0.1496\,$\bullet$ & 0.1511\,$\bullet$ & SoC-0.2 & 36.9\% \\
+(9, 36)$^{*}$ & 0.1021 & 0.1006\,-- & 0.1886\,$\bullet$ & 0.1612\,$\bullet$ & 0.1737\,$\bullet$ & SoC-0.2 & 36.6\% \\
+\midrule
+(16, 24) & 0.1426 & 0.1429\,-- & 0.1935\,$\bullet$ & 0.1893\,$\bullet$ & 0.2311\,$\bullet$ & SoC-0.2 & 24.7\% \\
+(16, 35) & 0.1287 & 0.1313\,$\circ$ & 0.2006\,$\bullet$ & 0.1858\,$\bullet$ & 0.1815\,$\bullet$ & Fluid-RS & 29.1\% \\
+(16, 48) & 0.1233 & 0.1254\,-- & 0.2114\,$\bullet$ & 0.1841\,$\bullet$ & 0.1774\,$\bullet$ & Fluid-RS & 30.5\% \\
+(16, 64) & 0.1283 & 0.1288\,-- & 0.2235\,$\bullet$ & 0.1837\,$\bullet$ & 0.1802\,$\bullet$ & Fluid-RS & 28.8\% \\
+\midrule
+(25, 38) & 0.1337 & 0.1356\,-- & 0.1944\,$\bullet$ & 0.1883\,$\bullet$ & 0.2187\,$\bullet$ & SoC-0.2 & 29.0\% \\
+(25, 55) & 0.1235 & 0.1256\,$\circ$ & 0.2030\,$\bullet$ & 0.1865\,$\bullet$ & 0.1945\,$\bullet$ & SoC-0.2 & 33.8\% \\
+(25, 75) & 0.1273 & 0.1280\,-- & 0.2123\,$\bullet$ & 0.1889\,$\bullet$ & 0.1962\,$\bullet$ & SoC-0.2 & 32.6\% \\
+(25, 100) & 0.1377 & 0.1370\,-- & 0.2288\,$\bullet$ & 0.1979\,$\bullet$ & 0.2146\,$\bullet$ & SoC-0.2 & 30.4\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+

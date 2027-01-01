@@ -1,0 +1,6 @@
+2026-12-31 22:08:23 正式段启动
+2026-12-31 22:26:20 H_cond 的占用样本和预测量缓存完成
+2026-12-31 23:12:27 H_scale 的占用样本和预测量缓存完成
+2027-01-01 05:07:58 H_cond 完成:{"rows": 2240, "entries": 13440, "err": 0, "timeout": 0, "inst_err": 0, "consist_bad": 0, "econsist_bad": 0, "ebal_bad": 0, "planned_rows": 2240, "planned_entries": 13440, "uniq": 2240, "stop": false, "done": true}
+2027-01-01 06:13:21 H_scale 完成:{"rows": 320, "entries": 1920, "err": 0, "timeout": 0, "inst_err": 0, "consist_bad": 0, "econsist_bad": 0, "ebal_bad": 0, "planned_rows": 320, "planned_entries": 1920, "uniq": 320, "stop": false, "done": true}
+2027-01-01 06:13:21 正式段全部完成;揭盲用 H_summ.py formal,另行处理

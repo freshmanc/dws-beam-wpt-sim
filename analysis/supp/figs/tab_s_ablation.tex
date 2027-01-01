@@ -1,0 +1,30 @@
+\begin{table}[!htbp]
+\centering
+\caption{Same-Information Arms, Structural Ablations, and Descriptive Arms: Mean $J$ per Cell (Columns: $N/\rho_{\mathrm{net}}$; Measured Rectifier; 40 Test Seeds). Marker: Tier of P-DWS Versus That Arm; P-DWS w/o Spillover Is Tested Only Against the 12 Comparison Methods (Table~\ref{tab:s-alltests}); $^{\dagger}$Descriptive Arm, Not Tested}
+\label{tab:s-ablation}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.75in}cccccccc@{}}
+\toprule
+Arm & 9/0.9 & 9/1.0 & 9/1.1 & 9/1.2 & 16/0.9 & 16/1.0 & 16/1.1 & 16/1.2 \\
+\midrule
+P-DWS & \textbf{0.0200} & \textbf{0.0392} & \textbf{0.0825} & \textbf{0.1455} & \textbf{0.0317} & \textbf{0.0646} & \textbf{0.1235} & \textbf{0.1853} \\
+\midrule
+Greedy+S & 0.0214\,-- & 0.0823\,$\bullet$ & 0.1589\,$\bullet$ & 0.2360\,$\bullet$ & 0.0386\,-- & 0.1132\,$\bullet$ & 0.2107\,$\bullet$ & 0.2809\,$\bullet$ \\
+SoC-0.2+S & 0.0249\,$\circ$ & 0.0553\,$\bullet$ & 0.1273\,$\bullet$ & 0.2120\,$\bullet$ & 0.0433\,$\bullet$ & 0.1009\,$\bullet$ & 0.1837\,$\bullet$ & 0.2545\,$\bullet$ \\
+TUSA+S & 0.0639\,$\bullet$ & 0.1329\,$\bullet$ & 0.2007\,$\bullet$ & 0.2567\,$\bullet$ & 0.1099\,$\bullet$ & 0.1731\,$\bullet$ & 0.2300\,$\bullet$ & 0.2803\,$\bullet$ \\
+Fluid-RS+S & 0.1284\,$\bullet$ & 0.1782\,$\bullet$ & 0.2331\,$\bullet$ & 0.2877\,$\bullet$ & 0.1690\,$\bullet$ & 0.2131\,$\bullet$ & 0.2621\,$\bullet$ & 0.3102\,$\bullet$ \\
+\midrule
+P-DWS w/o spillover & 0.0239 & 0.0467 & 0.0961 & 0.1597 & 0.0406 & 0.0795 & 0.1397 & 0.2010 \\
+P-DWS w/o outage memory & 0.0216\,$\circ$ & 0.0434\,$\circ$ & 0.0951\,$\bullet$ & 0.1750\,$\bullet$ & 0.0356\,$\circ$ & 0.0786\,$\bullet$ & 0.1520\,$\bullet$ & 0.2233\,$\bullet$ \\
+P-DWS, uniform weights & 0.0286\,$\circ$ & 0.0518\,$\bullet$ & 0.1004\,$\bullet$ & 0.1642\,$\bullet$ & 0.0416\,$\circ$ & 0.0816\,$\bullet$ & 0.1413\,$\bullet$ & 0.2025\,$\bullet$ \\
+P-DWS, linear energy bound & 0.0200\,-- & 0.0392\,-- & 0.0824\,-- & 0.1455\,-- & 0.0316\,-- & 0.0645\,-- & 0.1235\,-- & 0.1854\,-- \\
+\midrule
+Two-sided penalty, physical storage, no bonus$^{\dagger}$ & 0.0194 & 0.0376 & 0.0813 & 0.1448 & 0.0314 & 0.0644 & 0.1235 & 0.1853 \\
+Two-sided penalty, fixed target$^{\dagger}$ & 0.0209 & 0.0418 & 0.0936 & 0.1736 & 0.0353 & 0.0783 & 0.1517 & 0.2243 \\
+One-sided penalty, zero target, no bonus$^{\dagger}$ & 0.2263 & 0.2863 & 0.3371 & 0.3807 & 0.2458 & 0.3040 & 0.3540 & 0.3969 \\
+Fluid (default parameters)$^{\dagger}$ & 0.0576 & 0.0867 & 0.1419 & 0.2033 & 0.1064 & 0.1448 & 0.1953 & 0.2474 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

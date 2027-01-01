@@ -1,0 +1,4 @@
+2026-12-31 21:02:25 REG memo40 jobs 2 skipped 0 add 0baf7263b0a3
+2026-12-31 21:12:36 16 64 1.2 91000 A prep 87.2 sec 523.2 MB 282 err [] bad 0
+2026-12-31 21:14:56 25 55 1.2 91000 A prep 105.4 sec 645.5 MB 365 err [] bad 0
+完成 {"rows": 2, "entries": 12, "err": 0, "timeout": 0, "inst_err": 0, "consist_bad": 0, "econsist_bad": 0, "ebal_bad": 0, "planned_rows": 2, "planned_entries": 12, "uniq": 2, "stop": false, "done": true}

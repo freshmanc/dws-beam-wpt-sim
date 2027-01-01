@@ -1,0 +1,40 @@
+\begin{table}[!htbp]
+\centering
+\caption{Descriptive: Mean and Maximum Outage (\%, Averages Over Seeds 84000--84079; Columns: $N/\rhonet$) and Relative Reduction $r$ of P-DWS in $J_\lambda$ Over the Six Settings With $\rhonet\ge1.0$ (\%, 95\% Seed Bootstrap) When the Same Runs Are Scored With Other Weights $\lambda$. All Methods Were Set and Tuned for $\lambda=0.5$; None Was Retuned for Another $\lambda$}
+\label{tab:s-tunedG-lambda}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Outage (\%) & 9/0.9 & 9/1.0 & 9/1.1 & 9/1.2 & 16/0.9 & 16/1.0 & 16/1.1 & 16/1.2\\
+\midrule \multicolumn{9}{@{}l}{Mean outage}\\
+P-DWS & 2.13 & 3.48 & 6.73 & 12.66 & 2.18 & 4.34 & 9.12 & 15.05 \\
+Backlog variant & 2.02 & 3.35 & 6.66 & 12.59 & 2.04 & 4.08 & 8.57 & 14.24 \\
+SoC-0.2, adopted & 2.00 & 3.25 & 6.36 & 11.73 & 1.88 & 3.80 & 7.87 & 12.96 \\
+Greedy, adopted & 1.88 & 3.03 & 6.19 & 12.07 & 1.77 & 3.61 & 7.80 & 13.21 \\
+Greedy-P, adopted & 1.97 & 3.25 & 6.78 & 12.72 & 1.88 & 3.87 & 8.27 & 13.66 \\
+Fluid-RS, adopted & 2.59 & 4.54 & 8.82 & 14.62 & 3.26 & 6.06 & 10.57 & 15.83 \\
+Fluid-RS, original & 3.03 & 5.16 & 9.70 & 15.51 & 3.94 & 6.96 & 11.61 & 16.84 \\
+\midrule \multicolumn{9}{@{}l}{Maximum outage}\\
+P-DWS & 2.51 & 4.07 & 7.76 & 14.08 & 4.08 & 7.89 & 14.52 & 21.05 \\
+Backlog variant & 2.44 & 4.00 & 7.89 & 14.64 & 4.06 & 7.99 & 15.14 & 22.44 \\
+SoC-0.2, adopted & 2.63 & 4.40 & 9.40 & 19.89 & 4.67 & 10.19 & 20.81 & 30.65 \\
+Greedy, adopted & 2.54 & 3.99 & 8.39 & 17.94 & 4.52 & 9.46 & 19.20 & 28.21 \\
+Greedy-P, adopted & 2.57 & 4.11 & 9.08 & 18.91 & 4.67 & 10.03 & 20.19 & 28.93 \\
+Fluid-RS, adopted & 4.24 & 8.15 & 15.00 & 21.56 & 10.79 & 16.23 & 22.66 & 28.39 \\
+Fluid-RS, original & 5.95 & 9.15 & 15.61 & 22.14 & 13.44 & 18.02 & 23.52 & 28.97 \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$r$ of P-DWS against & $\lambda=0$ (mean only) & $\lambda=0.25$ & $\lambda=0.5$ & $\lambda=0.75$ & $\lambda=1$ (maximum only)\\
+\midrule
+SoC-0.2, adopted & $-$11.8 [$-$13.3, $-$10.5] & 4.2 [3.2, 5.3] & 14.5 [12.8, 16.5] & 21.8 [19.8, 24.1] & 27.2 [25.0, 29.6] \\
+Greedy, adopted & $-$11.9 [$-$13.5, $-$10.6] & 0.6 [$-$0.0, 1.3] & 9.3 [8.1, 10.6] & 15.6 [14.1, 17.3] & 20.4 [18.7, 22.3] \\
+Greedy-P, adopted & $-$5.8 [$-$6.7, $-$5.1] & 5.6 [4.7, 6.8] & 13.6 [12.1, 15.4] & 19.5 [17.6, 21.6] & 24.0 [21.9, 26.2] \\
+Fluid-RS, adopted & 15.0 [12.6, 17.7] & 23.8 [20.9, 27.0] & 30.0 [26.9, 33.4] & 34.5 [31.4, 37.9] & 38.1 [34.9, 41.4] \\
+\bottomrule
+\end{tabular}
+\end{table}

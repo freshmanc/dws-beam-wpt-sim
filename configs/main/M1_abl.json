@@ -1,0 +1,63 @@
+{
+ "exp": "S6_M1",
+ "purpose": "formal",
+ "_note": "同信息对照与结构消融,与主表同实例",
+ "timeout": {
+  "fast_s": 7200,
+  "slow_s": 21600
+ },
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "seeds": [
+  81000,
+  81040
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ],
+ "cfgs": {
+  "A": {
+   "rect": "xiaoA",
+   "agg_lb": true
+  }
+ },
+ "methods": [
+  "greedy_s",
+  "soc02_s",
+  "xu_all_s",
+  "fluid_rs_s",
+  "pdws_nospill",
+  "pdws_sq",
+  [
+   "pdws_nomem",
+   "pdws",
+   {
+    "kappa": 0.0
+   }
+  ],
+  [
+   "pdws_eLin",
+   "pdws",
+   {
+    "emax_rect": false
+   }
+  ],
+  "rec_clip",
+  "rec_fix",
+  "s1_untuned"
+ ],
+ "code_sha": "a2a4f352f7ba"
+}

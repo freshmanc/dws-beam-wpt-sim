@@ -1,0 +1,101 @@
+{
+ "exp": "SMOKE",
+ "stage": "G",
+ "purpose": "dev",
+ "seeds": [
+  91000,
+  91001
+ ],
+ "rhos": [
+  1.0
+ ],
+ "cfgs": {
+  "A": {
+   "rect": "xiaoA"
+  }
+ },
+ "cache_hmax": 300,
+ "arms": [
+  [
+   "pdws",
+   "pdws",
+   {}
+  ],
+  [
+   "dws0",
+   "dws0",
+   {}
+  ],
+  [
+   "fluid_adopt",
+   "fluid_x",
+   {
+    "c": 0.5,
+    "M": 4,
+    "m": 1,
+    "L": 1,
+    "D": 1,
+    "B": "B2",
+    "Q": 1000000.0,
+    "b": 0.2
+   }
+  ],
+  [
+   "fluid_def",
+   "fluid_x",
+   {
+    "c": 0.5,
+    "M": 4,
+    "m": 1,
+    "L": 0,
+    "D": 0,
+    "B": "B0",
+    "Q": 1000000.0
+   }
+  ],
+  [
+   "soc02_F",
+   "soc_s",
+   {
+    "band": 0.5,
+    "q": 1,
+    "norm": "abs"
+   }
+  ],
+  [
+   "greedy_F",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 100.0,
+    "p": 1,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "gpred_F",
+   "gpred_s",
+   {
+    "H": 30,
+    "a": 0.25,
+    "u": "U5",
+    "R": "D",
+    "norm": "abs"
+   }
+  ]
+ ],
+ "timeout_s": 7200,
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ]
+}

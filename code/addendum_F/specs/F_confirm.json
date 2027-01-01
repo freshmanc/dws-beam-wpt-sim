@@ -1,0 +1,138 @@
+{
+ "exp": "F",
+ "stage": "confirm",
+ "purpose": "dev",
+ "seeds": [
+  91010,
+  91020
+ ],
+ "cfgs": {
+  "lin": {},
+  "A": {
+   "rect": "xiaoA"
+  }
+ },
+ "cache_hmax": 60,
+ "arms": [
+  [
+   "soc02_def",
+   "soc_s",
+   {
+    "band": 0.2,
+    "q": 0,
+    "norm": "abs"
+   }
+  ],
+  [
+   "soc02_sel",
+   "soc_s",
+   {
+    "band": 0.5,
+    "q": 1,
+    "norm": "abs"
+   }
+  ],
+  [
+   "soc02_ns",
+   "soc_x",
+   {
+    "band": 0.3,
+    "q": 2,
+    "norm": "abs"
+   }
+  ],
+  [
+   "greedy_def",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 1.0,
+    "p": 1,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "greedy_sel",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 100.0,
+    "p": 1,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "greedy_ns",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 300.0,
+    "p": 4,
+    "norm": "abs"
+   }
+  ],
+  [
+   "gpred_defD",
+   "gpred_s",
+   {
+    "H": 60,
+    "a": 1,
+    "u": "U1",
+    "R": "D",
+    "norm": "abs"
+   }
+  ],
+  [
+   "gpred_defB",
+   "gpred_s",
+   {
+    "H": 60,
+    "a": 1,
+    "u": "U1",
+    "R": "B",
+    "norm": "abs"
+   }
+  ],
+  [
+   "gpred_sel",
+   "gpred_s",
+   {
+    "H": 30,
+    "a": 0.25,
+    "u": "U5",
+    "R": "D",
+    "norm": "abs"
+   }
+  ],
+  [
+   "gpred_ns",
+   "gpred_x",
+   {
+    "H": 60,
+    "a": 0.5,
+    "u": "U3"
+   }
+  ]
+ ],
+ "timeout_s": 7200,
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ]
+}

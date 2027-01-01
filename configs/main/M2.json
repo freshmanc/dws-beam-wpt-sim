@@ -1,0 +1,77 @@
+{
+ "exp": "S6_M2",
+ "purpose": "formal",
+ "_note": "门槛节点+观测层",
+ "timeout": {
+  "fast_s": 7200,
+  "slow_s": 21600
+ },
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "seeds": [
+  81000,
+  81040
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ],
+ "cfgs": {
+  "thr_obs": {
+   "rect": "xiaoA",
+   "node": {
+    "h_on": 0.08,
+    "e_rst_s": 2.0
+   },
+   "obs": {
+    "period": 5,
+    "delay": 1,
+    "loss": 0.05,
+    "noise": 0.01,
+    "mode": "dr",
+    "e_rep": 0.0001,
+    "dr_node": true
+   }
+  }
+ },
+ "methods": [
+  "pdws",
+  "dws0",
+  "greedy",
+  "soc0",
+  "soc02",
+  "xu_all",
+  "sawada_rr",
+  "sawada_mm",
+  "sawada_mmw",
+  [
+   "fluid",
+   "fluid",
+   {
+    "cell": 0.125,
+    "n_occ": 8
+   }
+  ],
+  "fluid_rs",
+  [
+   "haste_h1",
+   "haste_fn1",
+   {
+    "H": 1
+   }
+  ]
+ ],
+ "code_sha": "a2a4f352f7ba"
+}

@@ -1,0 +1,30 @@
+\begin{table}[!htbp]
+\centering
+\caption{Threshold Nodes With the Observation Layer, 13 One-Factor Variations: Mean $J$ of the Five Core Methods (160 Runs per Level) and, in Parentheses, the Change From the Nominal Threshold-Node Setting of the Same Seeds. Marker: Tier of P-DWS Versus That Method}
+\label{tab:s-thrscan}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.9in}ccccc@{}}
+\toprule
+Level & P-DWS & Backlog variant & Greedy & SoC-0.2 & Fluid-RS \\
+\midrule
+Nominal & 0.0908 & 0.0915 & 0.1462 & 0.1374 & 0.1395 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{One-factor variations}}\\
+Exact observation & \makecell{0.0879\\($-$0.0029)} & \makecell{0.0886\,--\\($-$0.0028)} & \makecell{0.1443\,$\bullet$\\($-$0.0019)} & \makecell{0.1347\,$\bullet$\\($-$0.0027)} & \makecell{0.1368\,$\bullet$\\($-$0.0027)} \\
+Report period 1\,s & \makecell{0.1028\\(+0.0120)} & \makecell{0.1023\,--\\(+0.0108)} & \makecell{0.1756\,$\bullet$\\(+0.0294)} & \makecell{0.1503\,$\bullet$\\(+0.0129)} & \makecell{0.1505\,$\bullet$\\(+0.0110)} \\
+Report period 10\,s & \makecell{0.0898\\($-$0.0010)} & \makecell{0.0904\,--\\($-$0.0011)} & \makecell{0.1442\,$\bullet$\\($-$0.0020)} & \makecell{0.1361\,$\bullet$\\($-$0.0013)} & \makecell{0.1381\,$\bullet$\\($-$0.0014)} \\
+Report delay 5\,s & \makecell{0.0910\\(+0.0002)} & \makecell{0.0915\,--\\(+0.0001)} & \makecell{0.1465\,$\bullet$\\(+0.0003)} & \makecell{0.1375\,$\bullet$\\(+0.0001)} & \makecell{0.1395\,$\bullet$\\(0.0000)} \\
+Report loss 20\% & \makecell{0.0909\\(+0.0001)} & \makecell{0.0915\,--\\(0.0000)} & \makecell{0.1465\,$\bullet$\\(+0.0003)} & \makecell{0.1374\,$\bullet$\\(0.0000)} & \makecell{0.1395\,$\bullet$\\(0.0000)} \\
+Report energy 0.5\,mJ & \makecell{0.1027\\(+0.0119)} & \makecell{0.1022\,--\\(+0.0108)} & \makecell{0.1626\,$\bullet$\\(+0.0164)} & \makecell{0.1495\,$\bullet$\\(+0.0121)} & \makecell{0.1505\,$\bullet$\\(+0.0110)} \\
+Load extrapolation w/o dead reckoning & \makecell{0.0907\\($-$0.0002)} & \makecell{0.2181\,$\bullet$\\(+0.1266)} & \makecell{0.1442\,$\bullet$\\($-$0.0020)} & \makecell{0.1370\,$\bullet$\\($-$0.0004)} & \makecell{0.1395\,$\bullet$\\(0.0000)} \\
+Restart with network rejoin & \makecell{0.5226\\(+0.4318)} & \makecell{0.4657\,$\blacktriangle$\\(+0.3742)} & \makecell{0.3128\,$\blacktriangle$\\(+0.1666)} & \makecell{0.3552\,$\blacktriangle$\\(+0.2178)} & \makecell{0.5813\,--\\(+0.4418)} \\
+Restart energy 0\,s of load & \makecell{0.0884\\($-$0.0024)} & \makecell{0.0889\,--\\($-$0.0026)} & \makecell{0.1420\,$\bullet$\\($-$0.0042)} & \makecell{0.1338\,$\bullet$\\($-$0.0036)} & \makecell{0.1356\,$\bullet$\\($-$0.0038)} \\
+Restart energy 10\,s of load & \makecell{0.1044\\(+0.0136)} & \makecell{0.1049\,--\\(+0.0134)} & \makecell{0.1699\,$\bullet$\\(+0.0237)} & \makecell{0.1552\,$\bullet$\\(+0.0178)} & \makecell{0.1595\,$\bullet$\\(+0.0201)} \\
+Start-up threshold $0.05C$ & \makecell{0.0907\\($-$0.0001)} & \makecell{0.0912\,--\\($-$0.0003)} & \makecell{0.1540\,$\bullet$\\(+0.0078)} & \makecell{0.1377\,$\bullet$\\(+0.0003)} & \makecell{0.1397\,$\bullet$\\(+0.0002)} \\
+Start-up threshold $0.15C$ & \makecell{0.0932\\(+0.0024)} & \makecell{0.0933\,--\\(+0.0019)} & \makecell{0.1403\,$\bullet$\\($-$0.0060)} & \makecell{0.1369\,$\bullet$\\($-$0.0005)} & \makecell{0.1411\,$\bullet$\\(+0.0016)} \\
+Start-up threshold $0.33C$ & \makecell{0.1021\\(+0.0113)} & \makecell{0.1007\,--\\(+0.0092)} & \makecell{0.1417\,$\bullet$\\($-$0.0045)} & \makecell{0.1461\,$\bullet$\\(+0.0087)} & \makecell{0.1492\,$\bullet$\\(+0.0097)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+

@@ -1,0 +1,71 @@
+{
+ "exp": "S6_R23",
+ "purpose": "formal",
+ "_note": "阵列硬件误差",
+ "timeout": {
+  "fast_s": 7200,
+  "slow_s": 21600
+ },
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "seeds": [
+  81000,
+  81020
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ],
+ "cfgs": {
+  "ph5": {
+   "rect": "xiaoA",
+   "arr": {
+    "phase_deg": 5.0
+   }
+  },
+  "ph10": {
+   "rect": "xiaoA",
+   "arr": {
+    "phase_deg": 10.0
+   }
+  },
+  "ph20": {
+   "rect": "xiaoA",
+   "arr": {
+    "phase_deg": 20.0
+   }
+  },
+  "fail5": {
+   "rect": "xiaoA",
+   "arr": {
+    "fail": 0.05
+   }
+  },
+  "fail10": {
+   "rect": "xiaoA",
+   "arr": {
+    "fail": 0.1
+   }
+  }
+ },
+ "methods": [
+  "pdws",
+  "dws0",
+  "greedy",
+  "soc02",
+  "fluid_rs"
+ ],
+ "code_sha": "a2a4f352f7ba"
+}

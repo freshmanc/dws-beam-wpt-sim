@@ -1,0 +1,48 @@
+{
+ "exp": "REG",
+ "stage": "gpred10",
+ "purpose": "regress",
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ]
+ ],
+ "seeds": [
+  91000,
+  91001
+ ],
+ "rhos": [
+  1.0
+ ],
+ "cfgs": {
+  "lin": {}
+ },
+ "cache_hmax": 300,
+ "arms": [
+  [
+   "ref10",
+   "greedy_pred",
+   {
+    "H": 10
+   }
+  ],
+  [
+   "cache10",
+   "gpred_x",
+   {
+    "H": 10,
+    "a": 1,
+    "u": "U1"
+   }
+  ]
+ ],
+ "pairs": [
+  [
+   "cache10",
+   "ref10"
+  ]
+ ],
+ "timeout_s": 7200
+}

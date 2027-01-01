@@ -1,0 +1,15 @@
+\begin{tabular}{p{0.40\textwidth}cccccc}
+\toprule
+ & \multicolumn{3}{c}{Example~A} & \multicolumn{3}{c}{Example~B}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Rule & $V=10$ & $100$ & $1000$ & $V=10$ & $100$ & $1000$\\
+\midrule
+Relaxed benchmark $\Jr(1)$ & 0.5263 & 0.5263 & 0.5263 & 0.5625 & 0.5625 & 0.5625\\
+P-DWS ($\chi\in\{0.5,4\}$, $g_0\in\{300,C/\ell\}$) & 0.5263 & 0.5263 & 0.5263 & 0.6000 & 0.5625 & 0.5625\\
+Two-sided penalty, physical storage, relative target (ablation arm) & 0.5263 & 0.7500 & 0.7500 & 0.6000 & 0.5625 & 0.5625\\
+Two-sided penalty, physical storage, $\vartheta\equiv\vtm$ & 0.7500 & 0.7500 & 0.7500 & 0.5625 & 0.5625 & 0.5625\\
+Two-sided penalty, shadow storage, $\vartheta\equiv\vtm$ & 0.7500 & 0.7500 & 0.7500 & 0.5625 & 0.5625 & 0.5625\\
+One-sided penalty, shadow storage, $\vartheta\equiv\vtm$ & 0.5263 & 0.5263 & 0.5263 & 0.5625 & 0.5625 & 0.5625\\
+Backlog variant & 0.5387 & 0.5387 & 0.5387 & 0.5735 & 0.5735 & 0.5735\\
+\bottomrule
+\end{tabular}

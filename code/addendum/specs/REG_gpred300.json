@@ -1,0 +1,48 @@
+{
+ "exp": "REG",
+ "stage": "gpred300",
+ "purpose": "regress",
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ]
+ ],
+ "seeds": [
+  91000,
+  91001
+ ],
+ "rhos": [
+  1.0
+ ],
+ "cfgs": {
+  "lin": {}
+ },
+ "cache_hmax": 300,
+ "arms": [
+  [
+   "ref300",
+   "greedy_pred",
+   {
+    "H": 300
+   }
+  ],
+  [
+   "cache300",
+   "gpred_x",
+   {
+    "H": 300,
+    "a": 1,
+    "u": "U1"
+   }
+  ]
+ ],
+ "pairs": [
+  [
+   "cache300",
+   "ref300"
+  ]
+ ],
+ "timeout_s": 7200
+}

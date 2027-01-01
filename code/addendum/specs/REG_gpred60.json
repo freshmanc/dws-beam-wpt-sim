@@ -1,0 +1,56 @@
+{
+ "exp": "REG",
+ "stage": "gpred60",
+ "purpose": "regress",
+ "seeds": [
+  91000,
+  91001
+ ],
+ "rhos": [
+  1.0
+ ],
+ "cfgs": {
+  "lin": {},
+  "A": {
+   "rect": "xiaoA"
+  }
+ },
+ "cache_hmax": 300,
+ "arms": [
+  [
+   "ref60",
+   "greedy_pred",
+   {
+    "H": 60
+   }
+  ],
+  [
+   "cache60",
+   "gpred_x",
+   {
+    "H": 60,
+    "a": 1,
+    "u": "U1"
+   }
+  ]
+ ],
+ "pairs": [
+  [
+   "cache60",
+   "ref60"
+  ]
+ ],
+ "timeout_s": 7200,
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ]
+}

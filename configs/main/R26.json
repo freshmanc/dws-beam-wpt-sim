@@ -1,0 +1,53 @@
+{
+ "exp": "S6_R26",
+ "purpose": "formal",
+ "_note": "时隙长度",
+ "timeout": {
+  "fast_s": 7200,
+  "slow_s": 21600
+ },
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "seeds": [
+  81000,
+  81020
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ],
+ "cfgs": {
+  "dt0.5": {
+   "rect": "xiaoA",
+   "dt": 0.5
+  },
+  "dt2": {
+   "rect": "xiaoA",
+   "dt": 2.0
+  },
+  "dt5": {
+   "rect": "xiaoA",
+   "dt": 5.0
+  }
+ },
+ "methods": [
+  "pdws",
+  "dws0",
+  "greedy",
+  "soc02",
+  "fluid_rs"
+ ],
+ "code_sha": "a2a4f352f7ba"
+}

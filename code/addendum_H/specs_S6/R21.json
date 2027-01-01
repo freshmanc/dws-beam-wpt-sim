@@ -1,0 +1,53 @@
+{
+ "exp": "S6_R21",
+ "purpose": "formal",
+ "_note": "位置误差",
+ "timeout": {
+  "fast_s": 7200,
+  "slow_s": 21600
+ },
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "seeds": [
+  81000,
+  81020
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ],
+ "cfgs": {
+  "pos0.02": {
+   "rect": "xiaoA",
+   "pos_sigma": 0.02
+  },
+  "pos0.05": {
+   "rect": "xiaoA",
+   "pos_sigma": 0.05
+  },
+  "pos0.2": {
+   "rect": "xiaoA",
+   "pos_sigma": 0.2
+  }
+ },
+ "methods": [
+  "pdws",
+  "dws0",
+  "greedy",
+  "soc02",
+  "fluid_rs"
+ ],
+ "code_sha": "a2a4f352f7ba"
+}

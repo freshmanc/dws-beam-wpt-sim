@@ -1,0 +1,172 @@
+{
+ "families": {
+  "F1": {
+   "code_size": 112,
+   "sig_all": 105,
+   "tiers": {
+    "m. loss": 3,
+    "m. win": 6,
+    "n.d.d.": 4,
+    "win": 99
+   }
+  },
+  "F10": {
+   "code_size": 28,
+   "sig_all": 21,
+   "tiers": {
+    "n.d.d.": 7,
+    "win": 21
+   }
+  },
+  "F11": {
+   "code_size": 20,
+   "sig_all": 18,
+   "tiers": {
+    "m. win": 4,
+    "n.d.d.": 1,
+    "win": 15
+   }
+  },
+  "F12": {
+   "code_size": 64,
+   "sig_all": 48,
+   "tiers": {
+    "m. win": 2,
+    "n.d.d.": 14,
+    "win": 48
+   }
+  },
+  "F13": {
+   "code_size": 12,
+   "sig_all": 11,
+   "tiers": {
+    "m. win": 3,
+    "win": 9
+   }
+  },
+  "F14": {
+   "code_size": 8,
+   "sig_all": 7,
+   "tiers": {
+    "m. loss": 1,
+    "m. win": 1,
+    "win": 6
+   }
+  },
+  "F15": {
+   "code_size": 12,
+   "sig_all": 12,
+   "tiers": {
+    "m. loss": 3,
+    "win": 9
+   }
+  },
+  "F16": {
+   "code_size": 16,
+   "sig_all": 13,
+   "tiers": {
+    "m. loss": 2,
+    "m. win": 3,
+    "win": 11
+   }
+  },
+  "F17": {
+   "code_size": 4,
+   "sig_all": 4,
+   "tiers": {
+    "m. loss": 2,
+    "m. win": 2
+   }
+  },
+  "F18": {
+   "code_size": 18,
+   "sig_all": 11,
+   "tiers": {
+    "loss": 4,
+    "m. loss": 8,
+    "m. win": 3,
+    "n.d.d.": 3
+   }
+  },
+  "F2": {
+   "code_size": 8,
+   "sig_all": 7,
+   "tiers": {
+    "equiv.": 8
+   }
+  },
+  "F3": {
+   "code_size": 128,
+   "sig_all": 122,
+   "tiers": {
+    "m. win": 4,
+    "n.d.d.": 5,
+    "win": 119
+   }
+  },
+  "F4": {
+   "code_size": 24,
+   "sig_all": 16,
+   "tiers": {
+    "m. win": 5,
+    "n.d.d.": 8,
+    "win": 11
+   }
+  },
+  "F5": {
+   "code_size": 104,
+   "sig_all": 97,
+   "tiers": {
+    "m. loss": 1,
+    "m. win": 5,
+    "n.d.d.": 6,
+    "win": 92
+   }
+  },
+  "F6": {
+   "code_size": 88,
+   "sig_all": 81,
+   "tiers": {
+    "m. loss": 3,
+    "m. win": 2,
+    "n.d.d.": 4,
+    "win": 79
+   }
+  },
+  "F7": {
+   "code_size": 8,
+   "sig_all": 6,
+   "tiers": {
+    "n.d.d.": 2,
+    "win": 6
+   }
+  },
+  "F8": {
+   "code_size": 52,
+   "sig_all": 40,
+   "tiers": {
+    "loss": 3,
+    "n.d.d.": 12,
+    "win": 37
+   }
+  },
+  "F9": {
+   "code_size": 12,
+   "sig_all": 10,
+   "tiers": {
+    "m. win": 1,
+    "n.d.d.": 2,
+    "win": 9
+   }
+  }
+ },
+ "sig_all_total": 629,
+ "tiers": {
+  "equiv.": 8,
+  "loss": 7,
+  "m. loss": 23,
+  "m. win": 41,
+  "n.d.d.": 68,
+  "win": 571
+ }
+}

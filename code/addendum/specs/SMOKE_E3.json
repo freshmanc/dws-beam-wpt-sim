@@ -1,0 +1,105 @@
+{
+ "stage": "E3",
+ "cfgs": {
+  "rejoin300": {
+   "rect": "xiaoA",
+   "node": {
+    "h_on": 0.08,
+    "e_rst_s": 300.0
+   },
+   "obs": {
+    "period": 5,
+    "delay": 1,
+    "loss": 0.05,
+    "noise": 0.01,
+    "mode": "dr",
+    "e_rep": 0.0001,
+    "dr_node": true
+   }
+  },
+  "m2def": {
+   "rect": "xiaoA",
+   "node": {
+    "h_on": 0.08,
+    "e_rst_s": 2.0
+   },
+   "obs": {
+    "period": 5,
+    "delay": 1,
+    "loss": 0.05,
+    "noise": 0.01,
+    "mode": "dr",
+    "e_rep": 0.0001,
+    "dr_node": true
+   }
+  }
+ },
+ "arms": [
+  [
+   "a",
+   "pdws",
+   {}
+  ],
+  [
+   "b",
+   "pdws_r",
+   {
+    "reset_on_restart": true
+   }
+  ],
+  [
+   "b2",
+   "pdws_r",
+   {
+    "reset_on_restart": true,
+    "no_drain_off": true
+   }
+  ],
+  [
+   "c",
+   "pdws",
+   {
+    "shadow": false
+   }
+  ],
+  [
+   "d",
+   "pdws",
+   {
+    "kappa": 0.0
+   }
+  ],
+  [
+   "e",
+   "dws0",
+   {}
+  ],
+  [
+   "f",
+   "greedy",
+   {}
+  ],
+  [
+   "g",
+   "soc02",
+   {}
+  ]
+ ],
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ]
+ ],
+ "seeds": [
+  91000,
+  91001
+ ],
+ "rhos": [
+  1.0
+ ],
+ "purpose": "dev",
+ "exp": "SMOKE",
+ "timeout_s": 7200
+}

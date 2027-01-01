@@ -1,0 +1,40 @@
+{
+ "exp": "F_REF",
+ "purpose": "dev",
+ "code_sha": "a2a4f352f7ba",
+ "seeds": [
+  91000,
+  91002
+ ],
+ "cfgs": {
+  "lin": {},
+  "A": {
+   "rect": "xiaoA"
+  }
+ },
+ "methods": [
+  "pdws",
+  "dws0",
+  "pdws_nospill",
+  "soc02_s",
+  "greedy_s"
+ ],
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ]
+}

@@ -1,0 +1,22 @@
+\begin{table}[!htbp]
+\centering
+\caption{Tuning Grid of SoC-0.2: Relative Change $R$ of the Summed Mean $J$ Against the Default (\%; Development Seeds 91000--91009, Linear Rectifier, Six Settings With $\rhonet\ge1.0$, 60 Instances per Configuration). Bold: Selected; $^\ast$: Default}
+\label{tab:s-tune-soc}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{4}{c}{absorbed energy in J} & \multicolumn{4}{c}{in seconds of own load}\\
+Band & $q{=}0$ & $q{=}1$ & $q{=}2$ & $q{=}4$ & $q{=}0$ & $q{=}1$ & $q{=}2$ & $q{=}4$\\
+\midrule
+0 & +70.2 & & & & +91.7 & & & \\
+0.05 & +7.4 & +4.6 & +3.5 & +3.1 & +60.9 & +56.6 & +53.3 & +48.1 \\
+0.1 & $-$0.6 & $-$6.9 & $-$8.8 & $-$8.0 & +58.2 & +48.3 & +40.6 & +31.3 \\
+0.2 & 0.0$^\ast$ & $-$12.9 & $-$14.6 & $-$12.0 & +61.4 & +39.7 & +26.7 & +16.6 \\
+0.3 & +6.0 & $-$14.0 & \textbf{$-$15.5} & $-$12.3 & +67.7 & +35.1 & +19.0 & +13.3 \\
+0.5 & +16.9 & $-$14.2 & $-$15.6 & $-$12.3 & +83.6 & +27.8 & +15.0 & +13.0 \\
+0.7 & +25.8 & $-$14.1 & $-$15.6 & $-$12.3 & +98.8 & +25.7 & +14.8 & +13.0 \\
+1.0 & +42.2 & $-$14.1 & $-$15.6 & $-$12.3 & +164.9 & +25.7 & +14.8 & +13.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

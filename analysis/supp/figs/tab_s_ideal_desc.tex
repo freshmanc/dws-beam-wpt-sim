@@ -1,0 +1,28 @@
+\begin{table}[!htbp]
+\centering
+\caption{Ideal Nodes (Main Comparison, Measured Rectifier): Mean $J$ and Descriptive Outage Metrics (Averages Over the 320 Runs of the Eight Cells; an Outage Second Has More Than Half of the Demand Unmet; Post-Unblinding, Descriptive)}
+\label{tab:s-ideal-desc}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Method & Mean $J$ & Outage episodes & Longest outage & Lost samples \\
+ & & per node & (s, worst node) & per node \\
+\midrule
+\textbf{P-DWS} & 0.0865 & 10.8 & 164 & 274 \\
+Backlog variant & 0.0870 & 9.1 & 166 & 266 \\
+\midrule
+Greedy & 0.1509 & 101.3 & 166 & 421 \\
+Greedy-P & 0.1388 & 68.3 & 169 & 378 \\
+SoC-0 & 0.2422 & 262.2 & 214 & 717 \\
+SoC-0.2 & 0.1340 & 11.5 & 203 & 310 \\
+TUSA & 0.1964 & 15.5 & 240 & 343 \\
+HASTE ($H{=}1$\,s) & 0.1943 & 14.4 & 239 & 339 \\
+HASTE ($H{=}60$\,s) & 0.2208 & 15.0 & 253 & 402 \\
+Group-RR & 0.2890 & 79.1 & 231 & 618 \\
+Group-MM & 0.3063 & 94.9 & 235 & 683 \\
+Group-MMW & 0.3372 & 130.0 & 235 & 803 \\
+Fluid & 0.1474 & 19.0 & 240 & 386 \\
+Fluid-RS & 0.1337 & 19.4 & 224 & 359 \\
+\bottomrule
+\end{tabular}
+\end{table}

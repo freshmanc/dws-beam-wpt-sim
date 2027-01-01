@@ -1,0 +1,39 @@
+{
+ "exp": "G_REF",
+ "purpose": "dev",
+ "code_sha": "a2a4f352f7ba",
+ "methods": [
+  "pdws",
+  "dws0",
+  "fluid_rs",
+  "fluid_rs_s"
+ ],
+ "seeds": [
+  91000,
+  91002
+ ],
+ "cfgs": {
+  "lin": {},
+  "A": {
+   "rect": "xiaoA"
+  }
+ },
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ]
+}

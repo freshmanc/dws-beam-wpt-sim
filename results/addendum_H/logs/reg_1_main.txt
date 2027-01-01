@@ -1,0 +1,29 @@
+REG_base 对 REF_G:实例 16/16,应有 16,键和版本相符 True
+  pdws      排程 16  J 16  U 16  全同 16/16  过
+  dws0      排程 16  J 16  U 16  全同 16/16  过
+  soc02_F   排程 16  J 16  U 16  全同 16/16  过
+  greedy_F  排程 16  J 16  U 16  全同 16/16  过
+  gpred_F   排程 16  J 16  U 16  全同 16/16  过
+  fluid_G   排程 16  J 16  U 16  全同 16/16  过
+  按条件: A N9K20 48/48;A N16K40 48/48
+  小计 96/96
+REG_cond 对 REF_cond:实例 96/96,应有 96,键和版本相符 True
+  pdws      排程 96  J 96  U 96  全同 96/96  过
+  dws0      排程 96  J 96  U 96  全同 96/96  过
+  按条件: fail10 N9K20 16/16;fail10 N16K40 16/16;gerr3 N9K20 16/16;gerr3 N16K40 16/16;ph20 N9K20 16/16;ph20 N16K40 16/16;pos0.2 N9K20 16/16;pos0.2 N16K40 16/16;rice-4.3 N9K20 16/16;rice-4.3 N16K40 16/16;thr_obs N9K20 16/16;thr_obs N16K40 16/16
+  小计 192/192
+REG_scale 对 REF_scale:实例 16/16,应有 16,键和版本相符 True
+  pdws      排程 16  J 16  U 16  全同 16/16  过
+  dws0      排程 16  J 16  U 16  全同 16/16  过
+  按条件: A N4K9 8/8;A N16K24 8/8;A N16K64 8/8;A N25K55 8/8
+  小计 32/32
+REG_scale 对 REG_memo40:实例 2/2,应有 2,键和版本相符 True
+  pdws      排程 2  J 2  U 2  全同 2/2  过
+  dws0      排程 2  J 2  U 2  全同 2/2  过
+  soc02_F   排程 2  J 2  U 2  全同 2/2  过
+  greedy_F  排程 2  J 2  U 2  全同 2/2  过
+  gpred_F   排程 2  J 2  U 2  全同 2/2  过
+  fluid_G   排程 2  J 2  U 2  全同 2/2  过
+  按条件: A N16K64 6/6;A N25K55 6/6
+  小计 12/12
+逐位比对: 全部一致 [True, True, True, True]

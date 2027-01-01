@@ -1,0 +1,40 @@
+{
+ "exp": "S6_M1L",
+ "purpose": "formal",
+ "_note": "线性参照列慢基线,80 例",
+ "timeout": {
+  "fast_s": 7200,
+  "slow_s": 21600
+ },
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "seeds": [
+  81000,
+  81020
+ ],
+ "rhos": [
+  1.0,
+  1.2
+ ],
+ "cfgs": {
+  "lin": {
+   "agg_lb": true
+  }
+ },
+ "methods": [
+  "greedy_pred",
+  "haste_fn1"
+ ],
+ "split_methods": true,
+ "code_sha": "a2a4f352f7ba"
+}

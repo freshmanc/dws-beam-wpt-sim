@@ -1,0 +1,25 @@
+条件 规模  实例数  准备秒  各方法秒  合计均值  合计最大  内存MB最大  正式段实例数  正式段核时h
+A         N4 K9    4    3.2  pdws 1.5 dws0 1.2 soc02_F 1.2 greedy_F 1.2 gpred_F 1.2 fluid_G 1.5    11.2   11.3     90   80   0.25
+A         N9 K20   8    8.1  pdws 2.3 dws0 2.0 soc02_F 1.7 greedy_F 2.0 gpred_F 2.0 fluid_G 2.1    20.4   21.0    195  160   0.90
+A         N16K24   4   16.8  pdws 4.0 dws0 3.8 soc02_F 2.4 greedy_F 3.7 gpred_F 3.8 fluid_G 3.0    37.5   38.3    363   80   0.83
+A         N16K40   8   31.7  pdws 6.4 dws0 6.2 soc02_F 3.1 greedy_F 6.1 gpred_F 6.2 fluid_G 3.8    63.5   65.3    839  160   2.82
+A         N16K64   4   60.4  pdws 13.1 dws0 12.8 soc02_F 4.6 greedy_F 12.5 gpred_F 12.6 fluid_G 5.2   121.3  124.7   1992   80   2.70
+A         N25K55   4   72.4  pdws 22.6 dws0 22.3 soc02_F 5.9 greedy_F 21.8 gpred_F 21.9 fluid_G 6.6   173.4  183.1   2283   80   3.85
+fail10    N9 K20   8    8.1  pdws 20.6 dws0 2.0 soc02_F 1.7 greedy_F 2.0 gpred_F 2.0 fluid_G 2.1    38.6   39.2    250  160   1.72
+fail10    N16K40   8   31.8  pdws 129.6 dws0 6.0 soc02_F 2.9 greedy_F 6.0 gpred_F 6.0 fluid_G 3.4   185.8  188.0   1224  160   8.26
+gerr3     N9 K20   8    8.1  pdws 3.4 dws0 2.4 soc02_F 2.1 greedy_F 2.4 gpred_F 2.4 fluid_G 2.2    23.1   23.7    216  160   1.03
+gerr3     N16K40   8   31.8  pdws 7.8 dws0 6.8 soc02_F 3.7 greedy_F 6.8 gpred_F 6.8 fluid_G 3.9    67.5   69.7    862  160   3.00
+ph20      N9 K20   8    8.1  pdws 20.6 dws0 2.0 soc02_F 1.7 greedy_F 2.0 gpred_F 2.0 fluid_G 2.1    38.6   39.2    250  160   1.71
+ph20      N16K40   8   31.9  pdws 129.6 dws0 6.0 soc02_F 2.9 greedy_F 6.1 gpred_F 6.1 fluid_G 3.4   186.0  188.1   1224  160   8.27
+pos0.2    N9 K20   8    8.2  pdws 7.8 dws0 5.7 soc02_F 5.4 greedy_F 5.7 gpred_F 5.7 fluid_G 5.8    44.3   45.8    307  160   1.97
+pos0.2    N16K40   8   31.9  pdws 38.3 dws0 27.7 soc02_F 24.4 greedy_F 27.6 gpred_F 27.7 fluid_G 25.1   202.7  207.0   1589  160   9.01
+rice-4.3  N9 K20   8    8.2  pdws 3.1 dws0 2.5 soc02_F 2.2 greedy_F 2.5 gpred_F 2.5 fluid_G 2.5    23.4   23.9    223  160   1.04
+rice-4.3  N16K40   8   31.8  pdws 8.5 dws0 7.1 soc02_F 3.9 greedy_F 7.0 gpred_F 7.0 fluid_G 4.4    69.7   71.5    905  160   3.10
+thr_obs   N9 K20   8    8.2  pdws 3.0 dws0 2.6 soc02_F 2.3 greedy_F 2.6 gpred_F 2.6 fluid_G 2.7    24.1   24.8    195  160   1.07
+thr_obs   N16K40   8   31.8  pdws 7.1 dws0 6.9 soc02_F 3.8 greedy_F 6.8 gpred_F 6.9 fluid_G 4.3    67.6   69.8    843  160   3.00
+occ_REG_base:16 份,平均 13.4 s,最大 20.9 s,正式段 1.19 核时
+occ_REG_scale:32 份,平均 22.4 s,最大 41.2 s,正式段 3.98 核时
+cache_REG_cond:4 份,平均 26.8 s,最大 43.0 s,正式段 0.59 核时
+cache_REG_base:4 份,平均 26.9 s,最大 43.3 s,正式段 0.60 核时
+cache_REG_scale:8 份,平均 49.0 s,最大 93.9 s,正式段 2.18 核时
+正式段估计:准备数据 8.5 核时 = 1.1 h;跑实例 54.5 核时 = 6.8 h;合计 7.9 h(8 进程,按检查时 8 进程并发的实测秒数)

@@ -1,0 +1,104 @@
+{
+ "exp": "SMOKE",
+ "stage": "F",
+ "purpose": "dev",
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ]
+ ],
+ "seeds": [
+  91000,
+  91001
+ ],
+ "rhos": [
+  1.0
+ ],
+ "cfgs": {
+  "A": {
+   "rect": "xiaoA"
+  }
+ },
+ "cache_hmax": 300,
+ "arms": [
+  [
+   "pdws",
+   "pdws",
+   {}
+  ],
+  [
+   "dws0",
+   "dws0",
+   {}
+  ],
+  [
+   "pdws_ns",
+   "pdws",
+   {
+    "spill_aware": false
+   }
+  ],
+  [
+   "soc02_adopt",
+   "soc_s",
+   {
+    "band": 0.3,
+    "q": 2,
+    "norm": "abs"
+   }
+  ],
+  [
+   "greedy_adopt",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 300.0,
+    "p": 4,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "gpred_adopt",
+   "gpred_s",
+   {
+    "H": 60,
+    "a": 0.5,
+    "u": "U3",
+    "R": "B",
+    "norm": "abs"
+   }
+  ],
+  [
+   "soc02_ns",
+   "soc_x",
+   {
+    "band": 0.3,
+    "q": 2,
+    "norm": "abs"
+   }
+  ],
+  [
+   "greedy_ns",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 300.0,
+    "p": 4,
+    "norm": "abs"
+   }
+  ],
+  [
+   "gpred_ns",
+   "gpred_x",
+   {
+    "H": 60,
+    "a": 0.5,
+    "u": "U3"
+   }
+  ]
+ ],
+ "timeout_s": 7200
+}

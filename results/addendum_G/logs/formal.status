@@ -1,0 +1,5 @@
+2026-12-31 13:38:44 正式段启动
+2026-12-31 13:59:02 正式段的占用样本完成
+2026-12-31 14:08:09 正式段的预测量缓存完成
+2026-12-31 15:06:17 G_formal 完成:{"rows": 640, "entries": 4480, "err": 0, "timeout": 0, "inst_err": 0, "consist_bad": 0, "econsist_bad": 0, "ebal_bad": 0, "planned_rows": 640, "planned_entries": 4480, "uniq": 640, "stop": false, "done": true}
+2026-12-31 15:06:17 正式段全部完成;揭盲用 G_summ.py formal,另行处理

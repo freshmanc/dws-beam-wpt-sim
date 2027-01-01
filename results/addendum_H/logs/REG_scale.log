@@ -1,0 +1,18 @@
+2026-12-31 20:59:22 REG scale jobs 16 skipped 0 add 0baf7263b0a3
+2026-12-31 21:01:21 16 64 1.2 91001 A prep 58.9 sec 60.6 MB 1731 err [] bad 0
+2026-12-31 21:01:21 16 64 1.0 91001 A prep 59.7 sec 60.0 MB 1731 err [] bad 0
+2026-12-31 21:01:23 16 64 1.2 91000 A prep 59.8 sec 61.6 MB 1992 err [] bad 0
+2026-12-31 21:01:26 16 64 1.0 91000 A prep 63.2 sec 61.5 MB 1992 err [] bad 0
+2026-12-31 21:02:00 16 24 1.0 91000 A prep 17.1 sec 21.1 MB 363 err [] bad 0
+2026-12-31 21:02:00 16 24 1.0 91001 A prep 16.5 sec 20.1 MB 326 err [] bad 0
+2026-12-31 21:02:00 16 24 1.2 91000 A prep 17.1 sec 21.2 MB 363 err [] bad 0
+2026-12-31 21:02:03 16 24 1.2 91001 A prep 16.5 sec 20.1 MB 326 err [] bad 0
+2026-12-31 21:02:07 25 55 1.2 91001 A prep 68.3 sec 97.1 MB 1979 err [] bad 0
+2026-12-31 21:02:08 25 55 1.0 91001 A prep 72.0 sec 94.5 MB 1979 err [] bad 0
+2026-12-31 21:02:11 4 9 1.0 91000 A prep 3.3 sec 8.0 MB 90 err [] bad 0
+2026-12-31 21:02:11 4 9 1.0 91001 A prep 3.2 sec 7.8 MB 88 err [] bad 0
+2026-12-31 21:02:11 4 9 1.2 91000 A prep 3.3 sec 8.0 MB 90 err [] bad 0
+2026-12-31 21:02:14 4 9 1.2 91001 A prep 3.2 sec 7.8 MB 88 err [] bad 0
+2026-12-31 21:02:20 25 55 1.2 91000 A prep 72.6 sec 106.1 MB 2281 err [] bad 0
+2026-12-31 21:02:25 25 55 1.0 91000 A prep 76.6 sec 106.5 MB 2283 err [] bad 0
+完成 {"rows": 16, "entries": 96, "err": 0, "timeout": 0, "inst_err": 0, "consist_bad": 0, "econsist_bad": 0, "ebal_bad": 0, "planned_rows": 16, "planned_entries": 96, "uniq": 16, "stop": false, "done": true}

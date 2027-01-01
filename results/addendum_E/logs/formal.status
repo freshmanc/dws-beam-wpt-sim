@@ -1,0 +1,6 @@
+2026-12-29 17:29:00 正式段启动
+2026-12-29 21:46:29 E1_formal_A 完成:{"rows": 320, "entries": 5760, "err": 0, "timeout": 0, "inst_err": 0, "consist_bad": 0, "econsist_bad": 0, "ebal_bad": 0, "planned_rows": 320, "planned_entries": 5760, "uniq": 320, "stop": false, "done": true}
+2026-12-29 23:52:20 E1_formal_lin 完成:{"rows": 160, "entries": 2880, "err": 0, "timeout": 0, "inst_err": 0, "consist_bad": 0, "econsist_bad": 0, "ebal_bad": 0, "planned_rows": 160, "planned_entries": 2880, "uniq": 160, "stop": false, "done": true}
+2026-12-29 23:57:45 E2 正式段的预测量缓存完成
+2026-12-30 01:43:33 E2_formal 完成:{"rows": 320, "entries": 2560, "err": 0, "timeout": 0, "inst_err": 0, "consist_bad": 0, "econsist_bad": 0, "ebal_bad": 0, "planned_rows": 320, "planned_entries": 2560, "uniq": 320, "stop": false, "done": true}
+2026-12-30 01:43:33 正式段全部完成;揭盲用 add_summ.py e1 / e2 / combine,另行处理

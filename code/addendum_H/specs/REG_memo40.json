@@ -1,0 +1,88 @@
+{
+ "exp": "REG",
+ "stage": "memo40",
+ "purpose": "regress",
+ "seeds": [
+  91000,
+  91001
+ ],
+ "cases": [
+  [
+   25,
+   55,
+   2.5
+  ],
+  [
+   16,
+   64,
+   2
+  ]
+ ],
+ "rhos": [
+  1.2
+ ],
+ "cfgs": {
+  "A": {
+   "rect": "xiaoA"
+  }
+ },
+ "arms": [
+  [
+   "pdws",
+   "pdws",
+   {}
+  ],
+  [
+   "dws0",
+   "dws0",
+   {}
+  ],
+  [
+   "soc02_F",
+   "soc_s",
+   {
+    "band": 0.5,
+    "q": 1,
+    "norm": "abs"
+   }
+  ],
+  [
+   "greedy_F",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 100.0,
+    "p": 1,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "gpred_F",
+   "gpred_s",
+   {
+    "H": 30,
+    "a": 0.25,
+    "u": "U5",
+    "R": "D",
+    "norm": "abs"
+   }
+  ],
+  [
+   "fluid_G",
+   "fluid_x",
+   {
+    "c": 0.5,
+    "M": 4,
+    "m": 16,
+    "L": 0,
+    "D": 0,
+    "B": "B1",
+    "Q": 1000000.0
+   }
+  ]
+ ],
+ "cache_hmax": 30,
+ "timeout_s": 7200,
+ "memo_max": 40
+}

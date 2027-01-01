@@ -1,0 +1,59 @@
+{
+ "exp": "S6_R28",
+ "purpose": "formal",
+ "_note": "[NEW] 结算层时变莱斯衰落(空间相关,K 取工厂实测)",
+ "timeout": {
+  "fast_s": 7200,
+  "slow_s": 21600
+ },
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "seeds": [
+  81000,
+  81020
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ],
+ "cfgs": {
+  "rice5.5": {
+   "rect": "xiaoA",
+   "fade": {
+    "K_db": 5.5
+   }
+  },
+  "rice3.2": {
+   "rect": "xiaoA",
+   "fade": {
+    "K_db": 3.2
+   }
+  },
+  "rice-4.3": {
+   "rect": "xiaoA",
+   "fade": {
+    "K_db": -4.3
+   }
+  }
+ },
+ "methods": [
+  "pdws",
+  "dws0",
+  "greedy",
+  "soc02",
+  "fluid_rs"
+ ],
+ "code_sha": "a2a4f352f7ba"
+}

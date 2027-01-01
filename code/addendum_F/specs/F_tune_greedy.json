@@ -1,0 +1,786 @@
+{
+ "exp": "F",
+ "stage": "tune_greedy",
+ "purpose": "dev",
+ "seeds": [
+  91000,
+  91010
+ ],
+ "rhos": [
+  1.0,
+  1.1,
+  1.2
+ ],
+ "cfgs": {
+  "lin": {}
+ },
+ "arms": [
+  [
+   "G01",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 1.0,
+    "p": 0.5,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G02",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 1.0,
+    "p": 1,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G03",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 1.0,
+    "p": 2,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G04",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 1.0,
+    "p": 4,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G05",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 3.0,
+    "p": 0.5,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G06",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 3.0,
+    "p": 1,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G07",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 3.0,
+    "p": 2,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G08",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 3.0,
+    "p": 4,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G09",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 10.0,
+    "p": 0.5,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G10",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 10.0,
+    "p": 1,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G11",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 10.0,
+    "p": 2,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G12",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 10.0,
+    "p": 4,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G13",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 30.0,
+    "p": 0.5,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G14",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 30.0,
+    "p": 1,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G15",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 30.0,
+    "p": 2,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G16",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 30.0,
+    "p": 4,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G17",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 100.0,
+    "p": 0.5,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G18",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 100.0,
+    "p": 1,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G19",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 100.0,
+    "p": 2,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G20",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 100.0,
+    "p": 4,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G21",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 300.0,
+    "p": 0.5,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G22",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 300.0,
+    "p": 1,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G23",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 300.0,
+    "p": 2,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G24",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 300.0,
+    "p": 4,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G25",
+   "greedy_x",
+   {
+    "form": "lin",
+    "p": 1,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G26",
+   "greedy_x",
+   {
+    "form": "lin",
+    "p": 2,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G27",
+   "greedy_x",
+   {
+    "form": "lin",
+    "p": 4,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G28",
+   "greedy_x",
+   {
+    "form": "exp",
+    "tau_u": 10.0,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G29",
+   "greedy_x",
+   {
+    "form": "exp",
+    "tau_u": 30.0,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G30",
+   "greedy_x",
+   {
+    "form": "exp",
+    "tau_u": 100.0,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G31",
+   "greedy_x",
+   {
+    "form": "exp",
+    "tau_u": 300.0,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G32",
+   "greedy_x",
+   {
+    "form": "exp",
+    "tau_u": 1000.0,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G33",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 1.0,
+    "p": 0.5,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G34",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 1.0,
+    "p": 1,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G35",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 1.0,
+    "p": 2,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G36",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 1.0,
+    "p": 4,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G37",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 3.0,
+    "p": 0.5,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G38",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 3.0,
+    "p": 1,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G39",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 3.0,
+    "p": 2,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G40",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 3.0,
+    "p": 4,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G41",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 10.0,
+    "p": 0.5,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G42",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 10.0,
+    "p": 1,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G43",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 10.0,
+    "p": 2,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G44",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 10.0,
+    "p": 4,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G45",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 30.0,
+    "p": 0.5,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G46",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 30.0,
+    "p": 1,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G47",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 30.0,
+    "p": 2,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G48",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 30.0,
+    "p": 4,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G49",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 100.0,
+    "p": 0.5,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G50",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 100.0,
+    "p": 1,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G51",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 100.0,
+    "p": 2,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G52",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 100.0,
+    "p": 4,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G53",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 300.0,
+    "p": 0.5,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G54",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 300.0,
+    "p": 1,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G55",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 300.0,
+    "p": 2,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G56",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 300.0,
+    "p": 4,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G57",
+   "greedy_x",
+   {
+    "form": "lin",
+    "p": 1,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G58",
+   "greedy_x",
+   {
+    "form": "lin",
+    "p": 2,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G59",
+   "greedy_x",
+   {
+    "form": "lin",
+    "p": 4,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G60",
+   "greedy_x",
+   {
+    "form": "exp",
+    "tau_u": 10.0,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G61",
+   "greedy_x",
+   {
+    "form": "exp",
+    "tau_u": 30.0,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G62",
+   "greedy_x",
+   {
+    "form": "exp",
+    "tau_u": 100.0,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G63",
+   "greedy_x",
+   {
+    "form": "exp",
+    "tau_u": 300.0,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G64",
+   "greedy_x",
+   {
+    "form": "exp",
+    "tau_u": 1000.0,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G65",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 300.0,
+    "p": 8,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G66",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 1000.0,
+    "p": 4,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G67",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 1000.0,
+    "p": 8,
+    "norm": "abs",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G68",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 300.0,
+    "p": 8,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G69",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 1000.0,
+    "p": 4,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ],
+  [
+   "G70",
+   "greedy_x",
+   {
+    "form": "pow",
+    "h0": 1000.0,
+    "p": 8,
+    "norm": "load",
+    "spill_aware": true
+   }
+  ]
+ ],
+ "timeout_s": 7200,
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ]
+}

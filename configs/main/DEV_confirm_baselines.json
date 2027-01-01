@@ -1,0 +1,67 @@
+{
+ "exp": "DEV_CONF_BL",
+ "purpose": "dev",
+ "_note": "开发种子 91010~91019,8 格 x 线性/曲线A;sel 臂为 12-23 调参选中的配置",
+ "timeout": {
+  "fast_s": 7200,
+  "slow_s": 21600
+ },
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "seeds": [
+  91010,
+  91020
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ],
+ "cfgs": {
+  "lin": {},
+  "A": {
+   "rect": "xiaoA"
+  }
+ },
+ "methods": [
+  "xu_all",
+  "fluid",
+  "fluid_rs",
+  [
+   "xu_sel",
+   "xu_all",
+   {
+    "V": 10.0,
+    "zeta": 0.3
+   }
+  ],
+  [
+   "fluid_sel",
+   "fluid",
+   {
+    "cell": 0.125,
+    "n_occ": 8
+   }
+  ],
+  [
+   "fluidrs_sel",
+   "fluid_rs",
+   {
+    "cell": 0.5,
+    "n_occ": 4
+   }
+  ]
+ ],
+ "code_sha": "a2a4f352f7ba"
+}

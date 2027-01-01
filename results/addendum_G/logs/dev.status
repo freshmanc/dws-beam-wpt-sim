@@ -1,0 +1,12 @@
+2026-12-31 12:17:06 开发段启动
+2026-12-31 12:18:52 G_tune1 的占用样本完成
+2026-12-31 12:43:33 G_tune1 完成:{"rows": 60, "entries": 4320, "err": 0, "timeout": 0, "inst_err": 0, "consist_bad": 0, "econsist_bad": 0, "ebal_bad": 0, "planned_rows": 60, "planned_entries": 4320, "uniq": 60, "stop": false, "done": true}
+2026-12-31 12:43:34 第一段选完,第二段的 spec 已生成
+2026-12-31 12:48:53 G_tune2 的占用样本完成
+2026-12-31 12:53:55 G_tune2 完成:{"rows": 60, "entries": 480, "err": 0, "timeout": 0, "inst_err": 0, "consist_bad": 0, "econsist_bad": 0, "ebal_bad": 0, "planned_rows": 60, "planned_entries": 480, "uniq": 60, "stop": false, "done": true}
+2026-12-31 12:53:56 选参完成
+2026-12-31 12:56:10 G_confirm 的占用样本完成
+2026-12-31 13:04:59 G_confirm 完成:{"rows": 160, "entries": 480, "err": 0, "timeout": 0, "inst_err": 0, "consist_bad": 0, "econsist_bad": 0, "ebal_bad": 0, "planned_rows": 160, "planned_entries": 480, "uniq": 160, "stop": false, "done": true}
+2026-12-31 13:35:19 确认段的冻结代码参照跑完
+2026-12-31 13:35:19 第 5 项: 全部一致
+2026-12-31 13:35:20 开发段全部完成;下一步:填附录、第二次冻结(python3 G_run.py manifest 给出机器可读行)

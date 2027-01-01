@@ -1,0 +1,206 @@
+{
+ "exp": "DEV_TUNE_BL",
+ "purpose": "dev",
+ "_note": "开发种子 91000~91009,rho>=1 六格,线性;每臂 60 实例",
+ "timeout": {
+  "fast_s": 7200,
+  "slow_s": 21600
+ },
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "seeds": [
+  91000,
+  91010
+ ],
+ "rhos": [
+  1.0,
+  1.1,
+  1.2
+ ],
+ "cfgs": {
+  "lin": {}
+ },
+ "methods": [
+  "dws0",
+  [
+   "xu_V10_z0.3",
+   "xu_all",
+   {
+    "V": 10.0,
+    "zeta": 0.3
+   }
+  ],
+  [
+   "xu_V10_z0.6",
+   "xu_all",
+   {
+    "V": 10.0,
+    "zeta": 0.6
+   }
+  ],
+  [
+   "xu_V10_z0.9",
+   "xu_all",
+   {
+    "V": 10.0,
+    "zeta": 0.9
+   }
+  ],
+  [
+   "xu_V100_z0.3",
+   "xu_all",
+   {
+    "V": 100.0,
+    "zeta": 0.3
+   }
+  ],
+  [
+   "xu_V100_z0.6",
+   "xu_all",
+   {
+    "V": 100.0,
+    "zeta": 0.6
+   }
+  ],
+  [
+   "xu_V100_z0.9",
+   "xu_all",
+   {
+    "V": 100.0,
+    "zeta": 0.9
+   }
+  ],
+  [
+   "xu_V1000_z0.3",
+   "xu_all",
+   {
+    "V": 1000.0,
+    "zeta": 0.3
+   }
+  ],
+  [
+   "xu_V1000_z0.6",
+   "xu_all",
+   {
+    "V": 1000.0,
+    "zeta": 0.6
+   }
+  ],
+  [
+   "xu_V1000_z0.9",
+   "xu_all",
+   {
+    "V": 1000.0,
+    "zeta": 0.9
+   }
+  ],
+  [
+   "fluid_c0.125_o4",
+   "fluid",
+   {
+    "cell": 0.125,
+    "n_occ": 4
+   }
+  ],
+  [
+   "fluid_c0.125_o8",
+   "fluid",
+   {
+    "cell": 0.125,
+    "n_occ": 8
+   }
+  ],
+  [
+   "fluid_c0.25_o4",
+   "fluid",
+   {
+    "cell": 0.25,
+    "n_occ": 4
+   }
+  ],
+  [
+   "fluid_c0.25_o8",
+   "fluid",
+   {
+    "cell": 0.25,
+    "n_occ": 8
+   }
+  ],
+  [
+   "fluid_c0.5_o4",
+   "fluid",
+   {
+    "cell": 0.5,
+    "n_occ": 4
+   }
+  ],
+  [
+   "fluid_c0.5_o8",
+   "fluid",
+   {
+    "cell": 0.5,
+    "n_occ": 8
+   }
+  ],
+  [
+   "fluidrs_c0.25_o4",
+   "fluid_rs",
+   {
+    "cell": 0.25,
+    "n_occ": 4
+   }
+  ],
+  [
+   "fluidrs_c0.25_o8",
+   "fluid_rs",
+   {
+    "cell": 0.25,
+    "n_occ": 8
+   }
+  ],
+  [
+   "fluidrs_c0.5_o4",
+   "fluid_rs",
+   {
+    "cell": 0.5,
+    "n_occ": 4
+   }
+  ],
+  [
+   "fluidrs_c0.5_o8",
+   "fluid_rs",
+   {
+    "cell": 0.5,
+    "n_occ": 8
+   }
+  ],
+  [
+   "fluidrs_c1_o4",
+   "fluid_rs",
+   {
+    "cell": 1.0,
+    "n_occ": 4
+   }
+  ],
+  [
+   "fluidrs_c1_o8",
+   "fluid_rs",
+   {
+    "cell": 1.0,
+    "n_occ": 8
+   }
+  ]
+ ],
+ "split_methods": true,
+ "code_sha": "a2a4f352f7ba"
+}

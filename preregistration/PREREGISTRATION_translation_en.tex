@@ -1,0 +1,859 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array,multirow,makecell,tabularx,longtable}
+\usepackage{url,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\sloppy
+\DeclareMathOperator*{\argmax}{arg\,max}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\btil}{\tilde b}
+\newcommand{\util}{\tilde u}
+\newcommand{\Rtil}{\tilde R}
+\newcommand{\ebar}{\bar e}
+\newcommand{\phib}{\bar\phi}
+\newcommand{\Gbar}{\bar G}
+\newcommand{\Ycap}{Y^{\mathrm{cap}}}
+\newcommand{\vtm}{\vartheta^{\max}}
+\newcommand{\vtl}{\vartheta^{\min}}
+\newcommand{\Jr}{J^{\mathrm{rlx}}}
+\newcommand{\JrT}{J^{\mathrm{rlx}}_T}
+\newcommand{\Pos}{\mathcal{P}}
+\newcommand{\Ach}{\mathcal{E}}
+\newcommand{\mvec}{\mathbf m}
+\newcommand{\pos}[1]{\bigl(#1\bigr)^{+}}
+\newcommand{\rhonet}{\rho_{\mathrm{net}}}
+\title{English Translation of the Preregistration}
+\author{Jing Li and Ming Zhu}
+\date{}
+\begin{document}
+\maketitle
+\noindent This file reproduces the translation printed in the Supplementary Material of the paper as a standalone document. Section, table, and proposition references to ``the paper'' or ``the supplement'' refer to the published article.
+
+% English translation of the frozen preregistration and of its post-unblinding revision.
+\section{English Translation of the Preregistration}\label{sec:prereg}
+
+{\sloppy\emph{Status of this translation.} The preregistration was written and frozen in Chinese. This section is an English translation provided for reference only; the Chinese originals are authoritative. Two files are involved:
+\begin{itemize}
+\item the frozen preregistration (third version), SHA-1 \texttt{9ade6fe8\allowbreak cd53c2b1\allowbreak 8ffc96d2\allowbreak 568ef0bd\allowbreak 80c38e6e}, frozen before any test seed was run;
+\item the revised preregistration, SHA-1 \texttt{26f5ac69\allowbreak 4fd4a111\allowbreak 54763c7d\allowbreak f567b285\allowbreak 1897dda7}, written after unblinding. It consists of the frozen text, byte-identical, followed by one appended section (``Deviation~5''), translated in Section~\ref{sec:prereg-rev}.
+\end{itemize}
+}
+
+\emph{Conventions of the translation.} The headings keep the section numbers of the original (\S0--\S13), and cross-references such as ``\S4.11'' refer to them. Internal experiment, method, family, file, and function names of the original are replaced by the public names used in the paper; for example, the 18 test families are labeled F1--F18 (Table~\ref{tab:prereg-families}). The original uses working symbols that differ from the paper; we write the paper's symbols throughout: penalty slope $\chi$ (original $c$), target step $\mu$ (original $\kappa$), bonus cap $\Gbar$ (original $\Gamma$), memory cap $\Ycap$ (original $H$), demand per slot $d_k$ (original $L$), load weight $\nu_k$ (original $\omega$), target $\vartheta$ (original $\theta$). The pathwise properties called ``Proposition~2'' in the original are Proposition~1 of the paper, and are cited as such. The text was written for a public audience; logistics-only material (machine-time accounting, batching, file locations, command lines, processor pinning, and the parse log of \S13) is summarized, and every criterion, test family, tier rule, threshold, seed range, method list, parameter value, check list, and rerun, stop, and deviation rule is translated item by item. Bracketed notes marked ``Translator's note'' are not part of the original.
+
+\subsection*{Preamble of the original}
+This file is the frozen document and is written to a publishable standard. The following items are entered in the text: the code version and the SHA-1 of the 23 formal specification files (\S1.5); the results of tuning the strong baselines (\S3.3, \S3.4); and the conclusions of the pre-freeze checks (\S4.10, \S4.11, \S4.16, \S12, \S13). At the freeze, this file is copied verbatim and accompanied by a checksum file whose first word is its SHA-1.
+
+The study is entirely simulation. The evaluated method is P-DWS (perturbed deficit-weighted scheduling). The backlog variant is the ablation comparator obtained from P-DWS by removing the $z$ queue and the target $\vartheta$. [Translator's note: the paper describes the backlog variant more precisely through the rewriting of Remark~1 of the paper, which locates the elements it lacks; the sentence above is the original wording.]
+
+Notation: the ``measured rectifier curve'' is a fit to the measured 5.8~GHz rectifier curve of Xiao et al.\ (IEEE Microwave and Wireless Technology Letters, 34(1):107--110, 2024): $\eta_{\max}=0.658$, slope $s=0.148$/dB, $p_{1/2}=-1.9$~dBm, output capped at 31.0~mW. ``Core comparators'' are the backlog variant, Greedy, SoC-0.2, and Fluid-RS.
+
+%-------------------------------------------------------------------
+\subsection{\texorpdfstring{\S0}{0} Summary}\label{sec:prereg-summary}
+\begin{enumerate}
+\item \textbf{Seeds.} Formal results use only the test seeds 81000--81039: 40 per cell for main-table experiments; the first 20 (81000--81019) per cell for scans; the first 10 for the small-instance experiment and for the LP lower bound of the storage scan. Verified: \emph{a given seed shares all random quantities across the values of $\rhonet$} (trajectories, shutdown events, load weights, initial storage fractions); only the loads are scaled with $\rhonet$ (\S1.2). Hence, when cells are pooled, the independent unit is the \emph{seed}.
+\item \textbf{Seventeen experiments}: main comparison (measured rectifier); same-information comparisons and ablations; linear-rectifier reference; rectifier sensitivity; threshold nodes with observation layer; threshold and observation scan; position error; spillover threshold; array hardware errors; scale; small-instance experiment; slot length; receiver gain mismatch; time-varying Rician fading; objective weight $\lambda$; storage scan; plus the pre-freeze tuning of the strong baselines on development seeds (no formal results).
+\item \textbf{Test families are fixed once}: 18 families, \textbf{718} tests, of which 710 are two-sided Wilcoxon difference tests and 8 are TOST equivalence tests. Holm correction within each family, $\alpha=0.05$. Any summary sentence that spans two or more families requires every comparison it relies on to remain significant under the Holm correction of all 718 tests jointly (\S5.5). Incomplete comparisons are handled by \S5.7; family sizes do not change.
+\item \textbf{All P-DWS parameters are fixed} (\S3.1). Of the comparators, the three strong baselines (Fluid, Fluid-RS, TUSA) are tuned on development seeds by a rule fixed in advance (\S3.4); the others use default parameters, with sources listed item by item (\S3.3). No parameter is tuned on the test range.
+\item \textbf{Machine time}: about 124--126~h of net machine time with eight processes, about 5.2 days of wall-clock time, about 6 days with a 15\% margin (\S8). The pre-freeze work on development seeds is complete (\S8.1, \S10, \S12).
+\item \textbf{What may be written is fixed in advance}: ``win'' and ``marginal win'' are worded differently; ``comparable'' may be supported only by TOST; the theoretical properties of P-DWS may be written only with the template of \S4.1; every robustness experiment has a fixed wording (\S4).
+\end{enumerate}
+
+%-------------------------------------------------------------------
+\subsection{\texorpdfstring{\S1}{1} Seeds, Independence, Code Version, Specifications}\label{sec:prereg-seeds}
+
+\subsubsection*{\S1.1 Seed allocation}
+\begin{center}\small
+\begin{tabular}{p{0.42\textwidth}llp{0.3\textwidth}}
+\toprule
+Experiment & Seeds & Count & Instances (not counting methods)\\
+\midrule
+Main comparison, same-information/ablations, linear reference (fast methods) & 81000--81039 & 40 & 8 cells $\times$ 40 $=$ 320\\
+Threshold nodes; objective weight & 81000--81039 & 40 & 320; objective weight: 320 $\times$ 4 values of $\lambda$\\
+Linear reference, slow baselines & 81000--81019 & 20 & $\rhonet\in\{1.0,1.2\}\times N\in\{9,16\}\times20=80$\\
+Rectifier sensitivity, threshold/observation scan, position error, spillover threshold, array errors, slot length, gain mismatch, fading, storage scan & 81000--81019 & 20 & 8 cells $\times$ 20 $=$ 160 per level\\
+Scale & 81000--81019 & 20 & 15 new $(N,K)\times\rhonet\in\{1.0,1.2\}\times20$\\
+LP lower bound of the storage scan & 81000--81009 & 10 & $N=9$, $\rhonet=1.2$, 5 storage levels $=50$, plus 10 at $C/\ell=300$ without the storage cap\\
+Small-instance experiment & 81000--81009 & 10 & $N=4$, $K=8$, $T=600$, $\rhonet\in\{1.6,2.0\}$: 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item Seed ranges are written in the specifications as half-open intervals $[81000,81040)$.
+\item \textbf{Reuse of the zero level.} In scans, the ``unperturbed'' level is taken directly from the main comparison on the same seeds (81000--81019) with the measured rectifier: position error $\sigma=0$; spillover thresholds $(\epsilon_{\mathrm{sched}},\epsilon_{\mathrm{score}})=(0.01,0.01)$; slot length $\Delta t=1$; gain mismatch 0~dB; ``no fading''; and $N=9$, $K=20$ for the scale experiment. Pairs are aligned by the instance key $(N,K,\text{layout},\text{seed},\rhonet)$, and the instance descriptors (mean load, shutdown fraction, number of entry events, and under the measured rectifier the rescaled load) are asserted to be equal.
+\item The $C/\ell=300$ level of the storage scan is rerun and must agree bit for bit with the main comparison and the linear reference on the same seeds (a consistency check).
+\item \textbf{Ranges for regression only, never for results}: 80000--80999 (test range of the preliminary study). The development ranges 91000--91019, 92000--92019, 93000--93103, and 93400--93409 have been used (\S10). The pre-freeze round of this study used only the 91 and 93 ranges: 93000--93003 for the solvability smoke test of the small-instance experiment and the LP timing of the storage scan, 93400--93409 for other smoke tests, and 91000--91019 for tuning and confirming the strong baselines.
+\end{itemize}
+
+\subsubsection*{\S1.2 Independence of a seed across cells (verified)}
+\begin{itemize}
+\item \textbf{Code reading.} The instance generator opens four independent random streams per seed: pallet motion (main stream), workstation choice, shutdown arrivals and durations, and load weights with initial storage fractions. $\rhonet$ appears only in the load line, load $=\rhonet\times$ supply $\times$ weight. Hence, for one seed, trajectories, shutdowns, and initial storage fractions are identical at all four values of $\rhonet$.
+\item \textbf{Measurement} (development seeds 93000 and 93001, $N=9$, $\rhonet=0.9$ against 1.2): arc lengths, positions, availability, shutdown events, and $b(0)/C$ are identical bit for bit; the load ratio is exactly 1.3333 ($=1.2/0.9$). For the same seed, $N=9$ and $N=16$ have different initial storage fractions (different $K$, different sampling order), but the shutdown arrivals use the same random stream.
+\item \textbf{Conclusion and procedure.} Tests by cell (40 or 20 seeds per cell) have mutually independent units and are unaffected. Every test that pools cells \emph{aggregates by seed}: each seed averages its paired differences over all cells of the level ($N=9$ and $N=16$ both count), giving one number, and the Wilcoxon test is applied to these numbers. Independent units: 20 for scans, 40 for the objective-weight experiment, 20 per $(N,K)$ for the scale experiment. Every bootstrap \emph{resamples whole seed clusters}: a drawn seed brings its pairs in all relevant cells.
+\end{itemize}
+
+\subsubsection*{\S1.3 Code version}
+\begin{itemize}
+\item The code version of the frozen code is the first 12 hexadecimal digits of the SHA-1 of the list of SHA-1 values of all simulator source files, frozen helper files, and frozen data files.
+\item Frozen code version \textbf{a2a4f352f7ba} (manifest of 49 files: 17 top-level source files, 4 frozen source files, 2 compliance tables, 26 archived expected-shutdown files, 1 extended compliance table). On this version three regression suites and the unit self-test were rerun, all passing: main table of the preliminary study, 6 instances $\times$ 12 methods, 72/72 identical bit for bit; P-DWS family 14/14 identical; preliminary small trial 54/54 identical; unit self-test 52 items passed; synthetic-data self-test of the summary script passed.
+\item The SHA-1 of the 49 manifest files were recomputed one by one on the compute server: 0 mismatches.
+\item Attached to the frozen version: the full manifest, Python 3.12.3, numpy 2.4.4, scipy 1.17.1.
+\end{itemize}
+
+\subsubsection*{\S1.4 List of specifications (frozen SHA-1)}
+\begingroup\small
+\begin{longtable}{p{0.40\textwidth}p{0.36\textwidth}r}
+\toprule
+Specification & SHA-1 & Jobs\\
+\midrule\endhead
+\bottomrule\endfoot
+Main comparison, fast methods & \texttt{f8010d9a\allowbreak 3cf483bb\allowbreak f90420b3\allowbreak b64104d5\allowbreak a39af129} & 320\\
+Main comparison, slow methods & \texttt{cb2bf7da\allowbreak 006545bf\allowbreak 45bffb31\allowbreak cf303ff7\allowbreak ea247537} & 640\\
+Same-information comparisons and ablations & \texttt{f2ad46fd\allowbreak eca954d3\allowbreak c65945d2\allowbreak 8fd4e34d\allowbreak 58d3eb78} & 320\\
+Linear reference, fast methods & \texttt{9126f914\allowbreak 13a0e694\allowbreak f11073f1\allowbreak 117c0e7c\allowbreak 50dce3c2} & 320\\
+Linear reference, slow methods & \texttt{9da8d117\allowbreak 22672684\allowbreak eb54286c\allowbreak 4b0f7d69\allowbreak 0602fd66} & 160\\
+Rectifier sensitivity & \texttt{a3d9db16\allowbreak 622e05ca\allowbreak 4edb9352\allowbreak 617e9921\allowbreak feab8442} & 320\\
+Threshold nodes with observation layer & \texttt{633f102c\allowbreak d4f5b67e\allowbreak 107b8e28\allowbreak 7b5fd32f\allowbreak 5b52c481} & 320\\
+Threshold and observation scan & \texttt{eb452643\allowbreak d13b17c8\allowbreak cb8c13d2\allowbreak ee7ee05e\allowbreak 6b90e061} & 2080\\
+Position error & \texttt{276a04e1\allowbreak b5f41273\allowbreak 642eae5c\allowbreak 474f53ed\allowbreak 23ac5ddc} & 480\\
+Spillover threshold & \texttt{1d206a10\allowbreak bd900886\allowbreak 9959f1f6\allowbreak 69b9a22d\allowbreak 5acdf53a} & 1120\\
+Array hardware errors & \texttt{ef95dcbe\allowbreak 7376078f\allowbreak f1cca757\allowbreak a8db8999\allowbreak 2754c432} & 800\\
+Scale & \texttt{4033a142\allowbreak 8e2d23be\allowbreak 25464274\allowbreak a01edbd8\allowbreak c5f15bf1} & 600\\
+Small-instance experiment & \texttt{d10c45b9\allowbreak 8f83f694\allowbreak 82967c27\allowbreak 328f1fa2\allowbreak 24cf1f44} & 20\\
+Slot length & \texttt{8c8209be\allowbreak bd108ebd\allowbreak cf166dbd\allowbreak 0dd06142\allowbreak 2730c911} & 480\\
+Receiver gain mismatch & \texttt{3e8b3a0e\allowbreak a4342b7d\allowbreak aeb12ca8\allowbreak 37c01167\allowbreak 3b02226c} & 320\\
+Time-varying Rician fading & \texttt{98c6e848\allowbreak eaea5d99\allowbreak df46d167\allowbreak 54f8970d\allowbreak 1be7068d} & 480\\
+Objective weight $\lambda$ & \texttt{a3b73c6a\allowbreak 13d30408\allowbreak 8a53b98b\allowbreak 7557d364\allowbreak d76383c7} & 1280\\
+Storage scan, $C/\ell=150$ & \texttt{548c5e08\allowbreak b93d3d41\allowbreak 9034af0f\allowbreak 4df40dc2\allowbreak 639fe819} & 320\\
+Storage scan, $C/\ell=300$ & \texttt{6defe548\allowbreak 32548c09\allowbreak b9ffd1e1\allowbreak d5a8980f\allowbreak b2021d34} & 320\\
+Storage scan, $C/\ell=600$ & \texttt{6ad58147\allowbreak 5749a6ad\allowbreak b782e7b4\allowbreak 3e6e3eab\allowbreak 5ec5c788} & 320\\
+Storage scan, $C/\ell=1200$ & \texttt{5aa00bf2\allowbreak 0bb0b561\allowbreak 0e78f61a\allowbreak eb94d4f4\allowbreak 42127911} & 320\\
+Storage scan, $C/\ell=2400$ & \texttt{cf647c91\allowbreak 3602941a\allowbreak 7fdc49b4\allowbreak 1a1ae455\allowbreak 3348dd2a} & 320\\
+Storage scan, LP lower bound & \texttt{60293aa9\allowbreak 9176171d\allowbreak 830411c4\allowbreak 69fc8449\allowbreak b9e286ec} & 50\\
+\midrule
+Pre-freeze tuning of strong baselines (development) & \texttt{4b495f2a\allowbreak c4e17a37\allowbreak 302c9d0b\allowbreak 5571d9b4\allowbreak 71ded148} & 1320\\
+Pre-freeze confirmation of strong baselines (development) & \texttt{551fbdc0\allowbreak a1ff34fb\allowbreak 71770e00\allowbreak d5d2e0e4\allowbreak 18cde11d} & 160\\
+\end{longtable}
+\endgroup
+\begin{itemize}
+\item All 25 specifications are produced by one generator script, and each carries the code version a2a4f352f7ba. Regenerating them in a scratch directory reproduced all 25 SHA-1 values.
+\item The 50 jobs of the LP specification are $N=9\times\rhonet=1.2\times$ 5 storage levels $\times$ 10 seeds; each job at $C/\ell=300$ additionally computes an LP without the storage cap, so there are 60 LPs in total (\S4.16).
+\item The two development specifications use development seeds only; their SHA-1 and results are recorded only in this table and in \S3.4, are not written as seed-protection lines (\S1.5), and cannot be used for formal runs.
+\item The tuning results of the strong baselines were entered into the generator (\S3.4), and all specifications were regenerated. Fluid adopted non-default parameters, so the fast-method specification of the main comparison automatically includes a default-parameter arm, Fluid (default parameters), which is described only and not tested.
+\end{itemize}
+
+\subsubsection*{\S1.5 Format required by the seed protection}
+The seed-protection routine of the frozen code reads the following lines from this file: exactly one line giving the 12-digit code version, alone on its line with no prefix or trailing comment; and one line per formal specification of \S1.4 (23 lines) giving its 40-digit SHA-1 and file name, alone on its line; a file name occurring twice is an error. The two development specifications are not written in this form. The frozen values are the code version a2a4f352f7ba and the 23 SHA-1 values of the formal specifications in \S1.4. [Translator's note: the 24 machine-readable lines of the original are reproduced in content by the table of \S1.4.]
+\begin{itemize}
+\item The checksum file accompanying the preregistration carries its SHA-1 as first word.
+\item \textbf{Check before running}: after the freeze and before the formal runs, the seed-protection check is called once for each of the 23 formal specifications in check-only mode (no lock written); runs start only if all pass.
+\item Formal runs are started with the frozen run script in formal mode pointing at the frozen preregistration. The first formal run writes a lock file containing the preregistration SHA-1; every generated formal instance appends one line to a seed-protection log. The exact (MILP/LP) script passes the seed protection in the same way.
+\item A specification with purpose ``formal'' may not be tried with formal mode combined with dry-run mode (the lock would be written); validation always uses copies changed to development seeds.
+\end{itemize}
+
+%-------------------------------------------------------------------
+\subsection{\texorpdfstring{\S2}{2} Common Settings}\label{sec:prereg-common}
+\begin{itemize}
+\item \textbf{Scenario}: closed-loop conveyor, pallets at 0.2~m/s, workstation stops of cycle time 20~s $\pm25\%$, $p_{\mathrm{stop}}=0.5$, accumulating conveyor with line stops. Worker entry rate $1/900$~s$^{-1}$, stay geometric with mean 110~s; on entry, zone-based shutdown (compliance table). Ceiling-mounted transmitters, scan limit $45^\circ$, $q=2$, with spillover.
+\item \textbf{Cells}: $N=9$ ($K=20$, layout scale 1) and $N=16$ ($K=40$, layout scale 2) $\times$ nominal demand-to-supply ratio $\rhonet\in\{0.9,1.0,1.1,1.2\}$, eight cells. $\rhonet$ is a nominal value net of the expected shutdown; loads are calibrated by it.
+\item \textbf{Duration}: $T=3910$~s, of which the first 3600~s are scored. Exception: the small-instance experiment uses $T=T_{\mathrm s}=600$~s (chosen by the rule of \S4.11).
+\item $J=(1-\lambda)\cdot$mean outage fraction $+\lambda\cdot$maximum outage fraction, $\lambda=0.5$ (except in the objective-weight experiment).
+\item \textbf{Main model = measured rectifier curve}: rectification acts on the total RF input of a node; loads are recalibrated to the same $\rhonet$. All methods decide with the nominal linear power and are scored with the measured curve. Sole exception: the energy bound $\ebar$ of P-DWS is computed with the measured curve; this information difference is tested by the ablation arm P-DWS with a linear energy bound (\S4.2). Under the measured curve, $\rhonet$ is a convention: each link is rectified separately and then summed.
+\item The \textbf{linear rectifier} $\eta=0.5$ is the reference column (linear-rectifier reference) and the only model covered by the theorem.
+\item \textbf{Computing}: one compute server, eight processes in parallel, pinned to a fixed set of performance cores.
+\end{itemize}
+
+%-------------------------------------------------------------------
+\subsection{\texorpdfstring{\S3}{3} Methods and Parameters}\label{sec:prereg-methods}
+
+\subsubsection*{\S3.1 P-DWS}
+\begin{center}\small
+\begin{tabular}{p{0.22\textwidth}p{0.70\textwidth}}
+\toprule
+Quantity & Value\\
+\midrule
+$V$ & 10\\
+$\chi$ (one-sided penalty slope) & 4 (parameterized as $\chi=4V/10$ at the default $V$)\\
+$\mu_0$ / $\mu$ & 5 / $\mu=\mu_0/V=0.5$\\
+$\Gbar$ & 32\\
+$g_0$ & $300~\mathrm{s}\times(C/\ell)/300$ (scaled with storage)\\
+$\Ycap$ & $3600~\mathrm{s}\times(C/\ell)/300$ (scaled with storage)\\
+target $\vartheta$ & $\max\{0,\ \vtm-\mu d\min\{\Ycap,Y^{\max}-Y\}\}$ (clipped relative target)\\
+$\vtm$ & $C+d-\ebar-dM/\chi$, $M=(A+V\lambda)/\nu+1$, $A=V(1-\lambda)/K$\\
+penalty & one-sided, $-\chi(\btil-\vartheta)^+/d$\\
+storage & shadow storage $\btil$\\
+urgency bonus & $\Gbar\min\{1,(\vartheta-\btil)^+/(g_0d)\}$\\
+$Y$ & cumulative physical outage (under the observation layer, the estimate; seconds inferred to be off count as whole seconds)\\
+$\nu$ & $\ell_k/\bar\ell$\\
+$\ebar$ & strict geometric upper bound, independent of the trajectory, computed before the run; under hardware errors amplified according to the parameters of the error distribution (\S6.4)\\
+$\lambda$ & same as in scoring\\
+spillover awareness & yes\\
+per-slot problem & spillover-aware greedy on $\sum W^+\hat e$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the default $C/\ell=300$, $g_0=300$~s and $\Ycap=3600$~s. The code defaults also contain a parameter $f_0=1.0$, which is used only with the monotone-target option and has no effect with the clipped relative target.
+
+\subsubsection*{\S3.2 Variants of P-DWS}
+\begin{center}\small
+\begin{tabular}{p{0.27\textwidth}p{0.47\textwidth}p{0.18\textwidth}}
+\toprule
+Name & Change relative to P-DWS & Used in\\
+\midrule
+P-DWS w/o spillover & score and remaining room count only the aimed-at target & ablations\\
+P-DWS with uniform weights & $\nu\equiv1$, weight further divided by $\ell$ (deficit term and delivered energy both normalized by load; see \S4.2) & ablations\\
+P-DWS w/o outage memory & $\mu=0$ ($\vartheta\equiv\vtm$; cumulative-outage memory removed) & ablations\\
+P-DWS with a linear energy bound & under the measured curve, $\ebar$ still computed with linear $\eta=0.5$ & ablations\\
+Two-sided arm with physical storage & two-sided penalty, physical storage, no urgency bonus & ablations, descriptive\\
+Two-sided arm with fixed target & two-sided penalty, $\vartheta\equiv\vtm$ & ablations, descriptive\\
+Untuned one-sided arm & one-sided penalty, initial target $0$, no urgency bonus (not tuned) & ablations, descriptive\\
+P-DWS with $V$ proportional to $C$ & $V=10\cdot(C/\ell)/300$, $\chi$ fixed at 4, $\mu_0=5$ ($\mu=5/V$) & storage scan\\
+P-DWS($\lambda$) & rule and scoring both use $\lambda$ & objective weight\\
+\bottomrule
+\end{tabular}
+\end{center}
+[Translator's note: the two two-sided arms are the ``two-sided-penalty arms'' of the paper.]
+
+\subsubsection*{\S3.3 Comparators and sources of their parameters}
+\begingroup\small
+\begin{longtable}{p{0.2\textwidth}p{0.38\textwidth}p{0.34\textwidth}}
+\toprule
+Method & Parameters & Source / adaptation\\
+\midrule\endhead
+\bottomrule\endfoot
+Backlog variant & $Q=C-b+$cumulative outage; spillover-aware greedy weighted by $Q/\ell$ & ablation comparator of P-DWS (without $z$ queue and $\vartheta$); no parameters\\
+Backlog variant w/o spillover & score and remaining room count only the target & same, without spillover\\
+Greedy & greedy on instantaneous deliverable energy, ignores spillover & generic baseline rule; no parameters\\
+Greedy-P & prediction window $H=60$~s & our design; predictor of the simulator\\
+SoC-0 & lowest storage first, band 0 & current industrial practice (patents, government-commissioned R\&D reports; no algorithmic detail in the originals)\\
+SoC-0.2 & as above, tolerance band 0.2 & tolerance level of our design\\
+HASTE ($H{=}1$~s) & HASTE, $H=1$~s, weight ``need'', task ``fill'' & adapted from HASTE (ICPP 2018); $H=1$ is the original definition\\
+HASTE ($H{=}60$~s) & as above, $H=60$~s & as above; level with a prediction window\\
+TUSA & $V=10$, $\zeta=0.6$ (default); $\delta=0.3$; all nodes requesting. Tuning selected $V=10$, $\zeta=0.3$; in confirmation $R=+0.31\%$ under the worse rectifier, not adopted (\S3.4) & adapted from Xu et al.\ (ACM TOSN 2025); ``all nodes requesting'' is a relaxation\\
+Group-RR / Group-MM & open loop, frame length 10~s & adapted from Sawada et al.\ (2026), with four porting changes documented in the code header\\
+Group-MMW & as above, load-weighted & our addition\\
+Fluid & cell width 0.125~m, 8 occupancy samples (adopted by tuning; both values at grid ends, \S3.4); the default 0.5~m / 4 is run as the arm Fluid (default parameters) (main comparison only, descriptive) & fixed fluid-LP rule of our design\\
+Fluid-RS & cell width 0.5~m, 4 occupancy samples (tuning selected the default) & as above; re-solved on shutdown\\
+Greedy+S, SoC-0.2+S, TUSA+S, Fluid-RS+S & corresponding baseline with spillover awareness & same-information comparators, our addition\\
+\end{longtable}
+\endgroup
+\begin{itemize}
+\item \textbf{Earlier tuning record.} The preliminary study scanned, on development seeds, TUSA's $V\in\{1,3,10,30,100\}$, the band of SoC-0.2 $\in\{0.1,0.2,0.3,0.5\}$, the group frame length $\in\{5,10,20,30\}$, and the Fluid cell width $\in\{0.25,0.5,1\}$; most selected values were at grid ends. It was also observed on the test range of that study that HASTE with $H=1$ was better throughout than with $H=60$. This study therefore takes two measures: HASTE ($H{=}1$~s) is added (a fast method, in the main comparison, linear reference, and threshold-node experiment), and the three strong baselines are retuned with grids extended beyond the earlier end points (\S3.4). SoC-0.2 and the group methods keep their defaults; the paper states the earlier scan and the fact that selected values were at grid ends.
+\item Open-loop methods keep the assignment of the start of each decision block when $\Delta t\ge2$.
+\end{itemize}
+
+\subsubsection*{\S3.4 Tuning of the strong baselines (before the freeze, on development seeds, with the same rule as the parameter selection of P-DWS)}
+\begin{itemize}
+\item \textbf{Targets and grids} (at most nine configurations per method, fixed in advance): TUSA, $V\in\{10,100,1000\}\times\zeta\in\{0.3,0.6,0.9\}$ (9); Fluid, cell width $\in\{0.125,0.25,0.5\}$~m $\times$ occupancy samples $\in\{4,8\}$ (6); Fluid-RS, cell width $\in\{0.25,0.5,1.0\}$~m $\times\{4,8\}$ (6). Sixteen occupancy samples are not considered: across all formal experiments they would quadruple the instance generation of the fluid methods (about $+14$~h, \S8), a disproportionate cost.
+\item \textbf{Selection}: seeds 91000--91009 $\times\rhonet\in\{1.0,1.1,1.2\}\times N\in\{9,16\}$, linear rectifier, 60 instances per configuration. Objective: minimize the sum of the six cell means of $J$ (equivalently $R$ relative to the default configuration). Relative differences within 0.1 percentage point are ties, resolved in favor of fewer changed parameters, then of values closer to the default. This is the same as the original parameter selection of P-DWS (same seeds, same six cells, linear, minimum $R$).
+\item \textbf{Confirmation}: seeds 91010--91019 $\times$ 8 cells $\times$ \{linear, measured curve\}, 160 instances. Adopt only if the selected configuration's $R$ relative to the default (six cells with $\rhonet\ge1.0$ combined) is still $\le0$ under the worse of the two rectifiers; otherwise keep the default. Both are recorded.
+\item \textbf{In the formal experiments} the adopted version is used. If it differs from the default, the main comparison carries an extra default-parameter arm, described only and not tested.
+\item \textbf{The paper must state} the grids, whether selected values are at grid ends, and that nothing outside the grids was tested.
+\item \textbf{Tuning results} (completed):
+\begin{itemize}
+\item Runs: 1320 tuning jobs and 160 confirmation jobs, 0 errors, with code version cff60533f507.\ Between this version and the frozen version a2a4f352f7ba, only the self-test of the summary script, the LP solver of the exact module, and the start-up condition of threshold nodes changed; the code paths of TUSA and Fluid did not change, so the tuning results remain valid for the frozen version.
+\item Selection ($R$ relative to the default):
+TUSA: $V$1000 $\zeta$0.3 $-0.64\%$; $V$100 $\zeta$0.3 $-0.64\%$; $V$1000 $\zeta$0.6 $-0.61\%$; $V$10 $\zeta$0.3 $-0.59\%$; $V$1000 $\zeta$0.9 $-0.48\%$; $V$100 $\zeta$0.6 $-0.41\%$; $V$100 $\zeta$0.9 $-0.27\%$; $V$10 $\zeta$0.6 (default) 0; $V$10 $\zeta$0.9 $+0.01\%$. Four configurations tie within 0.1 percentage point; the fewest changes are $V$10 $\zeta$0.3 and $V$1000 $\zeta$0.6 (one each); ``closer to the default'' selects $V$10 $\zeta$0.3; $\zeta=0.3$ is at the lower grid end.
+Fluid: 0.125/8 $-1.18\%$; 0.25/8 $-1.06\%$; 0.125/4 $-0.41\%$; 0.5/8 $-0.09\%$; 0.5/4 (default) 0; 0.25/4 $+0.28\%$; selected 0.125/8, both values at grid ends (lower end of cell width, upper end of occupancy samples).
+Fluid-RS: 0.5/4 (default) 0; 0.25/4 $+0.47\%$; 0.25/8 $+0.56\%$; 0.5/8 $+0.82\%$; 1/8 $+1.73\%$; 1/4 $+2.41\%$; the default is selected.
+\item The tie rule ``closer to the default'' was computed as a logarithmic distance of parameter values ($V$10 $\zeta$0.3 changes only $\zeta$ from 0.6 to 0.3, a smaller log distance than $V$1000 $\zeta$0.6 changing $V$ from 10 to 1000). The selection rule did not state how distance is measured; this is recorded here as it was applied. TUSA was finally not adopted, so this does not affect the formal experiments.
+\item Confirmation ($R$ over the six cells with $\rhonet\ge1.0$): TUSA $V$10 $\zeta$0.3: linear $+0.31\%$, measured curve $-0.07\%$, worse $+0.31\%$, not adopted, default $V$10 $\zeta$0.6 kept. Fluid 0.125/8: linear $-1.25\%$, measured $-1.05\%$, worse $-1.05\%$, adopted. Fluid-RS 0.5/4: the default.
+\item Entered in the generator: TUSA default, Fluid cell width 0.125 and 8 occupancy samples, Fluid-RS default. In the formal experiments Fluid uses 0.125~m and 8 samples, and the main comparison carries the arm Fluid (default parameters) (0.5~m / 4, descriptive). TUSA and Fluid-RS use defaults and have no default-parameter arm. Both selected Fluid values are at grid ends and nothing outside the grid was tested; the paper says so.
+\end{itemize}
+\end{itemize}
+
+\subsubsection*{\S3.5 Methods evaluated in this study}
+Only the methods listed in \S3.1--\S3.3 are evaluated; no other method produces results.
+
+%-------------------------------------------------------------------
+\subsection{\texorpdfstring{\S4}{4} Experiments}\label{sec:prereg-exp}
+\textbf{Tiers} are always written as ``P-DWS versus $o$ is judged X''; X is defined in \S5.3. Each experiment below gives a ``paper wording'': whichever tier results, the paper writes the corresponding sentence. Cases not listed are reported with their tiers and numbers as they are.
+
+\textbf{Method groups}: the ``10 fast baselines'' are Greedy, SoC-0, SoC-0.2, TUSA, Group-RR, Group-MM, Group-MMW, Fluid, Fluid-RS, HASTE ($H{=}1$~s); the ``2 slow baselines'' are Greedy-P and HASTE ($H{=}60$~s); the ``core five methods'' are P-DWS, the backlog variant, Greedy, SoC-0.2, and Fluid-RS.
+
+\textbf{Wording when the strongest baseline is not among the core five} (limitation of the scans):
+\begin{itemize}
+\item The tests of the scans (rectifier sensitivity, threshold/observation scan, position error, spillover threshold, array errors, scale, slot length, gain mismatch, fading, and family F16 of the objective-weight experiment) include only the four core comparators; Fluid (tuned), HASTE ($H{=}1$~s), Greedy-P, HASTE ($H{=}60$~s), TUSA, the three group methods, and SoC-0 are not among them.
+\item Rule: if, among the 12 baselines of the main comparison, a baseline outside the core five has the lowest mean $J$ in any cell with $\rhonet\ge1.0$, the paper wording of each scan above adds the sentence ``the scan did not include that baseline'' (naming the baseline and the cell) as a limitation.
+\item This rule only adds a limitation statement; it changes no test, no family size (718), and no specification; the scans are not rerun with that baseline.
+\end{itemize}
+
+\subsubsection*{\S4.0 Overview}
+\begin{center}\small
+\begin{tabular}{p{0.22\textwidth}p{0.2\textwidth}p{0.24\textwidth}p{0.08\textwidth}p{0.1\textwidth}}
+\toprule
+Experiment & Question & Setting & Tests & Machine h\\
+\midrule
+Main comparison & overall performance in the main model & measured curve, 8 cells $\times$ 40 & 112$+$8 (F2) & 24.1\\
+Same-information and ablations & algorithm or information; role of components & same instances & 128$+$24 & 3.5\\
+Linear reference & performance in the theorem's model & linear; slow baselines 80 instances & 104 & 8.3\\
+Rectifier sensitivity & rectifier curve & second measured curve, stress curve & 8 & 3.5\\
+Threshold nodes & threshold nodes $+$ observation layer & 8\%$C$ / 2~s / 5~s / 1~s / 5\% / 1\%$C$ / 0.1~mJ & 88 & 3.5\\
+Threshold and observation scan & threshold and observation parameters & 13 levels & 52 & 11.8\\
+Position error & position error & $\sigma$ 0.02 / 0.05 / 0.2~m & 12 & 2.7\\
+Spillover threshold & spillover threshold & 7 combinations & 28 & 6.2\\
+Array hardware errors & array errors & phase 5 / 10 / 20$^\circ$, failure 5 / 10\% & 20 & 12.6\\
+Scale & scale and transmitter ratio & 16 $(N,K)\times\rhonet\in\{1.0,1.2\}$ & 64 & 8.5\\
+Small-instance experiment & distance to the clairvoyant integer optimum & $N=4$, $K=8$, $T=600$, $\rhonet\in\{1.6,2.0\}$ & none (descr.) & $\approx12$\\
+Slot length & slot length & 0.5 / 2 / 5~s & 12 & 3.0\\
+Gain mismatch & static receiver gain mismatch & 1 / 3~dB & 8 & 1.8\\
+Rician fading & time-varying Rician fading & $K=5.5/3.2/-4.3$~dB & 12 & 3.5\\
+Objective weight & weight $\lambda$ & $\lambda\in\{0,0.25,0.75,1\}$ & 16$+$4 & 2.2\\
+Storage scan & storage and theorem structure & $C/\ell$ 150--2400; LP lower bound & 18 & 6.0$+$LP $\approx$9--11\\
+\midrule
+Total & & & 718 & $\approx$124--126\\
+\bottomrule
+\end{tabular}
+\end{center}
+The total includes about 1.4~h added by the tuned Fluid in the fast-method runs of the main comparison, linear reference, and threshold-node experiment (\S8.1), not distributed over the rows.
+
+\subsubsection*{\S4.1 Main comparison (measured rectifier)}
+\begin{itemize}
+\item \textbf{Methods}: P-DWS, backlog variant, backlog variant w/o spillover, 10 fast baselines, 2 slow baselines; plus the arm Fluid (default parameters) (descriptive, not tested; \S3.4).
+\item \textbf{Grid}: 8 cells $\times$ 81000--81039, measured rectifier, aggregate energy-balance lower bound recorded.
+\item \textbf{Metrics}: primary $J$; descriptive: mean and maximum of $U$, both definitions of the outage metrics (\S6.2), delivered energy, run time per instance, the realized demand-to-supply ratio $D/S_{\mathrm{av}}$, and the aggregate energy-balance lower bound.
+\item \textbf{Family F1}: P-DWS versus 14 methods (12 baselines $+$ backlog variant $+$ backlog variant w/o spillover), one test per cell, $8\times14=\mathbf{112}$.
+\item \textbf{Family F2 (equivalence)}: P-DWS versus the backlog variant, one TOST per cell, 8. Equivalence margin $\delta=0.005$ (absolute $J$, i.e., 18~s of outage per hour); see \S5.4.
+\item \textbf{Paper wording}:
+\begin{itemize}
+\item \emph{Against the baselines}: only if P-DWS is judged ``win'' against all 12 baselines in all six cells with $\rhonet\ge1.0$ may the paper write ``better than all baselines in the main model''. If there are marginal wins, give exact counts, e.g., ``in 64 of 72 pairs significantly lower by at least 1 percentage point, in 8 statistically lower but by less than 1 percentage point''. Any loss or marginal loss is named. The two cells with $\rhonet=0.9$ are written separately, without exceptions.
+\item \emph{Against the backlog variant} (in this order): (1) if any cell of F1 is judged ``loss'' or ``marginal loss'', write only the exact cell counts and directions, and do not write ``comparable''; (2) otherwise, if F2 is significant in all eight cells, write ``equivalent to the backlog variant within $\pm0.005$''; (3) otherwise, if F1 has cells judged win or marginal win, write ``slightly better in these cells, no detectable difference in the others''; (4) otherwise write ``no detectable difference'', not ``comparable''.
+\item \emph{The theoretical properties of P-DWS may only be written as}: ``Under the linear rectifier, P-DWS satisfies the pathwise properties of Proposition~1 (no truncation, bounded $Z$, smooth $\vartheta$) and has an asymptotic result with $O(1/V)$ structure; its constants have no numerical meaning in this simulation. Under the measured curve the evidence is empirical only.'' Absolute statements such as ``P-DWS has a guarantee and the backlog variant does not'' are not written.
+\end{itemize}
+\end{itemize}
+
+\subsubsection*{\S4.2 Same-information comparisons and structural ablations}
+\begin{itemize}
+\item \textbf{Methods}: Greedy+S, SoC-0.2+S, TUSA+S, Fluid-RS+S (spillover-aware versions); P-DWS w/o spillover, P-DWS with uniform weights, P-DWS w/o outage memory, P-DWS with a linear energy bound; the two two-sided arms and the untuned one-sided arm (descriptive only).
+\item \textbf{Grid}: same instances and settings as the main comparison; pairs use the rows of the main comparison.
+\item \textbf{Family F3 (same information)}, \textbf{128} in total: (a) both with spillover information: P-DWS versus the four ``+S'' methods, $8\times4=32$; (b) both without spillover information: P-DWS w/o spillover versus the 12 baselines that do not use spillover (10 fast $+$ 2 slow), $8\times12=96$.
+\item \textbf{Family F4 (structure)}: P-DWS versus P-DWS with uniform weights, w/o outage memory, and with a linear energy bound, $8\times3=\mathbf{24}$.
+\item \textbf{Which formulation the uniform-weight arm represents}: in the weight of P-DWS the deficit term is normalized by load but the delivered energy is not. The uniform-weight arm normalizes both by load (equivalent to the marginal value $1/\ell$ derived from $J$). ``Neither normalized'' breaks the dimensions of the derivation, is not a member of the P-DWS family, and is not run.
+\item \textbf{Paper wording}:
+\begin{itemize}
+\item (a) Only if all four comparators are judged win or marginal win in the six cells with $\rhonet\ge1.0$ may the paper write ``baselines given the same spillover information are still worse than P-DWS'' (wins and marginal wins counted separately).
+\item (b) Only if all 12 baselines are judged win or marginal win in the six cells may the paper write ``without spillover it is still better than all same-information baselines''; otherwise exact counts and the failing cells are named.
+\item Outage memory: only if P-DWS is judged win or marginal win against the arm w/o outage memory in \emph{at least four} of the six cells may the paper write ``the cumulative-outage memory helps''; otherwise the paper does not make this point.
+\item Uniform weights: only with win or marginal win in at least four of six cells may the paper write ``$\nu=\ell$ is better in experiment''. The theory part only says ``$\nu$ is a free choice admitted by the theorem''.
+\item Linear energy bound: no detectable difference in all eight cells $\Rightarrow$ ``computing $\ebar$ with the device curve has no detectable effect''; any cell judged a win for P-DWS $\Rightarrow$ ``this information difference yields a detectable gain in these cells'', written as a limitation.
+\item \textbf{Descriptive decomposition}: ``value of spillover information'' and ``difference of algorithms under the same information'' are each given with intervals (\S5.6).
+\end{itemize}
+\end{itemize}
+
+\subsubsection*{\S4.3 Linear-rectifier reference}
+\begin{itemize}
+\item \textbf{Methods}: fast methods as in the main comparison, without the default-parameter arm; slow baselines only at $\rhonet\in\{1.0,1.2\}\times$ both $N\times$ 81000--81019, 80 instances.
+\item \textbf{Family F5}: P-DWS versus 12 fast methods (10 fast baselines $+$ backlog variant $+$ backlog variant w/o spillover) $\times$ 8 cells $=96$; P-DWS versus 2 slow baselines $\times$ 4 cells (20 seeds each) $=8$; total \textbf{104}.
+\item \textbf{Paper wording}: same baseline rules as the main comparison, written as a reference column; the abstract does not use this column. The check of Proposition~1 is reported mainly on this column.
+\end{itemize}
+
+\subsubsection*{\S4.4 Rectifier sensitivity}
+\begin{itemize}
+\item \textbf{Grid}: second measured curve, a fit to the measurements of Yu et al.\ (Journal of Electromagnetic Waves and Applications, 29(8):977--991, 2015): 0.784, 0.154/dB, $-0.9$~dBm, capped at 22.8~mW; stress curve: 0.70, 0.187/dB, 5~dBm, capped at 25~mW, more pessimistic than all published measurements, parameters written directly in the specification; each 8 cells $\times$ 81000--81019.
+\item \textbf{Methods}: the fast-method group of the main comparison.
+\item \textbf{Family F7}: per curve, aggregated by seed (20 units), P-DWS versus the four core comparators, $2\times4=\mathbf{8}$.
+\item \textbf{Descriptive}: cell means of $J$; rank agreement with the measured curve (Kendall $\tau$); how much the spillover gain shrinks relative to the measured curve.
+\item \textbf{Paper wording}: win or marginal win against all four core comparators under both curves $\Rightarrow$ ``the conclusions are insensitive to the rectifier curve''; otherwise name the curve and the comparator for which it fails.
+\end{itemize}
+
+\subsubsection*{\S4.5 Threshold nodes with observation layer}
+\begin{itemize}
+\item \textbf{Setting}:
+\begin{itemize}
+\item measured rectifier;
+\item start-up threshold $h_{\mathrm{on}}=0.08$ (converted from the BQ25570 datasheet to our definition), restart energy 2~s of load;
+\item \textbf{start-up rule}: an off node starts when its storage reaches $\max\{h_{\mathrm{on}}C,\ \text{restart energy}\}$, and the restart energy is deducted once in the start-up slot; the restart energy is capped at $C$, so storage never becomes negative. When the restart energy does not exceed the threshold (the default here and all levels of the scan except restart with network rejoin), this is ``start when storage reaches the threshold''. The observation layer infers node on/off states with the same rule;
+\item reports: period 5~s, delay 1~s, loss 5\%, noise 1\%$C$, dead reckoning, 0.1~mJ per report (order of magnitude measured for BQ-type chips with single-channel BLE advertising), inference of node on/off;
+\item nodes that are depleted, off, or lack the energy for one report cannot report;
+\item in the threshold model all nodes start in the on state;
+\item all closed-loop methods decide on estimates. Seconds inferred by P-DWS to be off enter $Y$ as whole seconds of load. The theorem does not cover this setting.
+\end{itemize}
+\item \textbf{Methods}: P-DWS, backlog variant, 10 fast baselines.
+\item \textbf{Family F6}: P-DWS versus 11 methods $\times$ 8 cells $=\mathbf{88}$.
+\item \textbf{Descriptive}: number of outage episodes, longest continuous outage, lost data (both definitions), restarts, brownouts, reports, reporting energy.
+\item \textbf{Paper wording}: rules against the baselines and the backlog variant as in the main comparison (no equivalence test, no ``comparable''). The text says ``this setting is outside the theorem and is empirical only''.
+\end{itemize}
+
+\subsubsection*{\S4.6 Threshold and observation scan}
+Each level changes one item relative to the threshold-node default:
+\begin{center}\small
+\begin{tabular}{p{0.3\textwidth}p{0.33\textwidth}p{0.28\textwidth}}
+\toprule
+Level & Change & Basis\\
+\midrule
+start-up threshold 0.05$C$ & $h_{\mathrm{on}}=0.05$ & lower end of datasheet configuration\\
+start-up threshold 0.15$C$ & $h_{\mathrm{on}}=0.15$ & converted from the datasheet's official example\\
+start-up threshold 0.33$C$ & $h_{\mathrm{on}}=0.33$ & preset of an RF-harvesting chip (stress level)\\
+restart energy 0~s of load & restart energy 0 & hysteresis only\\
+restart energy 10~s of load & restart energy 10~s & assumed\\
+restart with network rejoin (300~s of load) & restart energy 300~s ($=C$: the node must be full to start and is empty after start) & network rejoin, lower end of literature magnitude\\
+report period 1~s & period 1~s & stress level\\
+report period 10~s & period 10~s & assumed\\
+report loss 20\% & loss 0.20 & assumed\\
+report energy 0.5~mJ & 0.5~mJ per report & IEEE 802.15.4 magnitude\\
+report delay 5~s & delay 5~s & assumed\\
+exact observation & threshold nodes $+$ true observation & separates node model and observation layer\\
+load extrapolation without dead reckoning (``hold'') & extrapolation by load (no dead reckoning) & shows the role of dead reckoning\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item At the network-rejoin level a node has zero storage after start-up and goes down again in the next second unless it receives more than its load; it is a very severe stress level at which all methods may well degrade strongly. It is written with the template below, and the paper explains the definition of this level. This start-up rule was added before the freeze because development smoke tests found the original model undefined at this level (the original model required the start-up threshold to exceed the restart energy) (\S10); it was not changed after seeing results, and all other levels are identical bit for bit to earlier results.
+\item \textbf{Methods}: core five; each level uses the threshold-node rows of the same seeds as reference.
+\item \textbf{Family F8}: aggregated by seed per level (20 units), 4 comparators $\times$ 13 levels $=\mathbf{52}$.
+\item \textbf{Paper wording (per level)}: win or marginal win against all four core comparators $\Rightarrow$ ``under $x$, P-DWS stays ahead''; no detectable difference $\Rightarrow$ ``under $x$, no detectable difference from $o$''; any loss is named. A method whose $\Delta J$ relative to the threshold-node default is $\ge0.05$, or whose relative increase is $\ge50\%$, is said to ``degrade strongly'' (same below).
+\end{itemize}
+
+\subsubsection*{\S4.7 Position error}
+\begin{itemize}
+\item \textbf{Model}: the error is added to the arc length along the line. In seconds when the pallet moves, a new $\mathcal N(0,\sigma^2)$ error is drawn; while it is stopped, the previous reading is kept; the 2D position is derived from the arc length. All methods (including Fluid's cell positions and the predictor) read only the erroneous arc length.
+\item \textbf{Levels}: $\sigma=0.02$ / 0.05 / 0.2~m (first null of the beam about 0.7~m).
+\item \textbf{Methods, grid}: core five, measured curve, 8 cells $\times$ 20 seeds.
+\item \textbf{Family F9}: aggregated by seed, $4\times3=\mathbf{12}$.
+\item \textbf{Paper wording}: template as in \S4.6; additionally the degradation $\Delta J(\sigma)$ of P-DWS with intervals.
+\end{itemize}
+
+\subsubsection*{\S4.8 Spillover threshold}
+\begin{itemize}
+\item \textbf{Setting}: scheduling $\epsilon\in\{10^{-3},10^{-2},3\times10^{-2},0.1\}\times$ scoring $\epsilon=0$, 4 combinations; scoring $\epsilon=$ scheduling $\epsilon\in\{10^{-3},3\times10^{-2},0.1\}$, 3 combinations. Instance generation and load calibration always use 0.01.
+\item \textbf{Family F10}: aggregated by seed, $4\times7=\mathbf{28}$.
+\item \textbf{Paper wording}: template as in \S4.6. The focus is whether the conclusions hold when scoring with $\epsilon=0$ (no sparsification): only if all four combinations with scoring $\epsilon=0$ are judged win or marginal win against all four comparators may the paper write ``unchanged''.
+\end{itemize}
+
+\subsubsection*{\S4.9 Array hardware errors}
+\begin{itemize}
+\item \textbf{Setting}: phase error $\sigma=5$ / 10 / 20$^\circ$; element failure 5\% / 10\%. Drawn once per transmitter, fixed for the whole run; unknown to the scheduler.
+\item \textbf{$\ebar$ of P-DWS}: does not read the realized errors; amplified by an upper bound computed in advance from the parameters of the error distribution (\S6.4). With phase errors and failures only, the amplification factor is 1.
+\item \textbf{Family F11}: aggregated by seed, $4\times5=\mathbf{20}$.
+\item \textbf{Paper wording}: template as in \S4.6.
+\end{itemize}
+
+\subsubsection*{\S4.10 Scale and transmitter ratio}
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+$N$ & layout scale & transmitter spacing & $K$ ($K/N=1.5/2.2/3/4$)\\
+\midrule
+4 & 1 & 5~m & 6 / 9 / 12 / 16\\
+9 & 1 & 3.33~m & 14 / 20$^*$ / 27 / 36\\
+16 & 2 & 5~m & 24 / 35 / 48 / 64\\
+25 & 2.5 & 5~m & 38 / 55 / 75 / 100\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item $^*$ $N=9$, $K=20$ uses the instances of the main comparison.
+\item The transmitter spacing of $N=9$ differs from the other rows, so the effect of $N$ is confounded with transmitter density. The $N=9$ row is marked separately in the heat map, and the text says so.
+\item $\rhonet\in\{1.0,1.2\}$, measured curve, 20 seeds, core five.
+\item \textbf{Family F12}: per $(N,K)$, the two values of $\rhonet$ aggregated by seed (20 units), $4\times16=\mathbf{64}$.
+\item \textbf{Pre-freeze check rule} (development seed 93400 $\times\rhonet\in\{1.0,1.2\}$): every $(N,K,\rhonet)$ must generate instances without error, and the mean load is recorded; combinations with mean load outside $[0.5,10]$~mW are removed before the freeze. For $N=25$, $K=100$ and $N=16$, $K=64$, the core five are timed on two instances each (seed 93400 at $\rhonet=1.0$ and 1.2); any $(N,K)$ whose median total time of the five methods per instance exceeds 60~min is removed before the freeze. Removed cells are recorded in the frozen version and the family size fixed accordingly.
+\item \textbf{Pre-freeze check result}: all 15 $(N,K)\times\rhonet\in\{1.0,1.2\}$ were generated without error; mean loads 1.87--6.87~mW, all within $[0.5,10]$~mW; $N=25$, $K=100$ took about 37--38~min per instance for the five methods plus instance generation, $N=16$, $K=64$ about 9~min, both under 60~min $\Rightarrow$ \textbf{no cell removed, F12 $=64$}.
+\item \textbf{Paper wording}: per $(N,K)$ with the template of \S4.6; additionally a heat map relative to the strongest core comparator (descriptive).
+\end{itemize}
+
+\subsubsection*{\S4.11 Small-instance experiment (distance to the clairvoyant integer optimum)}
+\begin{itemize}
+\item \textbf{Setting}: $N=4$, $K=8$, layout scale 1, linear ideal model, $T=T_{\mathrm s}=600$~s, $\rhonet\in\{1.6,2.0\}$, 81000--81009, 20 instances (chosen by the smoke-test rule below); clairvoyant MILP with a 4~h wall-clock limit and gap $10^{-4}$, one core per process (the solver interface does not expose the thread count of HiGHS, so pinning is equivalent to a single thread); LP relaxation.
+\item \textbf{Why these parameters}: at $\rhonet\in\{1.2,1.4\}$ with $T=600$, initial storage covers 15--45\% of demand and the optimum is $J=0$ (both development seeds gave 0); with $T=1200$ it covers only 7.5--22.5\%. Hence $T=1200$ is the first choice; the alternative is $T=600$ with higher $\rhonet$ (1.6, 2.0), where all 8 smoke-test instances had optimum $J>0$ (below).
+\item \textbf{Pre-freeze solvability smoke rule} (development seeds 93000--93003; only solvability, no method results), applied in order and written into the frozen version: first choice $T=1200$, $\rhonet\in\{1.2,1.4\}$, if at least 3/4 of instances are proven to gap $\le10^{-4}$ within 4~h and at least 3/4 have optimum $J>0$; otherwise $T=600$, $\rhonet\in\{1.6,2.0\}$; if neither is satisfied, use $T=600$, $\rhonet\in\{1.6,2.0\}$ and report ``best solution $+$ lower bound $+$ gap'' for unproven instances.
+\item \textbf{Smoke result} (93000--93003): $T=1200$, $\rhonet\in\{1.2,1.4\}$, 8 instances, only 1 proven optimal within 4~h ($1/8<3/4$), first choice not satisfied; the other 7 had best solutions within 0.0015 of the LP lower bound. $T=600$, $\rhonet\in\{1.6,2.0\}$, 8 instances, 0 proven optimal; LP lower bound $>0$ in 8/8, so optimum $J>0$ in 8/8; relative difference between best solution and lower bound 0.02\%--0.34\%; the $J$ of the MILP schedules recomputed by the scoring code differed from the solver objective by at most $2.4\times10^{-15}$. By the third case: \textbf{$T=600$, $\rhonet\in\{1.6,2.0\}$}, reporting ``best solution $+$ lower bound $+$ gap'' for unproven instances. The frozen specification of this experiment is this setting (20 jobs).
+\item \textbf{Methods}: core five $+$ MILP $+$ LP.
+\item \textbf{Metrics} (per instance):
+\begin{itemize}
+\item upper bound UB $=J$ of the best MILP solution (verified by recomputation with the scoring code);
+\item lower bound LB $=\max(\text{MILP dual bound},\ \text{LP relaxation value})$; LB $\le$ optimal $J$;
+\item gap $=(\mathrm{UB}-\mathrm{LB})/\mathrm{UB}$;
+\item for each method, $J-\mathrm{LB}$ (conservative) and $J-\mathrm{UB}$ (optimistic);
+\item MILP status, gap, solve time in seconds (wall clock, affected by machine load; the paper says so);
+\item the $J$ of the MILP schedule recomputed by the scoring code must equal the solver objective ($|\text{difference}|\le10^{-6}$);
+\item instances proven optimal (gap $\le10^{-4}$) are listed separately; on them UB is the optimal $J$, and $J-J_{\mathrm{opt}}$ is also reported;
+\item instances without a feasible MILP solution within the limit have UB empty and report only $J-\mathrm{LB}$; their number is listed.
+\end{itemize}
+\item \textbf{No test}. \textbf{Paper wording}: ``near optimal'' is judged by $J-\mathrm{LB}\le0.01$ (LB does not exceed the optimal $J$, so this judgment can only be stricter); only if P-DWS satisfies $J-\mathrm{LB}\le0.01$ on all 20 instances may the paper write ``near optimal''; otherwise report the fraction satisfying it and the distribution of $J-\mathrm{LB}$; in both cases also give the distribution of the gap and the number of instances proven optimal.
+\end{itemize}
+
+\subsubsection*{\S4.12 Slot length}
+\begin{itemize}
+\item \textbf{Setting}: $\Delta t=0.5$ / 2 / 5~s; switching loss fixed at $1/12$~s. $V$, $\chi$, $\Gbar$ of P-DWS are not rescaled with $\Delta t$; $\Ycap$ and $g_0$ are converted from seconds to slots. The prediction-based baselines do not support $\Delta t=0.5$; they are not among the core five, so this has no effect.
+\item \textbf{Family F13}: aggregated by seed, $4\times3=\mathbf{12}$.
+\item \textbf{Paper wording}: template as in \S4.6.
+\end{itemize}
+
+\subsubsection*{\S4.13 Static receiver gain mismatch}
+\begin{itemize}
+\item \textbf{Setting}: $\sigma=1$ / 3~dB (log-normal, drawn once per node), multiplied on the RF input and normalized by its analytic mean; unknown to the scheduler.
+\item \textbf{$\ebar$ of P-DWS}: amplified by the distribution-quantile bound of \S6.4, without reading the realized values. At $\sigma=3$~dB the amplification is about 11.6-fold and $\vtm$ becomes markedly lower; this is the price of an a priori bound and is reported as it is.
+\item \textbf{Family F14}: aggregated by seed, $4\times2=\mathbf{8}$.
+\item \textbf{Paper wording}: template as in \S4.6. This is a static bias and is not called fading.
+\end{itemize}
+
+\subsubsection*{\S4.14 Time-varying Rician fading}
+\begin{itemize}
+\item \textbf{$K$ values}: mean $K$-factors at 5.4~GHz from Table~4.3 of NIST TN~1951 (Candell et al., 2017, DOI 10.6028/NIST.TN.1951): machine shop 5.5~dB; automotive assembly plant, inner line 3.2~dB; steam plant $-4.3$~dB (stress level). The NIST $K$ values do not separate line of sight and non-line of sight and are thus pessimistic for our ceiling-mounted line-of-sight links.
+\item \textbf{Coherence time}: carrier 5.75~GHz, $\lambda_c=5.21$~cm; pallet speed 0.2~m/s, maximum Doppler $f_D=v/\lambda_c=3.83$~Hz, coherence time $T_c\approx0.423/f_D\approx0.11$~s. While a pallet moves it travels about $3.8\lambda_c$ per 1~s slot, so most fading averages out within a slot; while it stops at a workstation or in a queue, fading is frozen at its current value, which is the main effect.
+\item \textbf{Model}:
+\begin{itemize}
+\item each transmitter $n$ has a spatial fading map along the arc length, $h_n(s)=\sqrt{K/(K+1)}+\sqrt{1/(K+1)}\,g_n(s)$;
+\item $g_n$ is unit-power complex Gaussian with spatial autocorrelation $J_0(2\pi\Delta s/\lambda_c)$ (Clarke model), generated by a sum of 64 sinusoids;
+\item grid step $\lambda_c/10=5.2$~mm;
+\item power gain $|h_n|^2$ with mean 1;
+\item the energy node $k$ receives from $n$ in a slot is multiplied by the mean of $|h_n|^2$ at 10 equally spaced points on the arc traveled in that slot (about one point per coherence time); when stopped, the value at the current point;
+\item both target and spillover links are multiplied, on the RF power before rectification;
+\item a dedicated random stream per seed and $N$, shared by all methods;
+\item the scheduler knows only the nominal free-space value; $\ebar$ of P-DWS is not amplified (fading has no finite upper bound), so Proposition~1 is reported as counts only;
+\item time variation from people walking is not modeled; this is stated as a limitation.
+\end{itemize}
+\item \textbf{Family F15}: aggregated by seed, $4\times3=\mathbf{12}$.
+\item \textbf{Paper wording}: template as in \S4.6; additionally each method's degradation $\Delta J$ relative to no fading.
+\end{itemize}
+
+\subsubsection*{\S4.15 Objective weight $\lambda$}
+\begin{itemize}
+\item \textbf{Setting}: $\lambda\in\{0,0.25,0.75,1\}$; $\lambda=0.5$ uses the main comparison. P-DWS is rerun for each $\lambda$: $A$, the $z$ threshold, and the scoring all use $\lambda$. The baselines and P-DWS(0.5) do not depend on $\lambda$ when running; their $J_\lambda$ is recomputed from the $U$ vectors stored by the main comparison.
+\item \textbf{Family F16}: P-DWS($\lambda$) versus the four core comparators, aggregated by seed (40 units), $4\times4=\mathbf{16}$.
+\item \textbf{Family F17}: P-DWS($\lambda$) versus P-DWS(0.5), both scored with $J_\lambda$, aggregated by seed, \textbf{4}.
+\item \textbf{Paper wording}: F16 with the template of \S4.6; only if F17 is judged win or marginal win for at least three of the four $\lambda$ may the paper write ``putting $\lambda$ into the rule helps in experiment''; otherwise only the theoretical link is written. $\lambda=1$ does not satisfy the premise $\lambda<1$ of Proposition~1.
+\end{itemize}
+
+\subsubsection*{\S4.16 Storage and the structure of the theorem}
+\begin{itemize}
+\item \textbf{Setting}: $C/\ell\in\{150,300,600,1200,2400\}$~s; initial storage fixed at its absolute value for $C/\ell=300$, truncated at $C$ (so the 150 level is truncated); P-DWS scales $g_0$ and $\Ycap$ in proportion to $C/\ell$.
+\item \textbf{Two arms}: P-DWS ($V=10$) and P-DWS with $V$ proportional to $C$ ($\chi$ fixed at 4, $\mu=5/V$); at $C/\ell=300$ the two arms are identical bit for bit.
+\item \textbf{Comparators}: backlog variant, Greedy. \textbf{Rectifier}: linear (main) and measured curve (empirical only). \textbf{Grid}: 8 cells $\times$ 20 seeds.
+\item \textbf{LP lower bound}: the LP relaxation of the exact module, called the ``clairvoyant LP lower bound'', not the $\Jr$ of the theory. It uses the matrices of the same model and is solved by the HiGHS interior-point method with a 4~h limit. It is computed only under the linear rectifier, for $N=9\times\rhonet=1.2\times$ 81000--81009, 10 instances (pre-freeze timing: interior point on 3 instances 2646 / 4320 / 5716~s, median 4320~s $>1$~h; by item~5 of \S12 only $\rhonet=1.2$, halving the number of LP instances; family F18 unchanged). Each storage level is solved with the storage cap, and $C/\ell=300$ once more without it: $5\times10+10=60$ LPs. Instances whose LP status is not optimal are excluded from mean$(J-\mathrm{LB})$ and from the monotonicity prediction below; the number excluded is reported. mean$(J-\mathrm{LB})$ is reported only on these 10 instances; the measured-curve arm is not compared with the linear bound.
+\item \textbf{Family F18}: per (rectifier, $C$), aggregated by seed (20 units), P-DWS arm versus the backlog variant; 9 per rectifier ($C/\ell=300$ one test, the other 4 levels $\times$ 2 arms), linear $+$ measured $=\mathbf{18}$.
+\item \textbf{Falsifiable prediction} (descriptive, but the wording for both outcomes is fixed in advance): under the linear rectifier, mean$(J-\mathrm{LB})$ of P-DWS with $V$ proportional to $C$ is nonincreasing over $C/\ell=300\to2400$, and the 95\% interval of the paired difference between the 2400 and 300 levels (10 instances, seed bootstrap with the index table for $n=10$) has upper end $\le0$. With 10 instances the interval widens and ``upper end $\le0$'' is harder to meet; this is a cost fixed by the rule in advance, the criterion is not changed, and the outcome is written as it is. If it holds: ``consistent with the $O(1/V)$ structure''; if not: ``this structure was not observed in the range of $C$ of this simulation''.
+\item \textbf{Paper wording (F18)}: template as in \S4.6. The rise of $J$ of the backlog variant at large $C$ is due to the fixed initial storage and must be explained.
+\end{itemize}
+
+%-------------------------------------------------------------------
+\subsection{\texorpdfstring{\S5}{5} Statistical Methods}\label{sec:prereg-stat}
+
+\subsubsection*{\S5.1 Paired differences and tests}
+\begin{itemize}
+\item $d=J_o-J_m$ ($m$ usually P-DWS); positive means $m$ is better; $|d|\le10^{-12}$ counts as a zero difference.
+\item \textbf{Difference test}: two-sided Wilcoxon signed-rank test, zero differences discarded (Wilcoxon's zero method), exact or normal approximation chosen automatically, as implemented in scipy 1.17.1. If all differences are zero, $p=1$ and the test is marked ``all ties''.
+\item \textbf{Units}: by cell, the seeds of the cell, 40 (20 for the slow baselines of the linear reference); aggregated by seed (\S1.2), 20 for scans, 40 for the objective weight, 20 for the scale experiment.
+\end{itemize}
+
+\subsubsection{\S5.2 Test families (no additions, removals, merging, or splitting after the fact)}\label{sec:prereg-families}
+\begingroup\small
+\begin{longtable}{lp{0.2\textwidth}p{0.1\textwidth}p{0.3\textwidth}rl}
+\caption{Test families of the preregistration (public labels F1--F18). Last column: strictest within-family Holm threshold $0.05/m$.}\label{tab:prereg-families}\\
+\toprule
+Family & Experiment & Units & Comparisons & $m$ & Strictest\\
+\midrule\endfirsthead
+\toprule
+Family & Experiment & Units & Comparisons & $m$ & Strictest\\
+\midrule\endhead
+\bottomrule\endfoot
+F1 & main comparison & by cell, 40 & P-DWS vs 14 methods $\times$ 8 cells & 112 & $4.46\times10^{-4}$\\
+F2 & main comparison & by cell, 40 & P-DWS vs backlog variant, equivalence (TOST) $\times$ 8 cells & 8 & $6.25\times10^{-3}$\\
+F3 & same information & by cell, 40 & P-DWS vs 4 ``+S'' $\times$8; P-DWS w/o spillover vs 12 baselines without spillover $\times$8 & 128 & $3.91\times10^{-4}$\\
+F4 & ablations & by cell, 40 & P-DWS vs uniform weights, w/o outage memory, linear energy bound $\times$ 8 & 24 & $2.08\times10^{-3}$\\
+F5 & linear reference & by cell & 12 fast $\times$8 (40) $+$ 2 slow $\times$4 (20) & 104 & $4.81\times10^{-4}$\\
+F6 & threshold nodes & by cell, 40 & P-DWS vs 11 methods $\times$ 8 cells & 88 & $5.68\times10^{-4}$\\
+F7 & rectifier sensitivity & seed, 20 & 4 comparators $\times$ 2 curves & 8 & $6.25\times10^{-3}$\\
+F8 & threshold/ observation scan & seed, 20 & $4\times13$ levels & 52 & $9.62\times10^{-4}$\\
+F9 & position error & seed, 20 & $4\times3$ & 12 & $4.17\times10^{-3}$\\
+F10 & spillover threshold & seed, 20 & $4\times7$ & 28 & $1.79\times10^{-3}$\\
+F11 & array errors & seed, 20 & $4\times5$ & 20 & $2.50\times10^{-3}$\\
+F12 & scale & seed, 20 & $4\times16$ $(N,K)$ & 64 & $7.81\times10^{-4}$\\
+F13 & slot length & seed, 20 & $4\times3$ & 12 & $4.17\times10^{-3}$\\
+F14 & gain mismatch & seed, 20 & $4\times2$ & 8 & $6.25\times10^{-3}$\\
+F15 & Rician fading & seed, 20 & $4\times3$ & 12 & $4.17\times10^{-3}$\\
+F16 & objective weight & seed, 40 & $4\times4$ values of $\lambda$ & 16 & $3.13\times10^{-3}$\\
+F17 & objective weight & seed, 40 & P-DWS($\lambda$) vs P-DWS(0.5) $\times$ 4 & 4 & $1.25\times10^{-2}$\\
+F18 & storage scan & seed, 20 & $(1+4\times2)\times$ 2 rectifiers & 18 & $2.78\times10^{-3}$\\
+\midrule
+Total & & & 18 families & 718 & all: $6.96\times10^{-5}$\\
+\end{longtable}
+\endgroup
+\begin{itemize}
+\item \textbf{Detectability}: with 20 units all nonzero and of the same sign, the exact two-sided $p=2/2^{20}=1.9\times10^{-6}$, below the strictest threshold $6.96\times10^{-5}$ of the joint Holm correction; the power is sufficient.
+\item \textbf{Detection thresholds per family} (the smallest $k$ such that $k$ units, all nonzero and of the same sign, give an exact two-sided $p=2/2^k$ below $0.05/m$; the self-test of the summary script checked $m=718$, $n=20\to15$ and $m=112$, $n=40\to13$):
+\begin{center}\small
+\begin{tabular}{lrrlrr}
+\toprule
+Family & $m$ & $n$ & strictest $0.05/m$ & within-family min.\ $k$ & joint min.\ $k$ ($m=718$)\\
+\midrule
+F1 & 112 & 40 & $4.46\times10^{-4}$ & 13 & 15\\
+F2 & 8 & 40 & $6.25\times10^{-3}$ & 9 & 15\\
+F3 & 128 & 40 & $3.91\times10^{-4}$ & 13 & 15\\
+F4 & 24 & 40 & $2.08\times10^{-3}$ & 10 & 15\\
+F5 & 104 & 40/20 & $4.81\times10^{-4}$ & 13 & 15\\
+F6 & 88 & 40 & $5.68\times10^{-4}$ & 12 & 15\\
+F7 & 8 & 20 & $6.25\times10^{-3}$ & 9 & 15\\
+F8 & 52 & 20 & $9.62\times10^{-4}$ & 12 & 15\\
+F9 & 12 & 20 & $4.17\times10^{-3}$ & 9 & 15\\
+F10 & 28 & 20 & $1.79\times10^{-3}$ & 11 & 15\\
+F11 & 20 & 20 & $2.50\times10^{-3}$ & 10 & 15\\
+F12 & 64 & 20 & $7.81\times10^{-4}$ & 12 & 15\\
+F13 & 12 & 20 & $4.17\times10^{-3}$ & 9 & 15\\
+F14 & 8 & 20 & $6.25\times10^{-3}$ & 9 & 15\\
+F15 & 12 & 20 & $4.17\times10^{-3}$ & 9 & 15\\
+F16 & 16 & 40 & $3.13\times10^{-3}$ & 10 & 15\\
+F17 & 4 & 40 & $1.25\times10^{-2}$ & 8 & 15\\
+F18 & 18 & 20 & $2.78\times10^{-3}$ & 10 & 15\\
+\bottomrule
+\end{tabular}
+\end{center}
+The slow-baseline comparisons of F5 have only 20 units; the threshold 13 still does not exceed 20. F2 is a TOST; its row uses the same formula and is for reference only. Every family's threshold is at most its number of units, so every test can be significant both within its family and under the joint correction.
+\item The scale experiment had no cell removed (\S4.10), so F12 $=64$.
+\end{itemize}
+
+\subsubsection{\S5.3 Five tiers and their wording}\label{sec:prereg-tiers}
+HL is the median of the Walsh averages of the paired differences (zero differences included); mean$(d)$ is averaged over all units, zero differences included.
+\begin{center}\small
+\begin{tabular}{p{0.2\textwidth}p{0.36\textwidth}p{0.36\textwidth}}
+\toprule
+Tier & Condition & Paper wording\\
+\midrule
+win & Holm significant, HL $>0$, mean$(d)\ge0.01$ & significantly lower, by at least 1 percentage point\\
+marginal win & Holm significant, HL $>0$, $0<$ mean$(d)<0.01$ & statistically lower, but by less than 1 percentage point\\
+no detectable difference & Holm not significant & no detectable difference (never ``no difference'')\\
+marginal loss & Holm significant, HL $<0$, $-0.01<$ mean$(d)<0$ & statistically higher, by less than 1 percentage point\\
+loss & Holm significant, HL $<0$, mean$(d)\le-0.01$ & significantly higher, by at least 1 percentage point\\
+inconsistent direction & significant, but HL and mean$(d)$ of opposite sign or HL $=0$ & listed separately, written as is\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item \textbf{Meaning of 0.01}: $J$ is a fraction of outage time; 0.01 $=$ 1 percentage point $\approx$ 36~s of outage per hour. It is about 1/4 to 1/18 of the typical $J$ (0.04--0.18) of the cells with $\rhonet\ge1.0$, and equals the threshold of the preliminary study, for comparability.
+\item The relative difference $R$ is reported as well; the two answer different questions: the absolute threshold answers ``is the difference large in application'', $R$ answers ``how large is the relative improvement''.
+\end{itemize}
+
+\subsubsection*{\S5.4 Equivalence test (family F2)}
+\begin{itemize}
+\item In each cell, two one-sided Wilcoxon signed-rank tests on $d$: $H_{01}$: median $\le-\delta$ (test $d+\delta$ with alternative ``greater''); $H_{02}$: median $\ge+\delta$ (test $d-\delta$ with alternative ``less''). $p_{\mathrm{TOST}}=\max(p_1,p_2)$; the eight $p$-values are Holm-corrected.
+\item Equivalence margin $\delta=0.005$, half the minimum relevant difference.
+\item \textbf{Power}: from the paired differences of P-DWS versus the backlog variant on development seeds 92000--92019 (linear rectifier and the rectifier curve of the small trial, 20 per cell), resampled to 40 pairs, $\alpha=0.05/8$, simulated TOST power: $\ge0.93$ in 14 of 16 cells; 0.58 and 0.51 in the linear cells $N=9$, $\rhonet=1.2$ and $N=16$, $\rhonet=1.2$, because P-DWS is actually better there by about 0.004, close to the margin. With $\delta=0.01$ the power is 1.00 in 16 of 16 cells; 0.01 is not chosen because it is too wide, about 11\% of the typical $J$.
+\item ``Equivalent'' may be written only for cells where F2 is significant under Holm; usage per \S4.1.
+\end{itemize}
+
+\subsubsection*{\S5.5 Summaries across families}
+Any sentence that summarizes two or more families, e.g., ``P-DWS stays ahead under every perturbation'', requires every comparison it relies on to remain significant under the joint Holm correction of all 718 tests; otherwise it falls back to family-wise statements. The table of the joint Holm correction is placed in the supplementary material.
+
+\subsubsection*{\S5.6 Effect sizes and intervals}
+\begin{itemize}
+\item Every test reports mean$(d)$, HL, a 95\% bootstrap interval, the matched-pairs rank-biserial correlation $r_{\mathrm{rb}}$, win/tie/loss counts, and the number of nonzero units.
+\item \textbf{Bootstrap}: whole seed clusters resampled 10000 times, percentile method. For each number of units (10, 20, 40), one $10000\times n$ index table is generated with numpy's default generator seeded with 0 and shared by all comparisons.
+\item $R=\sum\text{mean }J(o)/\sum\text{mean }J(m)-1$, interval from the same cluster bootstrap; ``--'' if the denominator is 0.
+\end{itemize}
+
+\subsubsection*{\S5.7 Incomplete runs and errors}
+\begin{itemize}
+\item \textbf{Unit level}: if $m$ or $o$ fails in a unit (exception, timeout, NaN/inf), the unit is excluded from that comparison. If at most 10\% of the units are excluded ($\le4$ of 40, $\le2$ of 20), the test uses the remaining units and reports the number excluded; if more, the comparison is marked ``incomplete'' with $p=1$. Family sizes do not change. The rule applies equally to all methods.
+\item Instance-generation error: all comparisons of that unit are excluded and handled by the rule above.
+\end{itemize}
+
+%-------------------------------------------------------------------
+\subsection{\texorpdfstring{\S6}{6} Definitions}\label{sec:prereg-defs}
+
+\subsubsection*{\S6.1 Fixed definitions}
+\begin{itemize}
+\item In the storage scan, initial storage is fixed at its absolute value for $C/\ell=300$.
+\item When the storage scan varies $V$, $\chi$ is fixed at 4 and $\mu=\mu_0/V$.
+\item Position error is added to the arc length.
+\item Under the measured curve, $S_{\mathrm{av}}$ in $D/S_{\mathrm{av}}$ and the load recalibration use the same convention.
+\item The lower bound is the LP relaxation, called the ``clairvoyant LP lower bound''. No solution with ``added constraints'' is called a lower bound.
+\item P-DWS scales $g_0$ and $\Ycap$ with storage.
+\item $\ebar$ is the geometric upper bound.
+\item The theorem is claimed only for the linear rectifier.
+\item With threshold nodes, seconds that P-DWS infers to be off enter $Y$ as whole seconds; in the threshold model all nodes start on.
+\item Gain mismatch and element amplitude errors multiply the RF input and are normalized by the mean.
+\end{itemize}
+
+\subsubsection*{\S6.2 New metrics}
+\begin{itemize}
+\item \textbf{Outage episodes}: consecutive outage seconds form one episode. Main definition: a second with shortfall above 50\% of demand is an outage second; also reported: only seconds with the whole demand unmet. In the threshold model every off second is a full outage second. Mean and maximum per node are reported.
+\item \textbf{Longest continuous outage}: in seconds, maximum over all nodes; the mean is also reported.
+\item \textbf{Lost data}: number of samples at 1~Hz, equal to the outage seconds plus, in the threshold model, the unsent buffer lost at a brownout. The buffer accumulates only seconds that are online and fully supplied, and is cleared on report, brownout, and restart.
+\item The new metrics are descriptive and not tested.
+\end{itemize}
+
+\subsubsection*{\S6.3 Why outage and lost data are only described}
+The three new metrics have discrete distributions with many zeros, and their magnitudes differ widely across methods. Testing them would inflate the families greatly, so only means and cluster-bootstrap intervals are given, and the paper does not call them ``significant''.
+
+\subsubsection*{\S6.4 Amplification of $\ebar$ of P-DWS under hardware errors (a priori bound, without reading the realized errors)}
+\begin{itemize}
+\item \textbf{Element phase errors and element failures} (no amplitude error): the array power at any point is at most $(\sum|w_i|)^2$, at most the ideal coherent peak; amplification factor $=1$.
+\item \textbf{Element amplitude errors} (not used in this study): amplified by a per-element quantile bound, as in the next item.
+\item \textbf{Receiver gain mismatch $\sigma$ dB}: amplification $\exp(\sigma_{\ln}z_q-\sigma_{\ln}^2/2)$ with $\sigma_{\ln}=\sigma\ln10/10$ and $q=1-0.001/K$, so that the probability that no node exceeds the bound is at least 0.999. About 2.4-fold at $\sigma=1$~dB and 11.6-fold at $\sigma=3$~dB ($K=20$).
+\item \textbf{Rician fading}: no finite upper bound; no amplification; Proposition~1 is reported as counts only.
+\end{itemize}
+
+%-------------------------------------------------------------------
+\subsection{\texorpdfstring{\S7}{7} Pathwise Check of Proposition 1}\label{sec:prereg-pathwise}
+Every run of the P-DWS family stores diagnostics, judged by the frozen pathwise-check routine:
+\begin{itemize}
+\item no-truncation violations for shadow storage and for physical storage (the shadow no-truncation counter and the physical-storage counter);
+\item $\max Z\le V\lambda+\sum\nu$, $\max Z_k\le1$ [Translator's note: as written in the original; the bounds of the paper are those of Proposition~1(i)];
+\item $\vartheta$ within range and $\vtm\ge0$;
+\item per-slot change of $\vartheta$ at most $\mu$.
+\end{itemize}
+Each experiment reports: number of runs with violations / total runs; totals of the shadow and physical counters; the maximum per-slot change of $\vartheta$; the maximum of $\max Z$ over its bound.
+\begin{center}\small
+\begin{tabular}{p{0.42\textwidth}p{0.17\textwidth}p{0.32\textwidth}}
+\toprule
+Experiment & Premises & Handling of violations\\
+\midrule
+Linear reference, linear arms of the storage scan, small-instance experiment & hold & investigated as a bug (\S9)\\
+Main comparison and ablations for P-DWS, w/o spillover, uniform weights, w/o outage memory; rectifier sensitivity; spillover threshold; array errors (amplification 1); scale; measured-curve arms of the storage scan; objective weight ($\lambda<1$); slot length 0.5~s & hold at the level of the check & investigated as a bug; the theorem itself is claimed only for the linear rectifier\\
+P-DWS with a linear energy bound ($\ebar$ may not be an upper bound under the measured curve) & not guaranteed & counts only\\
+Objective weight $\lambda=1$; slot length 2 and 5~s & fail / hold only at decision slots & counts only\\
+Threshold nodes, threshold/observation scan, position error, gain mismatch (probabilistic bound), fading & fail & counts only; the text says the theorem does not cover them\\
+Two-sided arms, untuned one-sided arm & not in the family & counts only\\
+\bottomrule
+\end{tabular}
+\end{center}
+$B/V$ is reported only as a diagnostic (computed by the code after the fact on the realized trajectory; its definition differs from the a priori constants of the paper).
+
+%-------------------------------------------------------------------
+\subsection{\texorpdfstring{\S8}{8} Machine Time, Batches, Timeouts, Reruns}\label{sec:prereg-runtime}
+\emph{Summary of the machine-time accounting (\S8.1) and batching (\S8.2).} Machine time was estimated as instances $\times$ (mean time per instance for $N=9$ and $N=16$, including instance generation) $/8$, using timing smoke tests on development seeds taken under other machine load (conservative). The estimates per experiment are those of the table in \S4.0 (subtotal 92.7~h, plus about 1.4~h for the tuned Fluid, about 8.5~h for the scale experiment, about 12~h for the 20 MILPs of the small-instance experiment, which were expected to run to the 4~h limit, and 9--11~h for the 60 LPs of the storage scan), in total about 124--126~h, about 5.2 days of wall clock, about 6 days with a 15\% margin. The completed pre-freeze work on development seeds comprised the tuning (1320 jobs, about 3.2~h) and confirmation (160 jobs, about 1.5~h) of the strong baselines; regression and self-tests on three code versions (cff60533f507, 45dd863bdde6, a2a4f352f7ba), all passing; smoke tests with one seed per specification including all 15 $(N,K)$ of the scale experiment; two rounds of the solvability test of the small-instance experiment (8 MILPs each, about 4~h); and the LP timing of the storage scan (a first attempt abandoned after 2.6~h without result and discarded; the interior-point round took at most about 1.6~h; \S10). The formal runs were organized in five batches after the freeze (batch 1: main comparison fast methods, linear reference fast methods, ablations; batch 2: slow methods; batch 3: threshold nodes, threshold/observation scan, objective weight, storage scan, LP; batch 4: position error, spillover threshold, slot length, gain mismatch, fading, rectifier sensitivity; batch 5: array errors, scale, small-instance experiment). The following rules are translated in full:
+\begin{itemize}
+\item \textbf{Checks between batches} use only a counting script that outputs row counts and the counts of errors, timeouts, consistency flags, and Proposition~1 violations, and does not display $J$. The $J$ column is not read before unblinding.
+\item After all runs, the frozen summary script produces all tests at once; this is the ``unblinding''.
+\end{itemize}
+
+\subsubsection*{\S8.3 Timeouts per instance}
+Wall-clock limit per instance: 2~h for fast methods, 6~h for slow methods, and the limit in the specification (4~h) for MILP and LP. A timeout counts as an error of that unit (\S5.7) and is not rerun.
+
+\subsubsection*{\S8.4 Reruns and stopping}
+\begin{itemize}
+\item \textbf{The only permitted rerun}: a killed process or machine failure causing missing rows or a half-written last row. Resumed runs skip fully written rows by the deduplication key.
+\item \textbf{Not rerun}: exceptions, timeouts, NaN/inf.
+\item \textbf{Stop condition}: if more than 1\% of the (job $\times$ method) entries of a specification fail (timeouts included), or any consistency flag is not ``ok'', stop and investigate by \S9. Exception: for slot lengths $\Delta t\ge2$, $J$ is always taken from replay scoring, and consistency mismatches are recorded only, without stopping.
+\item If timeouts exceed 1\%, the machine load is checked first before deciding whether it is a bug.
+\end{itemize}
+
+%-------------------------------------------------------------------
+\subsection{\texorpdfstring{\S9}{9} Deviation Rules}\label{sec:prereg-devrules}
+
+\subsubsection*{\S9.1 Bug found during the runs}
+\begin{enumerate}
+\item \textbf{What is a bug}: code behavior inconsistent with the definitions of this preregistration, or violating the scoring conventions, e.g., energy conservation, consistency of replay scoring, MILP rescoring equal to the objective. \textbf{Changing parameters or definitions because results look bad is not a bug fix and is forbidden.}
+\item \textbf{After discovery}: stop the affected batches; write a deviation file with the phenomenon, the scope, and evidence before the fix (minimal reproduction on development seeds only).
+\item \textbf{Fix}: debug only on development seeds; after the fix rerun the three regression suites and the unit self-test, add a self-test for this bug, and record the new code version and manifest.
+\item \textbf{Scope of reruns}: the affected experiment is rerun completely (all seeds, all methods); if the bug lies on a shared path, all experiments are rerun; if only descriptive metrics that can be recomputed from archived data are affected, they may be recomputed only, which is stated.
+\item \textbf{Preregistration version}: create a revised preregistration $=$ the original unchanged $+$ an appended section ``Deviation~$n$''; a new checksum file; the lock file is changed by hand by the responsible author, with a log line giving time and reason. Test families, criteria, and thresholds are not changed.
+\item Old results are renamed and archived, not deleted. The supplementary material lists the differences between old and new results.
+\item Every deviation records the old and new code version, preregistration SHA-1, specification SHA-1, and the SHA-1 of the affected output files.
+\end{enumerate}
+
+\subsubsection*{\S9.2 Fixed checks before unblinding}
+Before unblinding, one fixed set of checks is run equally for \emph{all methods}, and its results are archived: energy conservation; consistency; replay scoring; Proposition~1 counts; unit self-test; cross-file consistency of instance descriptors; bit-for-bit agreement of the $C/\ell=300$ level of the storage scan with the main comparison and the linear reference.
+
+\subsubsection*{\S9.3 Bug found after unblinding}
+Fix by \S9.1 and rerun the whole experiment; the supplementary material \emph{reports all results before and after the fix side by side}; the main text states that it was found after unblinding and when; if a bug affecting method behavior was fixed, the related conclusions are flagged in the abstract.
+
+%-------------------------------------------------------------------
+\subsection{\texorpdfstring{\S10}{10} Development History (Disclosed As Is)}\label{sec:prereg-history}
+\begin{center}\small
+\begin{tabular}{lp{0.68\textwidth}}
+\toprule
+Seed range & Use\\
+\midrule
+80000--80039 & test range of the preliminary study; this study only runs bit-for-bit regression on it\\
+90000--90006 & development range of the preliminary study (including comparator scans)\\
+91000--91009 & parameter selection of the P-DWS family: two rounds, 64 configurations in total, linear, six cells with $\rhonet\ge1.0$, minimum $R$\\
+91010--91019 & confirmation of the P-DWS family; confirmation of the two-sided-penalty version and several candidates\\
+91000--91019 & tuning and confirmation of the strong baselines of this study (\S3.4; code cff60533f507)\\
+92000--92019 & used both for confirmation and for choosing between $\chi=0.5$ and $\chi=4$ (not a clean confirmation set); confirmation of the geometric form of $\ebar$\\
+93000--93003 & code review and small-instance exploration; solvability smoke test of the small-instance experiment; LP timing of the storage scan (93000--93002)\\
+93100--93103 & comparison of two ways of scaling $g_0$ and $\Ycap$ with storage (scaling adopted)\\
+93400--93409 & pre-freeze smoke tests (one seed per specification), timing of the scale experiment (93400), dry-run copies\\
+\bottomrule
+\end{tabular}
+\end{center}
+Details of the pre-freeze round (summarized; the numbers repeat those of \S4.10, \S4.11, \S4.16, and \S12):
+\begin{itemize}
+\item Seed ranges actually used for smoke tests, tuning, and timing: only the 91 and 93 ranges; the 80000 range only for regression; the 81000 range not at all.
+\item Strong-baseline tuning ran on code version cff60533f507 (\S3.4); later code changes do not touch the code paths of TUSA and Fluid.
+\item Solvability smoke test of the small-instance experiment (93000--93003, MILP limit 4~h, one core per process): $T=1200$, $\rhonet\in\{1.2,1.4\}$, 1 of 8 proven optimal within 4~h; the other 7 had best solutions within 0.0015 of the LP lower bound, solver-reported gap 0.04\%--0.78\%. $T=600$, $\rhonet\in\{1.6,2.0\}$, 0 of 8 proven optimal, gap 0.02\%--0.34\%. By the rule written in advance in \S4.11, $T=600$, $\rhonet\in\{1.6,2.0\}$ was chosen; the rule itself was not changed.
+\item LP timing of the storage scan (93000--93002, $N=9$, $\rhonet=1.2$, $C/\ell=300$, linear): a first attempt solving the LP through the MILP interface ran 2.6~h on 3 instances without result and was stopped; this timing was discarded and not used to invoke the reduction rule. With the HiGHS interior-point method (the same approach as the earlier LP lower bound; code 45dd863bdde6, whose exact module equals the frozen version; 3 instances in parallel, one core each): 2646, 4320, 5716~s, median 4320~s (72~min) $>1$~h; LPs without the storage cap 3458--5793~s. By item~5 of \S12 only $\rhonet=1.2$, halving the number of LP instances; F18 unchanged.
+\item Fix of the network-rejoin level: in the smoke test, all 40 entries of this level (restart energy 300~s of load $=$ storage, start-up threshold 24~s of load) failed, because the original model required the start-up threshold to exceed the restart energy, so the level was undefined. The rule was changed to ``start when storage reaches $\max\{\text{start-up threshold},\ \text{restart energy}\}$, deduct the restart energy at start-up, restart energy capped at storage'' (\S4.5); with restart energy below the threshold it is identical bit for bit to the original. After the fix all 40 entries ran with 0 errors, the regressions remained identical, and one unit self-test was added. This is a completion of the model definition, made because the level could not run, not after seeing method results.
+\item Timing of the scale experiment (93400, $\rhonet\in\{1.0,1.2\}$): results in \S4.10; no cell removed.
+\end{itemize}
+The test range 81000--81039 was not run by any method before the freeze: the seed-protection log and the lock file did not exist; this check record is attached at the freeze.
+
+%-------------------------------------------------------------------
+\subsection{\texorpdfstring{\S11}{11} Conventions for the Paper Related to the Experiments}\label{sec:prereg-writing}
+\begin{itemize}
+\item All results are stated to be simulation.
+\item The parameter table has a ``source'' column: the reference where one exists, otherwise ``assumed'', pointing to the scan that varies it.
+\item Scenario features (zone shutdown, line stops) are model assumptions only, not method contributions.
+\item Propagation: the main model is line-of-sight free space, justified by the short-range measurements of NIST TN~1951; gain mismatch and fading are sensitivities. The relation between the safety computation and the performance model is explained in the model section (one model, or a statement that the safety computation deliberately takes the worst case).
+\end{itemize}
+
+%-------------------------------------------------------------------
+\subsection{\texorpdfstring{\S12}{12} Pre-Freeze Checklist and Conclusions (Frozen Only After All Were Completed)}\label{sec:prereg-checklist}
+\begin{enumerate}
+\item \textbf{Code work}: multi-specification seed protection, the exact (MILP/LP) script, completed assets, summary script, storage scaling as P-DWS default, cleanup of all comments, fading, the linear-energy-bound switch, a priori amplification of $\ebar$, exposed Fluid parameters with occupancy cache, Fluid-RS+S, per-instance timeouts, counting script, seed aggregation and TOST in the summary. Afterwards regressions and self-tests pass and a new code version is computed. \emph{Conclusion}: completed. Frozen code a2a4f352f7ba; regressions 72/72, 14/14, 54/54 identical bit for bit, unit self-test 52 items passed (\S1.3). The start-up rule of the scan was also added (\S4.5, \S10).
+\item \textbf{Strong-baseline tuning and confirmation} (\S3.4), results entered into the generator, specifications regenerated. \emph{Conclusion}: completed. TUSA not adopted, Fluid adopted 0.125~m / 8, Fluid-RS selected its default; 25 specifications regenerated (\S1.4).
+\item \textbf{Smoke tests}: each specification run on 1--2 instances in the 93400 range, including $N=25$, $K=100$ and $N=16$, $K=64$ of the scale experiment; cells removed per \S4.10. \emph{Conclusion}: completed. Apart from the 40 entries of the network-rejoin level before its fix, 0 errors, 0 timeouts, 0 consistency anomalies, 0 Proposition~1 violations, maximum energy-conservation residual $2.5\times10^{-12}$; no cell of the scale experiment removed, F12 $=64$.
+\item \textbf{Solvability smoke test of the small-instance experiment}, parameters chosen per \S4.11. \emph{Conclusion}: completed. $T=1200$ proved 1/8 optimal, first choice not met; $T=600$, $\rhonet\in\{1.6,2.0\}$ proved 0/8, gap 0.02\%--0.34\% $\Rightarrow$ third case, $T=600$, $\rhonet\in\{1.6,2.0\}$, reporting ``best solution $+$ lower bound $+$ gap''.
+\item \textbf{LP timing of the storage scan} on 3 instances (93000--93002, $N=9$, $\rhonet=1.2$, $C/\ell=300$): if the median exceeds 1~h, only $\rhonet=1.2$, F18 unchanged, LP instances halved. \emph{Conclusion}: completed. Interior-point median 4320~s $>1$~h $\Rightarrow$ only $\rhonet=1.2$, 50 LP instances (plus 10 without the storage cap at $C/\ell=300$), F18 still 18.
+\item \textbf{Summary script} tested on synthetic and development data, detection thresholds of each family computed and entered in the frozen list. \emph{Conclusion}: completed. Synthetic self-test passed; on development data all 718 tests of the 18 families were computed (only one seed per unit, to verify the pipeline, results not inspected); thresholds in \S5.2.
+\item \textbf{Fixed pre-unblinding check script} (\S9.2) written. \emph{Conclusion}: completed (including energy conservation); ran on development smoke data with 0 problems; the $C/\ell=300$ level of the storage scan agreed bit for bit with the main comparison and the linear reference in all 48 items checked.
+\item \textbf{Frozen materials} (this file, all specifications, code comments) scanned against a list of internal keywords: 0 hits. \emph{Conclusion}: 49 code files, 25 specifications, and the generator 0 hits; this file (third version) 0 hits.
+\item \textbf{Independent review} of this file and the specifications, confirming that \S1--\S12 are implemented. \emph{Conclusion}: one round of independent review done; no problem found in code or specifications; the text items needing synchronization (small-instance experiment, storage-scan LP, start-up rule, tuning results, scale experiment, machine time, seed-protection line format, metrics for unproven small instances, strongest-baseline rule, development history) were updated in this version.
+\item \textbf{Fill in} the code version, the specification SHA-1 values, tuning results, and cell-removal results; compute the SHA-1 of this file; freeze. \emph{Conclusion}: the code version and the 23 specification SHA-1 values are entered in \S1.5 and checked by parsing this file with the seed-protection parser (one code-version line, all 23 specifications matched); tuning results in \S3.4; no cell removed in the scale experiment. At the freeze, the SHA-1 of this file is computed and written to the checksum file.
+\end{enumerate}
+
+%-------------------------------------------------------------------
+\subsection{\texorpdfstring{\S13}{13} Specification Parse Check (Dry Run, Frozen Code)}\label{sec:prereg-parse}
+\emph{Summary.} The 25 final specifications were copied with purpose set to development and seeds shifted to the 93400 range (the small-instance experiment to the 93000 range), carrying the frozen code version, and each was expanded by the frozen run script in dry-run mode; the two exact-solver specifications were also dry-run by the exact script. Result: 25/25 expanded and 2/2 exact dry runs succeeded; a static check of every method name and every overridden parameter in the 25 formal specifications against the method table and function signatures found 0 errors; no lock file was created. The dry run checks only the expansion; run-level checks are the development smoke tests of item~3 of \S12.
+
+%-------------------------------------------------------------------
+\subsection{Revision: Deviation 5, Rerun of the Core Five Methods in the Small-Instance Experiment (Post-Unblinding)}\label{sec:prereg-rev}
+\emph{[Translator's note: this subsection translates the section appended to the frozen text in the revised preregistration (SHA-1 \texttt{26f5ac69\allowbreak 4fd4a111\allowbreak 54763c7d\allowbreak f567b285\allowbreak 1897dda7}), dated 2026-12-29. Everything above it in that file is the frozen preregistration, byte-identical.]}
+
+This section is a revision appended under item~5 of \S9.1. All text above it is the original of the frozen preregistration (SHA-1 \texttt{9ade6fe8\allowbreak cd53c2b1\allowbreak 8ffc96d2\allowbreak 568ef0bd\allowbreak 80c38e6e}), unchanged; this section only appends and changes no test family, criterion, or threshold above.
+
+\paragraph{1. This revision was written after unblinding.} The formal experiments were unblinded on 2026-12-28. This revision was written afterwards; the rerun results are reported separately in the paper and the supplementary material, \emph{marked ``post-unblinding rerun (revised preregistration)''}, and are not mixed with the formal outputs of the frozen period. The small-instance experiment is not among the 718 tests (\S4.11, ``no test''); the rerun adds or changes no test.
+
+\paragraph{2. Why a rerun (execution defect, not an experiment added after seeing results).}
+\begin{itemize}
+\item \S4.11 specifies the methods of the small-instance experiment as ``core five $+$ MILP $+$ LP'', and every job of its frozen specification lists the core five.
+\item The formal run chain, however, called only the exact (MILP/LP) script for this experiment; that script reads only the exact block of the specification, solves only MILP and LP, and does not read the method list. The formal output of this experiment (SHA-1 \texttt{e8e3398d\allowbreak 51bdd969\allowbreak 3164c3b6\allowbreak 3d8283eb\allowbreak 968970ea}, 20 rows) therefore contains only the MILP and LP results and no $J$ of the core five, and the ``near optimal'' criterion of \S4.11 ($J-\mathrm{LB}\le0.01$) cannot be judged.
+\item This is a procedural omission, registered as item~5 of the deviation record (Section~S10.5 of the paper's Supplementary Material; Chinese original SHA-1 \texttt{bf1bdd47\allowbreak 9be435f7\allowbreak 0f9d4afd\allowbreak f4c7985d\allowbreak 5564a1b8}). The methods, instances, and criterion of the rerun were all written before the freeze; this revision adds no method and no instance and changes no criterion.
+\item At unblinding, the MILP/LP results (UB, LB, gap) of this experiment had been seen; the $J$ of the core five on these 20 instances had not been run or seen before this revision was frozen.
+\end{itemize}
+
+\paragraph{3. What is rerun.}
+\begin{itemize}
+\item Methods: the core five (P-DWS, backlog variant, Greedy, SoC-0.2, Fluid-RS), i.e., the methods listed in the frozen specification, with default parameters and no parameter changed.
+\item Instances: exactly the 20 instances of the formal MILP/LP: $N=4$, $K=8$, layout scale 1, linear ideal model (default configuration), $T=T_{\mathrm s}=600$~s, $\rhonet\in\{1.6,2.0\}$, seeds 81000--81009.
+\item MILP and LP are not rerun; the formal output is used directly.
+\item Run once only; whatever the results, all 20 instances $\times$ 5 methods are reported, without selection and without reruns (unless a bug is found under \S9.1).
+\end{itemize}
+
+\paragraph{4. How it is run (no code change, no new specification).}
+\begin{itemize}
+\item Code: the frozen code, code version a2a4f352f7ba, unchanged (the manifest is identical to that of the formal runs).
+\item Specification: the frozen specification of this experiment (SHA-1 \texttt{d10c45b9\allowbreak 8f83f694\allowbreak 82967c27\allowbreak 328f1fa2\allowbreak 24cf1f44}, already in the list of \S1.5), not a new one. Its jobs already list the core five, which the frozen run script reads; the run script does not read the exact block.
+\item The frozen run script is invoked in formal mode with the revised preregistration, with four worker processes.
+\item Instance identity: the run script and the exact script expand jobs with the same function and generate instances with the same instance-preparation call. After the rerun, each instance is checked against the formal output for identical experiment key, $N$, $K$, layout, seed, $\rhonet$, label, $T$, $T_{\mathrm s}$, configuration hash, and code version, and identical instance descriptors (mean load, shutdown fraction, number of entry events); any difference stops the procedure and is handled by \S9.1.
+\item Seed protection: the seed-protection check of the frozen code accepts only the one preregistration recorded in the lock file. Under item~5 of \S9.1, the responsible author switched the lock with the relock routine shipped with the frozen code: the lock now holds the SHA-1 of the revised preregistration, and the old value, new value, time, and reason were appended to the lock log. The lock is not deleted and the seed protection is not bypassed; every generated formal instance is logged as usual, with the SHA-1 of the revised preregistration, so it is distinguishable from the 11{,}710 lines of the frozen period.
+\item Outputs are written to a new location; no existing formal output is overwritten or changed.
+\end{itemize}
+
+\paragraph{5. Criterion (the text of \S4.11, unchanged).} The metrics and paper wording are those of \S4.11 (translated above): UB, LB, gap, $J-\mathrm{LB}$ and $J-\mathrm{UB}$ for every method, MILP status and time, rescoring agreement within $10^{-6}$, separate listing of proven-optimal instances with $J-J_{\mathrm{opt}}$, empty UB for instances without a feasible solution; no test; ``near optimal'' only if P-DWS has $J-\mathrm{LB}\le0.01$ on all 20 instances, otherwise the fraction and the distribution of $J-\mathrm{LB}$, in both cases with the gap distribution and the number proven optimal. The two instances with optimum $J=0$ ($\rhonet=1.6$, seeds 81000 and 81009) have an undefined gap; following item~6 of the deviation record they are marked ``--'' and counted as proven optimal; $J-\mathrm{LB}$ and $J-\mathrm{UB}$ are computed as usual.
+
+\paragraph{6. Version record (item~7 of \S9.1).}
+\begin{itemize}
+\item Old/new code version: a2a4f352f7ba / a2a4f352f7ba (unchanged).
+\item Old preregistration SHA-1: \texttt{9ade6fe8\allowbreak cd53c2b1\allowbreak 8ffc96d2\allowbreak 568ef0bd\allowbreak 80c38e6e}; new preregistration: this file (SHA-1 in its checksum file).
+\item Specification: \texttt{d10c45b9\allowbreak 8f83f694\allowbreak 82967c27\allowbreak 328f1fa2\allowbreak 24cf1f44} (unchanged).
+\item Affected existing outputs: none. The formal output \texttt{e8e3398d\allowbreak 51bdd969\allowbreak 3164c3b6\allowbreak 3d8283eb\allowbreak 968970ea} is read only; the rerun output is a new file whose SHA-1 is given in the rerun report.
+\item Before the rerun, a smoke test was run once on development seeds 93000 ($\rhonet=1.6$) and 93001 ($\rhonet=2.0$) in an unlocked copy of the code with the same code version, checking only that it runs without errors, with normal consistency flags, and its run time (about 4~s for the 2 instances).
+\end{itemize}
+
+\end{document}

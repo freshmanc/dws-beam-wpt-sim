@@ -1,0 +1,64 @@
+{
+ "exp": "S6_C1",
+ "purpose": "formal",
+ "_note": "储能扫描 C/l=2400 s",
+ "timeout": {
+  "fast_s": 7200,
+  "slow_s": 21600
+ },
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "seeds": [
+  81000,
+  81020
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ],
+ "cfgs": {
+  "c2400_lin": {
+   "autonomy_s": 2400.0,
+   "b0_ref_s": 300.0
+  },
+  "c2400_A": {
+   "rect": "xiaoA",
+   "autonomy_s": 2400.0,
+   "b0_ref_s": 300.0
+  }
+ },
+ "methods": [
+  [
+   "pdws",
+   "pdws",
+   {
+    "scale_C": true
+   }
+  ],
+  [
+   "pdws_Vc",
+   "pdws",
+   {
+    "V": 80.0,
+    "ct": 0.5,
+    "kappa0": 5.0,
+    "scale_C": true
+   }
+  ],
+  "dws0",
+  "greedy"
+ ],
+ "code_sha": "a2a4f352f7ba"
+}

@@ -1,0 +1,43 @@
+\begin{table}[!htbp]
+\centering
+\caption{P-DWS Against the Backlog Variant Under the Same Conditions ($\bar d=\bar J_{\mathrm{variant}}-\bar J_{\mathrm{P\text{-}DWS}}$ per Seed, Averaged Over the Settings; $r$ in \%; 95\% Seed Bootstrap; Seeds 85000--85039; Descriptive, Not Tested)}
+\label{tab:s-cond-variant}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Condition & W/T/L & $\bar d$ & HL & 95\% CI of $\bar d$\\
+\midrule
+Nominal model (not tested) & 26/0/14 & +0.00060 & +0.00056 & [+0.0001, +0.0011] \\
+Position error, 0.2~m & 32/0/8 & +0.00278 & +0.00261 & [+0.0018, +0.0038] \\
+Phase error, $20^\circ$ & 37/0/3 & +0.00283 & +0.00286 & [+0.0021, +0.0035] \\
+Element failure, 10\% & 40/0/0 & +0.00479 & +0.00481 & [+0.0041, +0.0055] \\
+Gain mismatch, 3~dB & 1/0/39 & $-$0.01093 & $-$0.01081 & [$-$0.0132, $-$0.0088] \\
+Rician fading, $-4.3$~dB & 0/0/40 & $-$0.00763 & $-$0.00759 & [$-$0.0085, $-$0.0068] \\
+Restart, reporting errors & 18/0/22 & +0.00003 & 0.00000 & [$-$0.0004, +0.0005] \\
+$N=4$, $K=9$ & 16/0/24 & $-$0.00040 & $-$0.00040 & [$-$0.0010, +0.0002] \\
+$N=25$, $K=55$ & 26/0/14 & +0.00144 & +0.00127 & [+0.0005, +0.0025] \\
+$N=16$, $K=24$ & 25/0/15 & +0.00057 & +0.00066 & [$-$0.0004, +0.0015] \\
+$N=16$, $K=64$ & 18/0/22 & $-$0.00051 & $-$0.00048 & [$-$0.0015, +0.0005] \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Condition & $r$, all settings & $r$, $\rhonet\ge1.0$ & $r$, $\rhonet=0.9$\\
+\midrule
+Nominal model (not tested) & 0.73 [0.15, 1.22] & 1.01 [0.42, 1.50] & $-$2.77 [$-$5.67, $-$0.60] \\
+Position error, 0.2~m & 1.91 [1.34, 2.43] & 2.12 [1.57, 2.62] & $-$0.37 [$-$2.10, 0.92] \\
+Phase error, $20^\circ$ & 1.82 [1.45, 2.15] & 2.10 [1.76, 2.40] & $-$1.00 [$-$2.46, 0.09] \\
+Element failure, 10\% & 2.13 [1.89, 2.36] & 2.30 [2.07, 2.53] & 1.01 [0.31, 1.60] \\
+Gain mismatch, 3~dB & $-$2.45 [$-$2.92, $-$2.01] & $-$2.25 [$-$2.69, $-$1.83] & $-$3.23 [$-$3.84, $-$2.65] \\
+Rician fading, $-4.3$~dB & $-$6.98 [$-$8.76, $-$5.54] & $-$6.80 [$-$8.59, $-$5.33] & $-$8.65 [$-$11.89, $-$6.36] \\
+Restart, reporting errors & 0.04 [$-$0.52, 0.54] & 0.37 [$-$0.20, 0.87] & $-$4.02 [$-$7.09, $-$1.76] \\
+$N=4$, $K=9$ & $-$0.42 [$-$1.02, 0.16] & -- & -- \\
+$N=25$, $K=55$ & 1.16 [0.38, 1.91] & -- & -- \\
+$N=16$, $K=24$ & 0.40 [$-$0.28, 1.06] & -- & -- \\
+$N=16$, $K=64$ & $-$0.42 [$-$1.27, 0.36] & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

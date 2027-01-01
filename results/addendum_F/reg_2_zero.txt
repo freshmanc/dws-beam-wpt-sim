@@ -1,0 +1,37 @@
+REG_zero     lin        zs0        对 es0          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     lin        zs1        对 es1          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     lin        zs2        对 es2          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     lin        zs3        对 es3          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     lin        zs4        对 es4          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     lin        zg0        对 eg0          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     lin        zg1        对 eg1          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     lin        zg2        对 eg2          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     lin        zg3        对 eg3          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     lin        zp0D       对 ep0          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     lin        zp0B       对 ep0          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     lin        zp1D       对 ep1          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     lin        zp1B       对 ep1          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     lin        zp2D       对 ep2          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     lin        zp2B       对 ep2          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     lin        zp3D       对 ep3          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     lin        zp3B       对 ep3          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     A          zs0        对 es0          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     A          zs1        对 es1          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     A          zs2        对 es2          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     A          zs3        对 es3          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     A          zs4        对 es4          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     A          zg0        对 eg0          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     A          zg1        对 eg1          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     A          zg2        对 eg2          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     A          zg3        对 eg3          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     A          zp0D       对 ep0          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     A          zp0B       对 ep0          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     A          zp1D       对 ep1          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     A          zp1B       对 ep1          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     A          zp2D       对 ep2          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     A          zp2B       对 ep2          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     A          zp3D       对 ep3          实例   8  排程   8  J   8  U   8  全同   8  过
+REG_zero     A          zp3B       对 ep3          实例   8  排程   8  J   8  U   8  全同   8  过
+回归: 全部一致
+
+

@@ -1,0 +1,152 @@
+{
+ "code": "a2a4f352f7ba",
+ "files": {
+  "C1_LP.jsonl": 50,
+  "C1_c1200.jsonl": 320,
+  "C1_c150.jsonl": 320,
+  "C1_c2400.jsonl": 320,
+  "C1_c300.jsonl": 320,
+  "C1_c600.jsonl": 320,
+  "L1.jsonl": 1280,
+  "M1B.jsonl": 320,
+  "M1L_fast.jsonl": 320,
+  "M1L_slow.jsonl": 160,
+  "M1_abl.jsonl": 320,
+  "M1_fast.jsonl": 320,
+  "M1_slow.jsonl": 640,
+  "M2.jsonl": 320,
+  "M2s.jsonl": 2080,
+  "R21.jsonl": 480,
+  "R22.jsonl": 1120,
+  "R23.jsonl": 800,
+  "R24.jsonl": 600,
+  "R25.jsonl": 20,
+  "R26.jsonl": 480,
+  "R27.jsonl": 320,
+  "R28.jsonl": 480
+ },
+ "problems": [],
+ "prop2": {
+  "C1_c1200|pdws": {
+   "runs": 320,
+   "bad": 0
+  },
+  "C1_c1200|pdws_Vc": {
+   "runs": 320,
+   "bad": 0
+  },
+  "C1_c150|pdws": {
+   "runs": 320,
+   "bad": 0
+  },
+  "C1_c150|pdws_Vc": {
+   "runs": 320,
+   "bad": 0
+  },
+  "C1_c2400|pdws": {
+   "runs": 320,
+   "bad": 0
+  },
+  "C1_c2400|pdws_Vc": {
+   "runs": 320,
+   "bad": 0
+  },
+  "C1_c300|pdws": {
+   "runs": 320,
+   "bad": 0
+  },
+  "C1_c300|pdws_Vc": {
+   "runs": 320,
+   "bad": 0
+  },
+  "C1_c600|pdws": {
+   "runs": 320,
+   "bad": 0
+  },
+  "C1_c600|pdws_Vc": {
+   "runs": 320,
+   "bad": 0
+  },
+  "L1|pdws": {
+   "runs": 1280,
+   "bad": 0
+  },
+  "M1B|pdws": {
+   "runs": 320,
+   "bad": 0
+  },
+  "M1L_fast|pdws": {
+   "runs": 320,
+   "bad": 0
+  },
+  "M1_abl|pdws_eLin": {
+   "runs": 320,
+   "bad": 0
+  },
+  "M1_abl|pdws_nomem": {
+   "runs": 320,
+   "bad": 0
+  },
+  "M1_abl|pdws_nospill": {
+   "runs": 320,
+   "bad": 0
+  },
+  "M1_abl|pdws_sq": {
+   "runs": 320,
+   "bad": 0
+  },
+  "M1_abl|rec_clip": {
+   "runs": 320,
+   "bad": 0
+  },
+  "M1_abl|rec_fix": {
+   "runs": 320,
+   "bad": 0
+  },
+  "M1_abl|s1_untuned": {
+   "runs": 320,
+   "bad": 0
+  },
+  "M1_fast|pdws": {
+   "runs": 320,
+   "bad": 0
+  },
+  "M2|pdws": {
+   "runs": 320,
+   "bad": 0
+  },
+  "M2s|pdws": {
+   "runs": 2080,
+   "bad": 0
+  },
+  "R21|pdws": {
+   "runs": 480,
+   "bad": 0
+  },
+  "R22|pdws": {
+   "runs": 1120,
+   "bad": 0
+  },
+  "R23|pdws": {
+   "runs": 800,
+   "bad": 0
+  },
+  "R24|pdws": {
+   "runs": 600,
+   "bad": 0
+  },
+  "R26|pdws": {
+   "runs": 480,
+   "bad": 0
+  },
+  "R27|pdws": {
+   "runs": 320,
+   "bad": 0
+  },
+  "R28|pdws": {
+   "runs": 480,
+   "bad": 0
+  }
+ },
+ "c1_300_checked": 960
+}

@@ -1,0 +1,49 @@
+{
+ "exp": "S6_R27",
+ "purpose": "formal",
+ "_note": "收端静态增益失配",
+ "timeout": {
+  "fast_s": 7200,
+  "slow_s": 21600
+ },
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "seeds": [
+  81000,
+  81020
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ],
+ "cfgs": {
+  "gerr1": {
+   "rect": "xiaoA",
+   "gerr_db": 1.0
+  },
+  "gerr3": {
+   "rect": "xiaoA",
+   "gerr_db": 3.0
+  }
+ },
+ "methods": [
+  "pdws",
+  "dws0",
+  "greedy",
+  "soc02",
+  "fluid_rs"
+ ],
+ "code_sha": "a2a4f352f7ba"
+}

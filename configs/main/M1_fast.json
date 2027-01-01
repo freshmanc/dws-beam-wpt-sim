@@ -1,0 +1,71 @@
+{
+ "exp": "S6_M1",
+ "purpose": "formal",
+ "_note": "主表,曲线A,8格x40种子",
+ "timeout": {
+  "fast_s": 7200,
+  "slow_s": 21600
+ },
+ "cases": [
+  [
+   9,
+   20,
+   1
+  ],
+  [
+   16,
+   40,
+   2
+  ]
+ ],
+ "seeds": [
+  81000,
+  81040
+ ],
+ "rhos": [
+  0.9,
+  1.0,
+  1.1,
+  1.2
+ ],
+ "cfgs": {
+  "A": {
+   "rect": "xiaoA",
+   "agg_lb": true
+  }
+ },
+ "methods": [
+  "pdws",
+  "dws0",
+  "dws0_nospill",
+  "greedy",
+  "soc0",
+  "soc02",
+  "xu_all",
+  "sawada_rr",
+  "sawada_mm",
+  "sawada_mmw",
+  [
+   "fluid",
+   "fluid",
+   {
+    "cell": 0.125,
+    "n_occ": 8
+   }
+  ],
+  "fluid_rs",
+  [
+   "haste_h1",
+   "haste_fn1",
+   {
+    "H": 1
+   }
+  ],
+  [
+   "fluid_default",
+   "fluid",
+   {}
+  ]
+ ],
+ "code_sha": "a2a4f352f7ba"
+}

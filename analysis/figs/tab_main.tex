@@ -1,0 +1,24 @@
+\begin{tabular}{lcccccccc}
+\toprule
+Method & 9/0.9 & 9/1.0 & 9/1.1 & 9/1.2 & 16/0.9 & 16/1.0 & 16/1.1 & 16/1.2 \\
+\midrule
+P-DWS & \textbf{0.0200} & \textbf{0.0392} & \textbf{0.0825} & \textbf{0.1455} & \textbf{0.0317} & \textbf{0.0646} & \textbf{0.1235} & \textbf{0.1853} \\
+\midrule
+Greedy$^{\mathrm{C}}$ & 0.0239\,-- & 0.0894\,$\bullet$ & 0.1711\,$\bullet$ & 0.2491\,$\bullet$ & 0.0446\,$\bullet$ & 0.1213\,$\bullet$ & 0.2185\,$\bullet$ & 0.2890\,$\bullet$ \\
+Greedy-P$^{\mathrm{C}}$ & 0.0236\,$\circ$ & 0.0668\,$\bullet$ & 0.1557\,$\bullet$ & 0.2364\,$\bullet$ & 0.0450\,$\bullet$ & 0.1084\,$\bullet$ & 0.2010\,$\bullet$ & 0.2740\,$\bullet$ \\
+SoC-0$^{\mathrm{C}}$ & 0.1448\,$\bullet$ & 0.2119\,$\bullet$ & 0.2702\,$\bullet$ & 0.3212\,$\bullet$ & 0.1446\,$\bullet$ & 0.2217\,$\bullet$ & 0.2854\,$\bullet$ & 0.3379\,$\bullet$ \\
+SoC-0.2$^{\mathrm{C}}$ & 0.0302\,$\bullet$ & 0.0657\,$\bullet$ & 0.1477\,$\bullet$ & 0.2266\,$\bullet$ & 0.0485\,$\bullet$ & 0.1087\,$\bullet$ & 0.1882\,$\bullet$ & 0.2562\,$\bullet$ \\
+TUSA$^{\mathrm{L}}$ & 0.0844\,$\bullet$ & 0.1577\,$\bullet$ & 0.2221\,$\bullet$ & 0.2761\,$\bullet$ & 0.1194\,$\bullet$ & 0.1824\,$\bullet$ & 0.2393\,$\bullet$ & 0.2897\,$\bullet$ \\
+HASTE ($H{=}1$\,s)$^{\mathrm{L}}$ & 0.0793\,$\bullet$ & 0.1525\,$\bullet$ & 0.2187\,$\bullet$ & 0.2739\,$\bullet$ & 0.1192\,$\bullet$ & 0.1823\,$\bullet$ & 0.2392\,$\bullet$ & 0.2897\,$\bullet$ \\
+HASTE ($H{=}60$\,s)$^{\mathrm{L}}$ & 0.1273\,$\bullet$ & 0.1872\,$\bullet$ & 0.2407\,$\bullet$ & 0.2877\,$\bullet$ & 0.1529\,$\bullet$ & 0.2086\,$\bullet$ & 0.2588\,$\bullet$ & 0.3031\,$\bullet$ \\
+Group-RR$^{\mathrm{I}}$ & 0.1967\,$\bullet$ & 0.2506\,$\bullet$ & 0.2988\,$\bullet$ & 0.3424\,$\bullet$ & 0.2332\,$\bullet$ & 0.2852\,$\bullet$ & 0.3316\,$\bullet$ & 0.3735\,$\bullet$ \\
+Group-MM$^{\mathrm{I}}$ & 0.2088\,$\bullet$ & 0.2621\,$\bullet$ & 0.3100\,$\bullet$ & 0.3532\,$\bullet$ & 0.2578\,$\bullet$ & 0.3089\,$\bullet$ & 0.3545\,$\bullet$ & 0.3954\,$\bullet$ \\
+Group-MMW$^{\mathrm{I}}$ & 0.2222\,$\bullet$ & 0.2760\,$\bullet$ & 0.3234\,$\bullet$ & 0.3653\,$\bullet$ & 0.3134\,$\bullet$ & 0.3602\,$\bullet$ & 0.4008\,$\bullet$ & 0.4364\,$\bullet$ \\
+Fluid$^{\mathrm{C}}$ & 0.0581\,$\bullet$ & 0.0868\,$\bullet$ & 0.1412\,$\bullet$ & 0.2025\,$\bullet$ & 0.1052\,$\bullet$ & 0.1443\,$\bullet$ & 0.1947\,$\bullet$ & 0.2465\,$\bullet$ \\
+Fluid-RS$^{\mathrm{C}}$ & 0.0435\,$\bullet$ & 0.0766\,$\bullet$ & 0.1358\,$\bullet$ & 0.1974\,$\bullet$ & 0.0842\,$\bullet$ & 0.1237\,$\bullet$ & 0.1766\,$\bullet$ & 0.2315\,$\bullet$ \\
+\midrule
+\makecell[l]{Strongest\\comparison method} & Greedy-P & SoC-0.2 & Fluid-RS & Fluid-RS & Greedy & Greedy-P & Fluid-RS & Fluid-RS \\
+$\bar d$ vs strongest & 0.0036 & 0.0264 & 0.0533 & 0.0519 & 0.0129 & 0.0438 & 0.0532 & 0.0462 \\
+$r$ vs strongest & 15.2\% & 40.3\% & 39.2\% & 26.3\% & 29.0\% & 40.4\% & 30.1\% & 20.0\% \\
+\bottomrule
+\end{tabular}

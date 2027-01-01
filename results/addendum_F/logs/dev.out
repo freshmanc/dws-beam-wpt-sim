@@ -1,0 +1,20 @@
+写出 /path/to/workdir/addendum_F/params/F_select.json
+已填 F_confirm
+SoC-0.2:选中 S37 {'band': 0.5, 'q': 1, 'norm': 'abs'},平局 ['S37', 'S39', 'S47', 'S55'],端点 无,对缺省 S19 -17.56%
+Greedy:选中 G18 {'form': 'pow', 'h0': 100.0, 'p': 1, 'norm': 'abs', 'spill_aware': True},平局 ['G18'],端点 无,对缺省 G02 -31.69%
+Greedy-P:选中 Q02 {'H': 30, 'a': 0.25, 'u': 'U5', 'R': 'D', 'norm': 'abs'},平局 ['Q02'],端点 ['H=30(最小)', 'a=0.25(最小)'],对缺省 Q27 -25.12%, Q60 -27.91%
+丙版核对 SoC-0.2  F 160 E 160 参数同 160 J 160 U 160 排程 160  过
+丙版核对 Greedy   F 160 E 160 参数同 160 J 160 U 160 排程 160  过
+丙版核对 Greedy-P F 160 E 160 参数同 160 J 160 U 160 排程 160  过
+写出 /path/to/workdir/addendum_F/params/F_nscheck.json
+丙版对补充 E: 全部一致
+丙版核对 SoC-0.2  F 160 E 160 参数同 160 J 160 U 160 排程 160  过
+丙版核对 Greedy   F 160 E 160 参数同 160 J 160 U 160 排程 160  过
+丙版核对 Greedy-P F 160 E 160 参数同 160 J 160 U 160 排程 160  过
+写出 /path/to/workdir/addendum_F/params/F_nscheck.json
+丙版对补充 E: 全部一致
+写出 /path/to/workdir/addendum_F/params/F_adopt.json
+已填 F_formal
+SoC-0.2:采用 乙 soc02_sel {'band': 0.5, 'q': 1, 'norm': 'abs'};六格两种整流相加 soc02_sel 1.51200,soc02_def 1.82304,soc02_ns 1.67457
+Greedy:采用 乙 greedy_sel {'form': 'pow', 'h0': 100.0, 'p': 1, 'norm': 'abs', 'spill_aware': True};六格两种整流相加 greedy_sel 1.42655,greedy_def 2.06749,greedy_ns 1.61275
+Greedy-P:采用 乙 gpred_sel {'H': 30, 'a': 0.25, 'u': 'U5', 'R': 'D', 'norm': 'abs'};六格两种整流相加 gpred_sel 1.48344,gpred_defD 1.96043,gpred_defB 2.03804,gpred_ns 1.60873;网格端点 ['H=30(最小)', 'a=0.25(最小)']

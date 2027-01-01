@@ -1,0 +1,16 @@
+2026-12-31 20:36:10 检查启动
+2026-12-31 20:36:11 条件和参数核对: 全部一致
+2026-12-31 20:36:28 自检:过 32,不过 0
+2026-12-31 20:41:26 占用样本和预测量缓存完成
+2026-12-31 20:42:52 REG_base 完成:{"rows": 16, "entries": 96, "err": 0, "timeout": 0, "inst_err": 0, "consist_bad": 0, "econsist_bad": 0, "ebal_bad": 0, "planned_rows": 16, "planned_entries": 96, "uniq": 16, "stop": false, "done": true}
+2026-12-31 20:59:21 REG_cond 完成:{"rows": 96, "entries": 576, "err": 0, "timeout": 0, "inst_err": 0, "consist_bad": 0, "econsist_bad": 0, "ebal_bad": 0, "planned_rows": 96, "planned_entries": 576, "uniq": 96, "stop": false, "done": true}
+2026-12-31 21:02:25 REG_scale 完成:{"rows": 16, "entries": 96, "err": 0, "timeout": 0, "inst_err": 0, "consist_bad": 0, "econsist_bad": 0, "ebal_bad": 0, "planned_rows": 16, "planned_entries": 96, "uniq": 16, "stop": false, "done": true}
+2026-12-31 21:14:57 REG_memo40 完成:{"rows": 2, "entries": 12, "err": 0, "timeout": 0, "inst_err": 0, "consist_bad": 0, "econsist_bad": 0, "ebal_bad": 0, "planned_rows": 2, "planned_entries": 12, "uniq": 2, "stop": false, "done": true}
+2026-12-31 21:16:23 addendum_G 的代码跑完
+2026-12-31 21:40:27 冻结的 run.py 跑完
+2026-12-31 21:40:27 逐位比对: 全部一致 [True, True, True, True]
+2026-12-31 21:44:26 占用样本:12/12 全部一致
+2026-12-31 21:47:01 预测量:对冻结 1289/1289,打乱以后 1289/1289,16 份缓存 全部一致
+2026-12-31 21:55:59 只看该看的量:视图 64/64;soc02_F 遮真值 64/64、打乱以后 64/64、没有越权 64/64;greedy_F 遮真值 64/64、打乱以后 64/64、没有越权 64/64;gpred_F 遮真值 64/64、打乱以后 64/64、没有越权 64/64;fluid_G 遮真值 64/64、打乱以后 64/64、没有越权 64/64 全部通过
+2026-12-31 21:55:59 正式段估计:准备数据 8.5 核时 = 1.1 h;跑实例 54.5 核时 = 6.8 h;合计 7.9 h(8 进程,按检查时 8 进程并发的实测秒数)
+2026-12-31 21:55:59 检查全部通过

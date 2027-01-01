@@ -1,0 +1,30 @@
+\begin{table}[!htbp]
+\centering
+\caption{Linear-Rectifier Reference: Mean $J$ per Cell (Columns: $N/\rho_{\mathrm{net}}$; 40 Test Seeds; Greedy-P and HASTE ($H{=}60$\,s) Only at $\rho_{\mathrm{net}}\in\{1.0,1.2\}$ With 20 Seeds, n/r: Not Run). Marker: Tier of P-DWS Versus That Method}
+\label{tab:s-linear}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Method & 9/0.9 & 9/1.0 & 9/1.1 & 9/1.2 & 16/0.9 & 16/1.0 & 16/1.1 & 16/1.2 \\
+\midrule
+P-DWS & \textbf{0.0213} & \textbf{0.0431} & \textbf{0.0916} & \textbf{0.1563} & \textbf{0.0299} & \textbf{0.0634} & \textbf{0.1231} & \textbf{0.1858} \\
+backlog variant & 0.0203\,$\triangle$ & 0.0420\,-- & 0.0932\,-- & 0.1605\,$\circ$ & 0.0291\,-- & 0.0628\,-- & 0.1248\,-- & 0.1908\,$\circ$ \\
+backlog variant w/o spillover & 0.0246\,$\circ$ & 0.0511\,$\circ$ & 0.1099\,$\bullet$ & 0.1768\,$\bullet$ & 0.0378\,$\circ$ & 0.0791\,$\bullet$ & 0.1441\,$\bullet$ & 0.2088\,$\bullet$ \\
+\midrule
+Greedy & 0.0264\,-- & 0.0978\,$\bullet$ & 0.1869\,$\bullet$ & 0.2595\,$\bullet$ & 0.0429\,$\bullet$ & 0.1187\,$\bullet$ & 0.2165\,$\bullet$ & 0.2875\,$\bullet$ \\
+Greedy-P & n/r & 0.0678\,$\bullet$ & n/r & 0.2407\,$\bullet$ & n/r & 0.1039\,$\bullet$ & n/r & 0.2697\,$\bullet$ \\
+SoC-0 & 0.1567\,$\bullet$ & 0.2231\,$\bullet$ & 0.2805\,$\bullet$ & 0.3292\,$\bullet$ & 0.1354\,$\bullet$ & 0.2146\,$\bullet$ & 0.2808\,$\bullet$ & 0.3350\,$\bullet$ \\
+SoC-0.2 & 0.0325\,$\bullet$ & 0.0745\,$\bullet$ & 0.1616\,$\bullet$ & 0.2416\,$\bullet$ & 0.0482\,$\bullet$ & 0.1104\,$\bullet$ & 0.1927\,$\bullet$ & 0.2600\,$\bullet$ \\
+TUSA & 0.0855\,$\bullet$ & 0.1628\,$\bullet$ & 0.2282\,$\bullet$ & 0.2830\,$\bullet$ & 0.1176\,$\bullet$ & 0.1822\,$\bullet$ & 0.2405\,$\bullet$ & 0.2918\,$\bullet$ \\
+HASTE ($H{=}1$\,s) & 0.0818\,$\bullet$ & 0.1591\,$\bullet$ & 0.2269\,$\bullet$ & 0.2823\,$\bullet$ & 0.1174\,$\bullet$ & 0.1822\,$\bullet$ & 0.2405\,$\bullet$ & 0.2918\,$\bullet$ \\
+HASTE ($H{=}60$\,s) & n/r & 0.1839\,$\bullet$ & n/r & 0.2886\,$\bullet$ & n/r & 0.2051\,$\bullet$ & n/r & 0.3022\,$\bullet$ \\
+Group-RR & 0.1991\,$\bullet$ & 0.2530\,$\bullet$ & 0.3013\,$\bullet$ & 0.3449\,$\bullet$ & 0.2295\,$\bullet$ & 0.2816\,$\bullet$ & 0.3282\,$\bullet$ & 0.3702\,$\bullet$ \\
+Group-MM & 0.2103\,$\bullet$ & 0.2637\,$\bullet$ & 0.3116\,$\bullet$ & 0.3548\,$\bullet$ & 0.2532\,$\bullet$ & 0.3045\,$\bullet$ & 0.3502\,$\bullet$ & 0.3913\,$\bullet$ \\
+Group-MMW & 0.2215\,$\bullet$ & 0.2755\,$\bullet$ & 0.3231\,$\bullet$ & 0.3652\,$\bullet$ & 0.3046\,$\bullet$ & 0.3522\,$\bullet$ & 0.3934\,$\bullet$ & 0.4295\,$\bullet$ \\
+Fluid & 0.0546\,$\bullet$ & 0.0883\,$\bullet$ & 0.1490\,$\bullet$ & 0.2110\,$\bullet$ & 0.0940\,$\bullet$ & 0.1338\,$\bullet$ & 0.1869\,$\bullet$ & 0.2409\,$\bullet$ \\
+Fluid-RS & 0.0441\,$\bullet$ & 0.0852\,$\bullet$ & 0.1475\,$\bullet$ & 0.2094\,$\bullet$ & 0.0770\,$\bullet$ & 0.1190\,$\bullet$ & 0.1746\,$\bullet$ & 0.2303\,$\bullet$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+

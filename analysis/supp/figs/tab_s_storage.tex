@@ -1,0 +1,27 @@
+\begin{table}[!htbp]
+\centering
+\caption{Storage Scan: Mean $J$ Over Eight Cells $\times$ 20 Test Seeds, and Mean $J-\mathrm{LB}$ on the Ten Linear-Rectifier LP Instances ($N=9$, $\rho_{\mathrm{net}}=1.2$; All 60 LP Solves Terminated Optimally). The Two Arms Coincide at $C/\ell=300$\,s. Marker: Tier of the P-DWS Arm Versus the Backlog Variant}
+\label{tab:s-storage}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}cccccccccc@{}}
+\toprule
+ & & \multicolumn{4}{c}{Mean $J$ (160 runs)} & \multicolumn{4}{c}{Mean $J-\mathrm{LB}$ (10 LP instances)} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Rectifier & $C/\ell$ (s) & P-DWS & P-DWS, $V\propto C$ & Backlog & Greedy & P-DWS & P-DWS, $V\propto C$ & Backlog & Greedy \\
+\midrule
+Linear & 150 & 0.1132\,$\triangle$ & 0.1171\,$\triangle$ & 0.1105 & 0.1815 & 0.0284 & 0.0293 & 0.0281 & 0.1272 \\
+Linear & 300 & 0.0857\,$\circ$ & 0.0857 & 0.0870 & 0.1490 & 0.0209 & 0.0209 & 0.0243 & 0.1202 \\
+Linear & 600 & 0.0843\,$\circ$ & 0.0891\,$\triangle$ & 0.0859 & 0.1453 & 0.0209 & 0.0257 & 0.0241 & 0.1202 \\
+Linear & 1200 & 0.0937\,-- & 0.1077\,$\blacktriangle$ & 0.0930 & 0.1452 & 0.0283 & 0.0497 & 0.0285 & 0.1202 \\
+Linear & 2400 & 0.1096\,$\triangle$ & 0.1336\,$\blacktriangle$ & 0.1057 & 0.1452 & 0.0414 & 0.0861 & 0.0384 & 0.1202 \\
+\midrule
+Measured & 150 & 0.1121\,$\triangle$ & 0.1166\,$\triangle$ & 0.1082 & 0.1798 & -- & -- & -- & -- \\
+Measured & 300 & 0.0828\,-- & 0.0828 & 0.0835 & 0.1450 & -- & -- & -- & -- \\
+Measured & 600 & 0.0800\,$\circ$ & 0.0847\,$\triangle$ & 0.0815 & 0.1398 & -- & -- & -- & -- \\
+Measured & 1200 & 0.0889\,-- & 0.1026\,$\blacktriangle$ & 0.0884 & 0.1398 & -- & -- & -- & -- \\
+Measured & 2400 & 0.1045\,$\triangle$ & 0.1285\,$\blacktriangle$ & 0.1009 & 0.1398 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
