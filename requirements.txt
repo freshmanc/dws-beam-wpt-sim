@@ -2,3 +2,4 @@
 numpy==2.6.0
 scipy==1.18.1
 matplotlib==3.11.2
+# Optional, only for parts of analysis/solver_check (README, Section 5): highspy==1.12.0 or another version; pyscipopt==6.4.0 (SCIP 10.0.1)

@@ -1,0 +1,97 @@
+== 1.12.0 参照失败 0 秒 68
+   原 0.01 默认 n 300 错 2 最差 0.829 [40, 230]
+   原 0.01 关预处理 n 300 错 0 最差 None []
+   让开 0.01 默认 n 300 错 0 最差 None []
+   让开 0.01 关预处理 n 300 错 0 最差 None []
+   等式 0.01 默认 n 300 错 0 最差 None []
+   等式 0.01 关预处理 n 300 错 1 最差 0.821 [74]
+   原 0.001 默认 n 300 错 11 最差 0.757 [74, 80, 124, 218, 230, 231, 234, 346, 347, 358, 395]
+   原 0.001 关预处理 n 300 错 4 最差 0.757 [202, 234, 340, 346]
+   让开 0.001 默认 n 300 错 0 最差 None []
+   让开 0.001 关预处理 n 300 错 0 最差 None []
+   等式 0.001 默认 n 300 错 0 最差 None []
+   等式 0.001 关预处理 n 300 错 2 最差 0.835 [74, 358]
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+== 1.10.0 参照失败 0 秒 50
+   原 0.01 默认 n 300 错 0 最差 None []
+   原 0.01 关预处理 n 300 错 0 最差 None []
+   让开 0.01 默认 n 300 错 0 最差 None []
+   让开 0.01 关预处理 n 300 错 0 最差 None []
+   等式 0.01 默认 n 300 错 0 最差 None []
+   等式 0.01 关预处理 n 300 错 0 最差 None []
+   原 0.001 默认 n 300 错 0 最差 None []
+   原 0.001 关预处理 n 300 错 0 最差 None []
+   让开 0.001 默认 n 300 错 0 最差 None []
+   让开 0.001 关预处理 n 300 错 0 最差 None []
+   等式 0.001 默认 n 300 错 0 最差 None []
+   等式 0.001 关预处理 n 300 错 0 最差 None []
+== 1.11.0 参照失败 0 秒 68
+   原 0.01 默认 n 300 错 2 最差 0.829 [23, 230]
+   原 0.01 关预处理 n 300 错 0 最差 None []
+   让开 0.01 默认 n 300 错 0 最差 None []
+   让开 0.01 关预处理 n 300 错 0 最差 None []
+   等式 0.01 默认 n 300 错 0 最差 None []
+   等式 0.01 关预处理 n 300 错 1 最差 0.821 [74]
+   原 0.001 默认 n 300 错 6 最差 0.707 [42, 46, 78, 142, 158, 234]
+   原 0.001 关预处理 n 300 错 4 最差 0.757 [202, 234, 340, 346]
+   让开 0.001 默认 n 300 错 0 最差 None []
+   让开 0.001 关预处理 n 300 错 0 最差 None []
+   等式 0.001 默认 n 300 错 0 最差 None []
+   等式 0.001 关预处理 n 300 错 2 最差 0.835 [74, 358]
+== 1.13.1 参照失败 0 秒 69
+   原 0.01 默认 n 300 错 0 最差 None []
+   原 0.01 关预处理 n 300 错 0 最差 None []
+   让开 0.01 默认 n 300 错 0 最差 None []
+   让开 0.01 关预处理 n 300 错 0 最差 None []
+   等式 0.01 默认 n 300 错 0 最差 None []
+   等式 0.01 关预处理 n 300 错 0 最差 None []
+   原 0.001 默认 n 300 错 3 最差 0.829 [80, 230, 395]
+   原 0.001 关预处理 n 300 错 0 最差 None []
+   让开 0.001 默认 n 300 错 0 最差 None []
+   让开 0.001 关预处理 n 300 错 0 最差 None []
+   等式 0.001 默认 n 300 错 0 最差 None []
+   等式 0.001 关预处理 n 300 错 0 最差 None []
+== 1.14.0 参照失败 0 秒 68
+   原 0.01 默认 n 300 错 0 最差 None []
+   原 0.01 关预处理 n 300 错 0 最差 None []
+   让开 0.01 默认 n 300 错 0 最差 None []
+   让开 0.01 关预处理 n 300 错 0 最差 None []
+   等式 0.01 默认 n 300 错 0 最差 None []
+   等式 0.01 关预处理 n 300 错 0 最差 None []
+   原 0.001 默认 n 300 错 3 最差 0.829 [80, 230, 395]
+   原 0.001 关预处理 n 300 错 0 最差 None []
+   让开 0.001 默认 n 300 错 0 最差 None []
+   让开 0.001 关预处理 n 300 错 0 最差 None []
+   等式 0.001 默认 n 300 错 0 最差 None []
+   等式 0.001 关预处理 n 300 错 0 最差 None []
+== 1.16.1 参照失败 0 秒 74
+   原 0.01 默认 n 300 错 1 最差 0.481 [115]
+   原 0.01 关预处理 n 300 错 0 最差 None []
+   让开 0.01 默认 n 300 错 2 最差 0.48 [115, 159]
+   让开 0.01 关预处理 n 300 错 0 最差 None []
+   等式 0.01 默认 n 300 错 1 最差 0.921 [155]
+   等式 0.01 关预处理 n 300 错 0 最差 None []
+   原 0.001 默认 n 300 错 0 最差 None []
+   原 0.001 关预处理 n 300 错 0 最差 None []
+   让开 0.001 默认 n 300 错 0 最差 None []
+   让开 0.001 关预处理 n 300 错 0 最差 None []
+   等式 0.001 默认 n 300 错 1 最差 0.923 [155]
+   等式 0.001 关预处理 n 300 错 0 最差 None []
+== SCIP10.01 参照失败 2 秒 132
+   原 0.01 默认 n 300 错 0 最差 None []
+   让开 0.01 默认 n 300 错 0 最差 None []
+   等式 0.01 默认 n 300 错 0 最差 None []
+   让开 0.001 默认 n 299 错 0 最差 None []
+   等式 0.001 默认 n 300 错 0 最差 None []
+   原 0.001 默认 n 299 错 0 最差 None []

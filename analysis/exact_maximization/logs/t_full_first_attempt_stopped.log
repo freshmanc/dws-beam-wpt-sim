@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/path/to/workdir/exact_maximization/code/t_full.py", line 24, in <module>
+    print(seed, t, "组合", n, "穷举", b.value, "分支定界", v, "相对差 %.1e" % ((b.value - v) / b.value), "搜索节点", nn, ok, "穷举 s", round(time.time() - a0, 1), flush=True)
+                                                                               ~~~~~~~~~~~~~~^~~~~~~~~
+ZeroDivisionError: float division by zero
+Traceback (most recent call last):
+  File "/path/to/workdir/exact_maximization/code/t_full.py", line 24, in <module>
+    print(seed, t, "组合", n, "穷举", b.value, "分支定界", v, "相对差 %.1e" % ((b.value - v) / b.value), "搜索节点", nn, ok, "穷举 s", round(time.time() - a0, 1), flush=True)
+                                                                               ~~~~~~~~~~~~~~^~~~~~~~~
+ZeroDivisionError: float division by zero
+91003 400 组合 9483264 穷举 1.5003362267572702 分支定界 1.5003362267572706 相对差 -3.0e-16 搜索节点 120 True 穷举 s 1.3
+91002 400 组合 14112000 穷举 1.7748183549166745 分支定界 1.7748183549166747 相对差 -1.3e-16 搜索节点 69 True 穷举 s 1.9
+91003 1900 组合 13829760 穷举 2.659872677691412 分支定界 2.659872677691412 相对差 0.0e+00 搜索节点 81 True 穷举 s 1.9
+91002 1900 组合 36288000 穷举 2.358843784683427 分支定界 2.3588437846834274 相对差 -1.9e-16 搜索节点 47 True 穷举 s 5.2
+91003 3300 组合 32707584 穷举 2.5982328661001213 分支定界 2.5982328661001217 相对差 -1.7e-16 搜索节点 113 True 穷举 s 4.9
+91002 3300 组合 30870000 穷举 2.4633270998736863 分支定界 2.4633270998736867 相对差 -1.8e-16 搜索节点 62 True 穷举 s 4.2
+printf '91000 0.9\n91001 1.0\n91002 1.1\n91003 1.2\n'  0.00s user 0.00s system 18% cpu 0.001 total
+xargs -P 4 -L 1 sh -c "python3.12 code/t_full.py \$0 \$1"  39.20s user 0.25s system 242% cpu 16.282 total

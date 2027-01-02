@@ -1,0 +1,15 @@
+91001 1.0 xiaoA chk full True n 3910 J 0.08121824395391619 mean/med/max s 0.0005103261575645879 0.0005282503552734852 0.02360929222777486 wall 1758.0 viol 0
+91002 1.1 xiaoA chk full True n 3910 J 0.058066032984696384 mean/med/max s 0.0005125495093062406 0.0005339584313333035 0.001092290971428156 wall 1840.2 viol 0
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+91000 0.9 xiaoA chk full True n 3910 J 0.0 mean/med/max s 0.0005135623187950962 0.0005204998888075352 0.0018687918782234192 wall 1865.0 viol 0
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+91003 1.2 xiaoA chk full True n 3910 J 0.040845694587717515 mean/med/max s 0.0005288476397133316 0.0005385205149650574 0.0021941247396171093 wall 2125.1 viol 0
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+xargs -P 4 -L 1 sh -c "$PY code/drive.py \$0 \$1 xiaoA chk out/milpchk 7000"  7990.54s user 125.51s system 381% cpu 35:29.24 total
